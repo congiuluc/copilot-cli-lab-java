@@ -1,0 +1,56 @@
+name: Sito del corso (GitHub Pages)
+
+# Pubblica corso e laboratori su GitHub Pages a ogni modifica dei Markdown su main.
+# Prima esecuzione: Settings > Pages > Build and deployment > Source = "GitHub Actions"
+# (oppure ./scripts/trainer/pubblica-repository.ps1 -AbilitaPages).
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'corso/**'
+      - 'labs/**'
+      - 'docs/**'
+      - 'sito/**'
+      - 'lab-assets/**'
+      - '.github/workflows/pages.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  costruisci:
+    name: Costruisci il sito
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+      - name: Dipendenze del generatore
+        run: pip install -r sito/requirements.txt
+      - name: Genera il sito e controlla i link interni
+        run: python sito/costruisci.py --uscita _site --controlla
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v4
+        with:
+          path: _site
+
+  pubblica:
+    name: Pubblica su GitHub Pages
+    needs: costruisci
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4

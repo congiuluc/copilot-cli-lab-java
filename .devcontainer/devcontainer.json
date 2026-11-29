@@ -1,0 +1,40 @@
+{
+  // Ambiente pronto per i laboratori in GitHub Codespaces (o Dev Containers in locale).
+  // JDK 17 + Maven compilano sia il percorso A (Java 8) sia il percorso B (release 7).
+  "name": "Workshop GitHub Copilot CLI (Java)",
+  "image": "mcr.microsoft.com/devcontainers/java:17",
+  "features": {
+    "ghcr.io/devcontainers/features/java:1": {
+      "version": "none",
+      "installMaven": true
+    },
+    "ghcr.io/devcontainers/features/copilot-cli:1": {},
+    "ghcr.io/devcontainers/features/github-cli:1": {},
+    "ghcr.io/devcontainers/features/python:1": {
+      "version": "3.12"
+    }
+  },
+  "hostRequirements": {
+    "cpus": 2
+  },
+  "containerEnv": {
+    "TZ": "Europe/Rome"
+  },
+  "postCreateCommand": "bash scripts/codespaces/post-create.sh",
+  "customizations": {
+    "vscode": {
+      "extensions": [
+        "vscjava.vscode-java-pack"
+      ],
+      "settings": {
+        "terminal.integrated.defaultProfile.linux": "bash",
+        "java.configuration.updateBuildConfiguration": "automatic"
+      }
+    },
+    "codespaces": {
+      "openFiles": [
+        "labs/README.md"
+      ]
+    }
+  }
+}

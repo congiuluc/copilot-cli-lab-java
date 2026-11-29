@@ -1,0 +1,82 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  compila:
+    name: Compila percorso A (Java ${{ matrix.java }})
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        java: ['8', '17']
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-java@v6
+        with:
+          distribution: temurin
+          java-version: ${{ matrix.java }}
+          cache: maven
+      # Su main alcuni test falliscono di proposito (bug del Lab 3): qui si verifica solo la compilazione.
+      - run: mvn -B -ntp test-compile
+
+  compila-java7:
+    name: Compila percorso B a livello Java 7 (JDK ${{ matrix.java }})
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        java: ['8', '11', '17']
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-java@v6
+        with:
+          distribution: temurin
+          java-version: ${{ matrix.java }}
+          cache: maven
+      # test-compile include process-classes: Animal Sniffer verifica che si usino solo API di Java 7.
+      # Su main 2 test falliscono di proposito (BUG-J7-01 e BUG-J7-02, Lab J7-3): qui solo compilazione.
+      - run: mvn -B -ntp -f java7-rad/pom.xml test-compile
+
+  test-soluzioni:
+    name: Test completi (branch soluzioni e checkpoint)
+    if: startsWith(github.ref_name, 'soluzioni') || startsWith(github.ref_name, 'checkpoint/')
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-java@v6
+        with:
+          distribution: temurin
+          java-version: '17'
+          cache: maven
+      - name: Test unitari e di accettazione (percorso A)
+        run: |
+          if [ "${GITHUB_REF_NAME}" = "soluzioni" ]; then
+            mvn -B -ntp test -Dlab2=true -Dlab6=true
+          else
+            mvn -B -ntp test -Dlab2=true -Dtest=EstrattoContoServiceTest
+          fi
+      - name: Test unitari e di accettazione (percorso B, Java 7)
+        if: github.ref_name == 'soluzioni'
+        run: mvn -B -ntp -f java7-rad/pom.xml test -Dj7lab6=true
+
+  hook:
+    name: Hook dei laboratori (prove in bash)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+      - run: bash scripts/trainer/prova-hook.sh
+
+  sito:
+    name: Sito del corso (generazione e link)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+      - run: pip install -r sito/requirements.txt
+      - run: python sito/costruisci.py --uscita _site --controlla

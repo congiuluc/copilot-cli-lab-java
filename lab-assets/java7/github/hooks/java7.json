@@ -1,0 +1,23 @@
+{
+  "version": 1,
+  "hooks": {
+    "preToolUse": [
+      {
+        "type": "command",
+        "matcher": "edit|create|apply_patch|str_replace_editor",
+        "bash": "./tools/hooks/guardia-java7.sh",
+        "powershell": "pwsh -NoProfile -File ./tools/hooks/guardia-java7.ps1",
+        "cwd": ".",
+        "timeoutSec": 15
+      },
+      {
+        "type": "command",
+        "matcher": "bash|powershell",
+        "bash": "./tools/hooks/guardia-file-privati.sh",
+        "powershell": "pwsh -NoProfile -File ./tools/hooks/guardia-file-privati.ps1",
+        "cwd": ".",
+        "timeoutSec": 15
+      }
+    ]
+  }
+}

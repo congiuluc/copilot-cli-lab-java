@@ -1,0 +1,5 @@
+# Jar scaricati da scripts/j7/scarica-librerie.* (non si committano)
+lib/*.jar
+# Output di RAD / Eclipse e di Maven
+bin/
+target/

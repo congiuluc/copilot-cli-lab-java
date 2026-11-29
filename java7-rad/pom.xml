@@ -1,0 +1,163 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
+  <modelVersion>4.0.0</modelVersion>
+
+  <groupId>it.workshop</groupId>
+  <artifactId>hb-feedback-j7</artifactId>
+  <version>1.0.0-SNAPSHOT</version>
+  <packaging>jar</packaging>
+  <name>Banca Demo Home Banking - feedback distinta (Java 7, RAD)</name>
+  <description>Modulo di esercizio del percorso B: funzione "feedback distinta" del modulo mobile, Java 7 / Java EE 6 su WebSphere 8.5.5.</description>
+
+  <properties>
+    <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
+    <!-- Livello di linguaggio e bytecode: Java 7. -->
+    <maven.compiler.source>1.7</maven.compiler.source>
+    <maven.compiler.target>1.7</maven.compiler.target>
+    <junit.version>4.13.2</junit.version>
+  </properties>
+
+  <dependencies>
+    <!-- API Java EE 6 fornite da WebSphere 8.5.5. Le classi di questo jar non hanno corpo:
+         servono solo a compilare. I test non devono caricare classi javax.ejb o javax.ws.rs. -->
+    <dependency>
+      <groupId>javax</groupId>
+      <artifactId>javaee-api</artifactId>
+      <version>6.0</version>
+      <scope>provided</scope>
+    </dependency>
+    <dependency>
+      <groupId>log4j</groupId>
+      <artifactId>log4j</artifactId>
+      <version>1.2.17</version>
+    </dependency>
+    <dependency>
+      <groupId>net.sf.ehcache</groupId>
+      <artifactId>ehcache-core</artifactId>
+      <version>2.6.11</version>
+    </dependency>
+    <dependency>
+      <groupId>org.slf4j</groupId>
+      <artifactId>slf4j-nop</artifactId>
+      <version>1.6.6</version>
+      <scope>test</scope>
+    </dependency>
+    <dependency>
+      <groupId>junit</groupId>
+      <artifactId>junit</artifactId>
+      <version>${junit.version}</version>
+      <scope>test</scope>
+    </dependency>
+  </dependencies>
+
+  <build>
+    <pluginManagement>
+      <plugins>
+        <!-- Usato da scripts/j7/scarica-librerie.* per copiare i jar in java7-rad/lib (classpath di RAD). -->
+        <plugin>
+          <groupId>org.apache.maven.plugins</groupId>
+          <artifactId>maven-dependency-plugin</artifactId>
+          <version>3.6.1</version>
+        </plugin>
+      </plugins>
+    </pluginManagement>
+
+    <plugins>
+      <plugin>
+        <groupId>org.apache.maven.plugins</groupId>
+        <artifactId>maven-compiler-plugin</artifactId>
+        <version>3.8.1</version>
+        <configuration>
+          <showWarnings>true</showWarnings>
+        </configuration>
+      </plugin>
+
+      <plugin>
+        <groupId>org.apache.maven.plugins</groupId>
+        <artifactId>maven-surefire-plugin</artifactId>
+        <version>2.22.2</version>
+        <configuration>
+          <!-- Fuso orario fisso, come sui server di collaudo e produzione. -->
+          <argLine>-Duser.timezone=Europe/Rome</argLine>
+        </configuration>
+      </plugin>
+
+      <!-- Con source/target 1.7 il compilatore controlla la SINTASSI (niente lambda),
+           ma non le API: compilando con un JDK 8 java.time "compila". Animal Sniffer
+           confronta il bytecode con la firma delle API di Java 7 e blocca la build. -->
+      <plugin>
+        <groupId>org.codehaus.mojo</groupId>
+        <artifactId>animal-sniffer-maven-plugin</artifactId>
+        <version>1.24</version>
+        <configuration>
+          <signature>
+            <groupId>org.codehaus.mojo.signature</groupId>
+            <artifactId>java17</artifactId>
+            <version>1.0</version>
+          </signature>
+        </configuration>
+        <executions>
+          <execution>
+            <id>verifica-api-java7</id>
+            <goals>
+              <goal>check</goal>
+            </goals>
+          </execution>
+        </executions>
+      </plugin>
+    </plugins>
+  </build>
+
+  <profiles>
+    <!-- Con un JDK da 9 a 19 si usa anche release 7: il compilatore conosce le API di Java 7.
+         Dal JDK 20 javac non compila piu' per Java 7: usate un JDK 8, 11 o 17. -->
+    <profile>
+      <id>jdk9-19</id>
+      <activation>
+        <jdk>[9,20)</jdk>
+      </activation>
+      <properties>
+        <maven.compiler.release>7</maven.compiler.release>
+      </properties>
+    </profile>
+
+    <!-- Test di accettazione della richiesta FR-J7-01 (campagne), Lab J7-6:
+         mvn -f java7-rad/pom.xml test -Dj7lab6=true
+         Su main non compilano finche' la richiesta non e' implementata: per questo stanno
+         in una cartella separata, aggiunta solo quando il profilo e' attivo. -->
+    <profile>
+      <id>accettazione</id>
+      <activation>
+        <property>
+          <name>j7lab6</name>
+          <value>true</value>
+        </property>
+      </activation>
+      <build>
+        <plugins>
+          <plugin>
+            <groupId>org.codehaus.mojo</groupId>
+            <artifactId>build-helper-maven-plugin</artifactId>
+            <version>3.4.0</version>
+            <executions>
+              <execution>
+                <id>test-accettazione</id>
+                <phase>generate-test-sources</phase>
+                <goals>
+                  <goal>add-test-source</goal>
+                </goals>
+                <configuration>
+                  <sources>
+                    <source>src/test-accettazione/java</source>
+                  </sources>
+                </configuration>
+              </execution>
+            </executions>
+          </plugin>
+        </plugins>
+      </build>
+    </profile>
+  </profiles>
+</project>

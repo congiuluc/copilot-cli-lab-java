@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Banca Demo Home Banking - cache ehcache 2.x, ambiente local.
+     Regola: una cache nuova va aggiunta in TUTTE le cartelle di config/, non solo in local. -->
+<ehcache xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:noNamespaceSchemaLocation="ehcache.xsd"
+         updateCheck="false" monitoring="off" name="hbCacheManager">
+
+    <diskStore path="java.io.tmpdir"/>
+
+    <defaultCache maxElementsInMemory="100" eternal="false"
+                  timeToIdleSeconds="600" timeToLiveSeconds="600"
+                  overflowToDisk="false" memoryStoreEvictionPolicy="LRU"/>
+
+    <!-- Parametri dei servizi del modulo mobile (funzionalita esistente) -->
+    <cache name="ParametriServizio" maxElementsInMemory="50" eternal="false"
+           timeToIdleSeconds="1800" timeToLiveSeconds="1800"
+           overflowToDisk="false" memoryStoreEvictionPolicy="LRU"/>
+
+    <!-- Tipi di disposizione abilitati al feedback (FeedbackBO) -->
+    <cache name="TipiDisposizione" maxElementsInMemory="10" eternal="false"
+           timeToIdleSeconds="3600" timeToLiveSeconds="3600"
+           overflowToDisk="false" memoryStoreEvictionPolicy="LRU"/>
+
+</ehcache>

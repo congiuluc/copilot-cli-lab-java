@@ -1,0 +1,15 @@
+{
+  "version": 1,
+  "hooks": {
+    "preToolUse": [
+      {
+        "type": "command",
+        "matcher": "bash|powershell",
+        "bash": "./tools/hooks/blocca-comandi-pericolosi.sh",
+        "powershell": "pwsh -NoProfile -File ./tools/hooks/blocca-comandi-pericolosi.ps1",
+        "cwd": ".",
+        "timeoutSec": 15
+      }
+    ]
+  }
+}

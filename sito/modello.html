@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="it" class="tema-scuro">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>$titolo_pagina · $titolo_sito</title>
+<meta name="description" content="$sottotitolo_sito">
+<meta name="sito-base" content="$base">
+<meta name="sito-pagina" content="$url_pagina">
+<script>try{var t=localStorage.getItem("copilot-corso:tema");if(t){document.documentElement.className="tema-"+t;}}catch(e){}</script>
+<link rel="stylesheet" href="${base}assets/stile.css">
+<link rel="stylesheet" href="${base}assets/codice.css">
+</head>
+<body class="pagina-$tipo">
+<a class="salta" href="#contenuto">Vai al contenuto</a>
+<header class="testata">
+  <button class="apri-menu" type="button" aria-label="Apri il menu" aria-expanded="false">☰</button>
+  <a class="marchio" href="$home">
+    <span class="logo" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22"><path fill="currentColor" d="M3 5.5A2.5 2.5 0 0 1 5.5 3h13A2.5 2.5 0 0 1 21 5.5v13a2.5 2.5 0 0 1-2.5 2.5h-13A2.5 2.5 0 0 1 3 18.5v-13Zm4.2 3.3a.75.75 0 0 0-.9 1.2L8.75 12l-2.45 2a.75.75 0 1 0 .95 1.16l3.17-2.58a.75.75 0 0 0 0-1.16L7.2 8.8ZM12 14.5a.75.75 0 0 0 0 1.5h5a.75.75 0 0 0 0-1.5h-5Z"/></svg></span>
+    <span><strong>$titolo_sito</strong><small>$sottotitolo_sito</small></span>
+  </a>
+  <div class="cerca" role="search">
+    <input id="cerca" type="search" placeholder="Cerca nel corso (es. /plan, hook, RAD)" autocomplete="off" aria-label="Cerca nel corso">
+    <div id="risultati" class="risultati" hidden></div>
+  </div>
+  <div class="azioni-testata">
+    $repo
+    <button class="cambia-tema" type="button" aria-label="Cambia tema chiaro/scuro">◐</button>
+  </div>
+</header>
+<div class="impaginazione">
+  <aside class="laterale">$nav</aside>
+  <main id="contenuto" class="contenuto">
+    <p class="briciole">$sezione</p>
+    <div class="avanzamento" hidden>
+      <div class="avanzamento-testo"><span>Avanzamento del laboratorio</span><strong></strong></div>
+      <div class="avanzamento-barra"><span></span></div>
+      <button type="button" class="azzera">Azzera</button>
+    </div>
+    <article class="articolo">
+$contenuto
+    </article>
+    <nav class="sfoglia" aria-label="Pagina precedente e successiva">$precedente $successiva</nav>
+    <footer class="piede">
+      <span>$modifica</span>
+      <span>Materiale del workshop (scenari di fantasia) · contenuti verificati sulla documentazione ufficiale · generato il $data</span>
+    </footer>
+  </main>
+  <aside class="destra">$indice</aside>
+</div>
+<script src="${base}assets/indice-ricerca.js"></script>
+<script src="${base}assets/sito.js"></script>
+</body>
+</html>

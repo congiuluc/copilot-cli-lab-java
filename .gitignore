@@ -1,0 +1,31 @@
+# Build
+target/
+*.class
+# IDE (RAD / Eclipse / IntelliJ)
+.project
+.classpath
+.settings/
+.idea/
+*.iml
+# ...tranne la configurazione condivisa del progetto RAD del percorso B
+!/java7-rad/.project
+!/java7-rad/.classpath
+!/java7-rad/.settings/
+/java7-rad/bin/
+/java7-rad/lib/*.jar
+# Sito generato (GitHub Pages)
+/_site/
+# Output dei lab
+/report/
+/export/
+/report-todo.jsonl
+/review-sicurezza.md
+/review-java7.md
+# Documenti di sviluppo privati: devono restare FUORI dal repository (percorso B).
+# Queste regole sono solo una rete di sicurezza se qualcuno li copia qui per errore.
+/java7-rad/AGENTS.md
+/java7-rad/docs/
+sessione-*.md
+copilot-session-*.md
+# Copilot CLI: impostazioni locali del repository
+.github/copilot/settings.local.json

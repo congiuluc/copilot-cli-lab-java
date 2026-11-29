@@ -1,0 +1,202 @@
+{
+  "titolo": "GitHub Copilot CLI · Workshop pratico",
+  "sottotitolo": "Corso e laboratori passo passo",
+  "sezioni": [
+    {
+      "titolo": "Inizia qui",
+      "aperta": true,
+      "pagine": [
+        {
+          "file": "sito/home.md",
+          "breve": "Benvenuto"
+        },
+        {
+          "file": "corso/come-usare-il-sito.md",
+          "breve": "Come seguire il corso"
+        },
+        {
+          "file": "corso/codespaces.md",
+          "breve": "Lavorare in Codespaces"
+        },
+        {
+          "file": "corso/cheatsheet-copilot-cli.md",
+          "breve": "Cheatsheet Copilot CLI"
+        }
+      ]
+    },
+    {
+      "titolo": "Il corso",
+      "tipo": "corso",
+      "pagine": [
+        {
+          "file": "corso/README.md",
+          "breve": "Programma e agenda"
+        },
+        {
+          "file": "corso/01-fondamenti-e-setup.md",
+          "breve": "1 · Fondamenti e setup"
+        },
+        {
+          "file": "corso/02-capire-il-codebase.md",
+          "breve": "2 · Capire il codebase"
+        },
+        {
+          "file": "corso/03-metodo-di-lavoro.md",
+          "breve": "3 · Metodo di lavoro"
+        },
+        {
+          "file": "corso/04-sessione-interattiva.md",
+          "breve": "4 · Sessione interattiva"
+        },
+        {
+          "file": "corso/05-permessi-e-sicurezza.md",
+          "breve": "5 · Permessi e sicurezza"
+        },
+        {
+          "file": "corso/06-automazione-e-personalizzazione.md",
+          "breve": "6 · Automazione e personalizzazione"
+        },
+        {
+          "file": "corso/07-lab-integrato-e-chiusura.md",
+          "breve": "7 · Lab integrato e chiusura"
+        }
+      ]
+    },
+    {
+      "titolo": "Percorso A · Java 8 dal terminale",
+      "tipo": "lab",
+      "pagine": [
+        {
+          "file": "labs/README.md",
+          "breve": "Panoramica del percorso A",
+          "tipo": "pagina"
+        },
+        {
+          "file": "labs/00-setup.md",
+          "breve": "Lab 0 · Setup"
+        },
+        {
+          "file": "labs/01-capire-il-codebase.md",
+          "breve": "Lab 1 · Codebase"
+        },
+        {
+          "file": "labs/02-plan-implement-verify-review.md",
+          "breve": "Lab 2 · Plan → Review"
+        },
+        {
+          "file": "labs/03-sessione-interattiva-bugfix.md",
+          "breve": "Lab 3 · Bug, diff, undo"
+        },
+        {
+          "file": "labs/04-permessi-e-sicurezza.md",
+          "breve": "Lab 4 · Permessi"
+        },
+        {
+          "file": "labs/05-automazione-e-personalizzazione.md",
+          "breve": "Lab 5 · Automazione"
+        },
+        {
+          "file": "labs/06-lab-integrato.md",
+          "breve": "Lab 6 · Integrato"
+        }
+      ]
+    },
+    {
+      "titolo": "Percorso B · Java 7 legacy con RAD",
+      "tipo": "lab",
+      "pagine": [
+        {
+          "file": "labs/java7-rad/README.md",
+          "breve": "Panoramica: il caso Feedback distinta",
+          "tipo": "pagina"
+        },
+        {
+          "file": "labs/java7-rad/00-ambiente-rad.md",
+          "breve": "J7-0 · Ambiente e cartella privata"
+        },
+        {
+          "file": "labs/java7-rad/01-capire-e-dare-contesto.md",
+          "breve": "J7-1 · Capire e dare contesto"
+        },
+        {
+          "file": "labs/java7-rad/02-dal-requisito-al-piano.md",
+          "breve": "J7-2 · Dal requisito al piano"
+        },
+        {
+          "file": "labs/java7-rad/03-sessione-interattiva-bug.md",
+          "breve": "J7-3 · Due bug realistici"
+        },
+        {
+          "file": "labs/java7-rad/04-permessi-e-sicurezza.md",
+          "breve": "J7-4 · Permessi e guardrail"
+        },
+        {
+          "file": "labs/java7-rad/05-agenti-skill-e-rad.md",
+          "breve": "J7-5 · Agente, skill e RAD"
+        },
+        {
+          "file": "labs/java7-rad/06-lab-integrato-campagne.md",
+          "breve": "J7-6 · Integrato: campagne"
+        }
+      ]
+    },
+    {
+      "titolo": "Riferimenti",
+      "tipo": "riferimento",
+      "pagine": [
+        {
+          "file": "docs/cheatsheet-completa-copilot-cli.md",
+          "breve": "Cheatsheet completa Copilot CLI"
+        },
+        {
+          "file": "docs/disponibilita-piattaforme.md",
+          "breve": "Disponibilità GitHub.com / GHE.com"
+        },
+        {
+          "file": "docs/java7-vincoli.md",
+          "breve": "Java 7: cosa si può usare"
+        },
+        {
+          "file": "docs/dominio.md",
+          "breve": "Dominio Banca Demo"
+        },
+        {
+          "file": "docs/richieste/FR-001-estratto-conto.md",
+          "breve": "FR-001 Estratto conto"
+        },
+        {
+          "file": "docs/richieste/FR-002-export-csv.md",
+          "breve": "FR-002 Export CSV"
+        },
+        {
+          "file": "docs/richieste/FR-J7-01-campagne-feedback.md",
+          "breve": "FR-J7-01 Campagne (requisiti)"
+        },
+        {
+          "file": "docs/richieste/FR-J7-01-analisi-tecnica.md",
+          "breve": "FR-J7-01 Analisi tecnica"
+        },
+        {
+          "file": "docs/issues/BUG-101-soglia-giovani.md",
+          "breve": "BUG-101"
+        },
+        {
+          "file": "docs/issues/BUG-102-arrotondamento-istantaneo.md",
+          "breve": "BUG-102"
+        },
+        {
+          "file": "docs/issues/BUG-103-iban-formattato.md",
+          "breve": "BUG-103"
+        },
+        {
+          "file": "docs/issues/BUG-J7-01-config-ambiente-mancante.md",
+          "breve": "BUG-J7-01"
+        },
+        {
+          "file": "docs/issues/BUG-J7-02-sql-concatenato.md",
+          "breve": "BUG-J7-02"
+        }
+      ]
+    }
+  ]
+}
