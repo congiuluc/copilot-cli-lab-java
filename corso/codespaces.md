@@ -23,8 +23,16 @@ Il dev container del repository prepara tutto:
 | GitHub Copilot CLI | feature `ghcr.io/devcontainers/features/copilot-cli:1` |
 | GitHub CLI (`gh`) | feature `ghcr.io/devcontainers/features/github-cli:1` |
 | Python | feature `ghcr.io/devcontainers/features/python:1` (serve solo per generare il sito del corso in locale) |
-| Dipendenze Maven dei due progetti | `postCreateCommand`: `bash scripts/codespaces/post-create.sh`, eseguito una volta alla creazione |
+| Dipendenze Maven del percorso | `postCreateCommand`: `bash scripts/codespaces/post-create.sh a` (o `b`; senza argomento entrambi), eseguito una volta alla creazione |
 | Macchina consigliata | 2 core (minimo del dev container); 4 core se paga l'organizzazione |
+
+Ci sono tre configurazioni, tutte con gli stessi strumenti:
+
+| Configurazione | Nome in GitHub | Prepara | File aperto all'avvio |
+|---|---|---|---|
+| `.devcontainer/percorso-a/devcontainer.json` | Percorso A · Java 8 dal terminale | progetto nella root (Java 8) | `labs/00-setup.md` |
+| `.devcontainer/percorso-b/devcontainer.json` | Percorso B · Java 7 legacy (Feedback distinta) | modulo `java7-rad` (release 7) | `labs/java7-rad/00-ambiente-rad.md` |
+| `.devcontainer/devcontainer.json` (predefinita) | Workshop GitHub Copilot CLI (Java) | entrambi i percorsi | `labs/README.md` |
 
 > [!NOTE]
 > Il JDK 17 va bene anche per il percorso B: il modulo `java7-rad` viene compilato a livello Java 7 (opzione `release 7` di Maven). Dal JDK 20 in poi non sarebbe più possibile.
@@ -52,10 +60,18 @@ Apri l'indirizzo del repository del workshop (o del tuo repository creato dal te
 
 ### 2. Crea il codespace
 
-**Perché:** GitHub prepara la macchina e il dev container con tutti gli strumenti.
+**Perché:** GitHub prepara la macchina e il dev container del tuo percorso con tutti gli strumenti.
 **Dove:** nel browser.
 
-Fai clic su **Code** → scheda **Codespaces** → **Create codespace on main**. Se vuoi scegliere la macchina, usa i tre puntini in alto nella scheda → **New with options** → tipo di macchina **2-core** (o **4-core** se paga l'organizzazione) → **Create codespace**.
+Il modo più rapido è il pulsante del tuo percorso (sul repository pubblico del workshop):
+
+| Percorso A · Java 8 dal terminale | Percorso B · Java 7 legacy |
+|---|---|
+| [![Open in GitHub Codespaces · percorso A](https://github.com/codespaces/badge.svg)](https://codespaces.new/congiuluc/copilot-cli-lab-java?quickstart=1&devcontainer_path=.devcontainer%2Fpercorso-a%2Fdevcontainer.json) | [![Open in GitHub Codespaces · percorso B](https://github.com/codespaces/badge.svg)](https://codespaces.new/congiuluc/copilot-cli-lab-java?quickstart=1&devcontainer_path=.devcontainer%2Fpercorso-b%2Fdevcontainer.json) |
+
+Nella pagina che si apre controlla branch `main`, configurazione e tipo di macchina, poi **Create codespace**. Se hai già un codespace con la stessa configurazione, GitHub ti propone di riprenderlo.
+
+Su un altro repository (il tuo creato dal template o la copia dell'organizzazione): **Code** → scheda **Codespaces** → tre puntini in alto → **New with options** → in **Dev container configuration** scegli **Percorso A · Java 8 dal terminale** o **Percorso B · Java 7 legacy (Feedback distinta)** → tipo di macchina **2-core** (o **4-core** se paga l'organizzazione) → **Create codespace**. Con **Create codespace on main** ottieni la configurazione predefinita, che prepara entrambi i percorsi.
 
 **Cosa dovresti vedere:** una nuova scheda del browser che mostra l'avanzamento della creazione e poi VS Code nel browser con i file del repository a sinistra.
 
@@ -64,7 +80,7 @@ Fai clic su **Code** → scheda **Codespaces** → **Create codespace on main**.
 
 ### 3. Attendi la fine del comando post-creazione
 
-**Perché:** lo script `scripts/codespaces/post-create.sh` scarica in anticipo le dipendenze Maven dei due progetti, così i lab partono subito.
+**Perché:** lo script `scripts/codespaces/post-create.sh` scarica in anticipo le dipendenze Maven del tuo percorso, così i lab partono subito.
 **Dove:** nel terminale che VS Code apre da solo durante la creazione.
 
 Non chiudere il terminale e attendi qualche minuto.
@@ -73,8 +89,10 @@ Non chiudere il terminale e attendi qualche minuto.
 
 ```text
 Copilot CLI installata: ...
-Pronto. Apri labs/README.md e parti dal Lab 0 (percorso A) o dal Lab J7-0 (percorso B).
+Pronto. Apri labs/00-setup.md e parti dal Lab 0 (percorso A).
 ```
+
+Nel percorso B l'ultima riga indica `labs/java7-rad/00-ambiente-rad.md` e il Lab J7-0; con la configurazione predefinita indica `labs/README.md`.
 
 Se invece leggi "Preparazione parziale", la rete non era disponibile: rilancia lo script come indicato nella tabella [Se qualcosa va storto](#se-qualcosa-va-storto).
 
@@ -187,7 +205,7 @@ Su GHE.com tutti gli account sono *managed user accounts* (EMU) e Codespaces non
 | nella scheda **Codespaces** non c'è il pulsante per creare, o compare un errore di permessi | l'organizzazione non ha abilitato Codespaces per te, o non hai accesso in scrittura (o fork consentito) al repository | chiedi al trainer o all'amministratore dell'organizzazione |
 | la creazione si blocca per limite di spesa | budget di Codespaces esaurito o pari a zero | l'amministratore deve impostare un budget diverso da zero; nel frattempo usa l'ambiente Windows |
 | il codespace parte in "recovery mode" | errore nella configurazione del dev container | fai clic su **View creation log** nel messaggio di errore, avvisa il trainer, poi `Ctrl+Shift+P` → **Codespaces: Rebuild Container** |
-| "Preparazione parziale" alla fine della creazione, o Maven non scarica | rete lenta o momentaneamente assente durante la creazione | `bash scripts/codespaces/post-create.sh` |
+| "Preparazione parziale" alla fine della creazione, o Maven non scarica | rete lenta o momentaneamente assente durante la creazione | `bash scripts/codespaces/post-create.sh a` (o `b`; senza argomento prepara entrambi i percorsi) |
 | `copilot: command not found` | feature non installata (creazione non completata) | controlla il log di creazione; ricrea il codespace |
 | `/login` fallisce o parla di policy | nessuna licenza Copilot o policy Copilot CLI disattivata nell'organizzazione | chiedi all'amministratore di assegnare la licenza o abilitare la policy |
 | la pagina del device code accetta il codice ma `/user` mostra l'account sbagliato | eri collegato a un altro account nel browser | `/logout`, esci dal browser con quell'account, ripeti `/login` |

@@ -12,7 +12,7 @@
 ## Prima di iniziare
 
 - [ ] GitHub Copilot CLI installata e accesso fatto (`copilot login`; su GHE.com `copilot login --host https://SUBDOMAIN.ghe.com`).
-- [ ] Repository del workshop clonato (Windows) oppure codespace aperto ([guida Codespaces](../../corso/codespaces.md)).
+- [ ] Repository del workshop clonato (Windows) oppure codespace del percorso B aperto ([guida Codespaces](../../corso/codespaces.md)): [![Open in GitHub Codespaces · percorso B](https://github.com/codespaces/badge.svg)](https://codespaces.new/congiuluc/copilot-cli-lab-java?quickstart=1&devcontainer_path=.devcontainer%2Fpercorso-b%2Fdevcontainer.json)
 - [ ] Un terminale aperto nella **root del repository**, sul branch `main`.
 - [ ] Windows: IBM RAD 9.6 (o Eclipse) e PowerShell 7 (`pwsh`).
 

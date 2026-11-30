@@ -1,19 +1,30 @@
 #!/usr/bin/env bash
 # Eseguito una sola volta alla creazione del codespace (postCreateCommand).
-# Scarica in anticipo dipendenze e plugin Maven dei due percorsi, così i lab partono subito.
+# Scarica in anticipo dipendenze e plugin Maven del percorso scelto, così i lab partono subito.
+# Uso: post-create.sh [a|b|tutti]   (predefinito: tutti)
 # Non interrompe la creazione del codespace se qualcosa fallisce: stampa cosa fare.
 set -u
 cd "$(dirname "$0")/../.."
 
-echo "== Preparazione del codespace per il workshop =="
+percorso="${1:-tutti}"
+case "$percorso" in
+  a|b|tutti) ;;
+  *) echo "Percorso sconosciuto: '$percorso' (usa a, b o tutti). Preparo entrambi."; percorso=tutti ;;
+esac
+
+echo "== Preparazione del codespace per il workshop (percorso: $percorso) =="
 find scripts tools -name '*.sh' -exec chmod +x {} + 2>/dev/null
 
 ok=1
-echo "-> Percorso A (Java 8): dipendenze e compilazione"
-mvn -B -ntp -q test-compile || { ok=0; echo "   Attenzione: compilazione del percorso A non riuscita (rete o mirror Maven?)."; }
+if [ "$percorso" != b ]; then
+  echo "-> Percorso A (Java 8): dipendenze e compilazione"
+  mvn -B -ntp -q test-compile || { ok=0; echo "   Attenzione: compilazione del percorso A non riuscita (rete o mirror Maven?)."; }
+fi
 
-echo "-> Percorso B (Java 7, release 7): dipendenze e compilazione"
-mvn -B -ntp -q -f java7-rad/pom.xml test-compile || { ok=0; echo "   Attenzione: compilazione del percorso B non riuscita."; }
+if [ "$percorso" != a ]; then
+  echo "-> Percorso B (Java 7, release 7): dipendenze e compilazione"
+  mvn -B -ntp -q -f java7-rad/pom.xml test-compile || { ok=0; echo "   Attenzione: compilazione del percorso B non riuscita."; }
+fi
 
 echo "-> Generatore del sito (facoltativo)"
 python3 -m pip install --quiet --user -r sito/requirements.txt >/dev/null 2>&1 || echo "   Generatore del sito non installato: serve solo per l'anteprima locale."
@@ -25,8 +36,12 @@ else
   echo "Copilot CLI non trovata: ricrea il codespace oppure esegui 'npm install -g @github/copilot'."
 fi
 if [ "$ok" = 1 ]; then
-  echo "Pronto. Apri labs/README.md e parti dal Lab 0 (percorso A) o dal Lab J7-0 (percorso B)."
+  case "$percorso" in
+    a) echo "Pronto. Apri labs/00-setup.md e parti dal Lab 0 (percorso A)." ;;
+    b) echo "Pronto. Apri labs/java7-rad/00-ambiente-rad.md e parti dal Lab J7-0 (percorso B)." ;;
+    *) echo "Pronto. Apri labs/README.md e parti dal Lab 0 (percorso A) o dal Lab J7-0 (percorso B)." ;;
+  esac
 else
-  echo "Preparazione parziale: rilancia 'bash scripts/codespaces/post-create.sh' quando la rete è disponibile."
+  echo "Preparazione parziale: rilancia 'bash scripts/codespaces/post-create.sh $percorso' quando la rete è disponibile."
 fi
 exit 0

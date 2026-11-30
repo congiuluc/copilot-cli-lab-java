@@ -12,6 +12,10 @@
 2. **Apri la [cheatsheet di Copilot CLI](../corso/cheatsheet-copilot-cli.md)** in una scheda a parte: comandi, scorciatoie, permessi e ricette in una pagina; tutti i comandi con descrizione nella [cheatsheet completa](../docs/cheatsheet-completa-copilot-cli.md).
 3. **Parti dal primo lab** del tuo percorso: [Lab 0 · Setup e primo avvio](../labs/00-setup.md) (percorso A) oppure [Lab J7-0 · Ambiente: RAD, Copilot CLI e cartella privata](../labs/java7-rad/00-ambiente-rad.md) (percorso B).
 
+| Codespace del percorso A | Codespace del percorso B |
+|---|---|
+| [![Open in GitHub Codespaces · percorso A](https://github.com/codespaces/badge.svg)](https://codespaces.new/congiuluc/copilot-cli-lab-java?quickstart=1&devcontainer_path=.devcontainer%2Fpercorso-a%2Fdevcontainer.json) | [![Open in GitHub Codespaces · percorso B](https://github.com/codespaces/badge.svg)](https://codespaces.new/congiuluc/copilot-cli-lab-java?quickstart=1&devcontainer_path=.devcontainer%2Fpercorso-b%2Fdevcontainer.json) |
+
 ## I due percorsi
 
 <div class="schede">

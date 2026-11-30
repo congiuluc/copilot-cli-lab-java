@@ -35,7 +35,7 @@ Dettagli e fonti ufficiali: [docs/disponibilita-piattaforme.md](../docs/disponib
 **Dove:** nel browser o sul tuo PC.
 
 - **Opzione A · Windows locale.** Usi PowerShell 7 sul tuo PC. Ti servono Git, JDK 8 o successivo con `JAVA_HOME`, Maven 3 e Copilot CLI. Apri PowerShell e prosegui dal passo 2.
-- **Opzione B · GitHub Codespaces.** Lavori in un computer Linux nel cloud, dal browser. Nel repository su GitHub scegli **Code › Codespaces › Create codespace**. Il dev container installa già JDK 17, Maven e Copilot CLI e scarica le dipendenze Maven. Segui la [guida a Codespaces](../corso/codespaces.md), poi apri il terminale (bash) in basso.
+- **Opzione B · GitHub Codespaces.** Lavori in un computer Linux nel cloud, dal browser. Fai clic su [![Open in GitHub Codespaces · percorso A](https://github.com/codespaces/badge.svg)](https://codespaces.new/congiuluc/copilot-cli-lab-java?quickstart=1&devcontainer_path=.devcontainer%2Fpercorso-a%2Fdevcontainer.json) (oppure, nella copia della tua organizzazione, **Code › Codespaces › … › New with options** e configurazione **Percorso A**). Il dev container installa già JDK 17, Maven e Copilot CLI e scarica le dipendenze Maven. Segui la [guida a Codespaces](../corso/codespaces.md), poi apri il terminale (bash) in basso.
 
 > [!NOTE]
 > In Codespaces il JDK è il 17, ma il progetto viene compilato per Java 8: i risultati attesi sono gli stessi di Windows.

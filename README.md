@@ -53,6 +53,12 @@ $ copilot
 
 In Codespaces l'accesso si fa con `/login` e un codice da inserire su https://github.com/login/device ([guida](corso/codespaces.md)).
 
+**Apri direttamente il codespace del tuo percorso**
+
+| Percorso A · Java 8 dal terminale | Percorso B · Java 7 legacy |
+|---|---|
+| [![Open in GitHub Codespaces · percorso A](https://github.com/codespaces/badge.svg)](https://codespaces.new/congiuluc/copilot-cli-lab-java?quickstart=1&devcontainer_path=.devcontainer%2Fpercorso-a%2Fdevcontainer.json) | [![Open in GitHub Codespaces · percorso B](https://github.com/codespaces/badge.svg)](https://codespaces.new/congiuluc/copilot-cli-lab-java?quickstart=1&devcontainer_path=.devcontainer%2Fpercorso-b%2Fdevcontainer.json) |
+
 ## Percorso A · Java 8 dal terminale
 
 | Lab | Modulo del deck | Durata | Cosa fate |
@@ -83,7 +89,15 @@ Verifica: `./scripts/verifica-lab-j7.ps1 <0|3|6|tutti>` (oppure `.sh`). Il modul
 
 ## GitHub Codespaces
 
-Il repository contiene un [dev container](.devcontainer/devcontainer.json): JDK 17, Maven, Copilot CLI, GitHub CLI e Python, con le dipendenze Maven scaricate alla creazione. Guida passo passo, costi e differenze rispetto a Windows: [corso/codespaces.md](corso/codespaces.md). Codespaces è disponibile su GitHub.com e su GHE.com (tutte le regioni di data residency), sui repository di organizzazione ([Feature overview GHE.com](https://docs.github.com/en/enterprise-cloud@latest/admin/data-residency/feature-overview-for-github-enterprise-cloud-with-data-residency)).
+Il repository contiene tre dev container con JDK 17, Maven, Copilot CLI, GitHub CLI e Python, che differiscono per le dipendenze Maven scaricate alla creazione e per il primo lab aperto:
+
+| Configurazione | Prepara | Apre | Pulsante |
+|---|---|---|---|
+| [`percorso-a`](.devcontainer/percorso-a/devcontainer.json) | progetto nella root (Java 8) | Lab 0 | [![Open in GitHub Codespaces · percorso A](https://github.com/codespaces/badge.svg)](https://codespaces.new/congiuluc/copilot-cli-lab-java?quickstart=1&devcontainer_path=.devcontainer%2Fpercorso-a%2Fdevcontainer.json) |
+| [`percorso-b`](.devcontainer/percorso-b/devcontainer.json) | modulo `java7-rad` (release 7) | Lab J7-0 | [![Open in GitHub Codespaces · percorso B](https://github.com/codespaces/badge.svg)](https://codespaces.new/congiuluc/copilot-cli-lab-java?quickstart=1&devcontainer_path=.devcontainer%2Fpercorso-b%2Fdevcontainer.json) |
+| [predefinita](.devcontainer/devcontainer.json) | entrambi i percorsi | `labs/README.md` | **Code › Codespaces › Create codespace on main** |
+
+I pulsanti puntano a `congiuluc/copilot-cli-lab-java`: nella copia della tua organizzazione usa **Code › Codespaces › … › New with options** e scegli la configurazione in **Dev container configuration**. Guida passo passo, costi e differenze rispetto a Windows: [corso/codespaces.md](corso/codespaces.md). Codespaces è disponibile su GitHub.com e su GHE.com (tutte le regioni di data residency), sui repository di organizzazione ([Feature overview GHE.com](https://docs.github.com/en/enterprise-cloud@latest/admin/data-residency/feature-overview-for-github-enterprise-cloud-with-data-residency)).
 
 ## Sito del corso (GitHub Pages)
 

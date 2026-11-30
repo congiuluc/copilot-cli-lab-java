@@ -1,0 +1,40 @@
+{
+  // Codespace del percorso B (Java 7 legacy, caso Feedback distinta): prepara solo il modulo java7-rad.
+  // JDK 17 + Maven compilano il modulo con release 7 (dal JDK 20 non sarebbe più possibile).
+  "name": "Percorso B · Java 7 legacy (Feedback distinta)",
+  "image": "mcr.microsoft.com/devcontainers/java:17",
+  "features": {
+    "ghcr.io/devcontainers/features/java:1": {
+      "version": "none",
+      "installMaven": true
+    },
+    "ghcr.io/devcontainers/features/copilot-cli:1": {},
+    "ghcr.io/devcontainers/features/github-cli:1": {},
+    "ghcr.io/devcontainers/features/python:1": {
+      "version": "3.12"
+    }
+  },
+  "hostRequirements": {
+    "cpus": 2
+  },
+  "containerEnv": {
+    "TZ": "Europe/Rome"
+  },
+  "postCreateCommand": "bash scripts/codespaces/post-create.sh b",
+  "customizations": {
+    "vscode": {
+      "extensions": [
+        "vscjava.vscode-java-pack"
+      ],
+      "settings": {
+        "terminal.integrated.defaultProfile.linux": "bash",
+        "java.configuration.updateBuildConfiguration": "automatic"
+      }
+    },
+    "codespaces": {
+      "openFiles": [
+        "labs/java7-rad/00-ambiente-rad.md"
+      ]
+    }
+  }
+}

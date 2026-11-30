@@ -17,6 +17,8 @@ Ti bastano sei concetti. Li ritrovi spiegati con esempi nella [cheatsheet di Cop
 
 Non hai Java, Maven o Copilot sul tuo PC? Lavora nel browser con GitHub Codespaces: segui la [guida a Codespaces](../corso/codespaces.md) e poi il [Lab 0](00-setup.md).
 
+[![Open in GitHub Codespaces · percorso A](https://github.com/codespaces/badge.svg)](https://codespaces.new/congiuluc/copilot-cli-lab-java?quickstart=1&devcontainer_path=.devcontainer%2Fpercorso-a%2Fdevcontainer.json)
+
 ## I laboratori
 
 | Lab | Modulo del deck | Durata | Cosa produci | Verifica |
@@ -34,7 +36,7 @@ Non hai Java, Maven o Copilot sul tuo PC? Lavora nel browser con GitHub Codespac
 ## Dove lavori: Windows o Codespaces
 
 - **Windows locale**: terminale PowerShell 7, JDK 8 o successivo, Maven 3, Git e Copilot CLI installati sul tuo PC.
-- **GitHub Codespaces**: terminale bash nel browser o in VS Code; il dev container del repository installa già JDK 17, Maven e Copilot CLI.
+- **GitHub Codespaces**: terminale bash nel browser o in VS Code; il dev container del percorso A (`.devcontainer/percorso-a`) installa già JDK 17, Maven e Copilot CLI.
 
 I risultati attesi sono gli stessi nei due ambienti.
 

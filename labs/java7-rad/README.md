@@ -2,7 +2,7 @@
 
 Per chi sviluppa applicazioni **Java 7 su WebSphere** con **IBM RAD 9.6** (o Eclipse) e vuole usare **GitHub Copilot CLI** in un terminale accanto all'IDE, su un codice che somiglia a quello di tutti i giorni: EJB, JDBC con SQL scritto a mano, configurazione per ambiente, nessun test automatico.
 
-Si lavora anche da **GitHub Codespaces** (terminale bash, JDK 17 che compila per Java 7): vedi la [guida Codespaces](../../corso/codespaces.md). Comandi e scorciatoie della CLI: [cheatsheet](../../corso/cheatsheet-copilot-cli.md).
+Si lavora anche da **GitHub Codespaces** (terminale bash, JDK 17 che compila per Java 7): vedi la [guida Codespaces](../../corso/codespaces.md). [![Open in GitHub Codespaces · percorso B](https://github.com/codespaces/badge.svg)](https://codespaces.new/congiuluc/copilot-cli-lab-java?quickstart=1&devcontainer_path=.devcontainer%2Fpercorso-b%2Fdevcontainer.json) Comandi e scorciatoie della CLI: [cheatsheet](../../corso/cheatsheet-copilot-cli.md).
 
 ## Lo scenario
 
