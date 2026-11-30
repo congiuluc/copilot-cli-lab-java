@@ -7,7 +7,7 @@
 #      sola-lettura = solo gli strumenti view, grep e glob (Copilot non puo' modificare file ne' eseguire comandi)
 # Cartella privata: $HB_PRIVATO oppure ~/hb-privato (crearla con ./scripts/j7/prepara-cartella-privata.sh).
 set -u
-radice="$(cd "$(dirname "$0")/../.." && pwd)"
+radice="$(cd "$(dirname "$0")/../.." && pwd -P)"
 privato="${HB_PRIVATO:-$HOME/hb-privato}"
 
 if [ ! -f "$privato/AGENTS.md" ]; then
@@ -15,9 +15,9 @@ if [ ! -f "$privato/AGENTS.md" ]; then
   echo "Creala con ./scripts/j7/prepara-cartella-privata.sh oppure imposta HB_PRIVATO."
   exit 1
 fi
-privato="$(cd "$privato" && pwd)"
-case "$privato/" in
-  "$radice"/*) echo "La cartella privata $privato e' dentro il repository: spostala fuori (es. ~/hb-privato)."; exit 1 ;;
+privato="$(cd "$privato" && pwd -P)"
+case "$privato" in
+  "$radice"|"$radice"/*) echo "La cartella privata $privato deve restare fuori dal repository (es. ~/hb-privato)."; exit 1 ;;
 esac
 command -v copilot >/dev/null 2>&1 || { echo "Copilot CLI non trovata nel PATH (vedi Lab J7-0)."; exit 1; }
 

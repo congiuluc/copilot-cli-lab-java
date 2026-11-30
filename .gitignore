@@ -1,6 +1,7 @@
 # Build
 target/
 *.class
+__pycache__/
 # IDE (RAD / Eclipse / IntelliJ)
 .project
 .classpath

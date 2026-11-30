@@ -10,6 +10,9 @@ Uso:
   python sito/costruisci.py --uscita cartella
   python sito/costruisci.py --controlla      # fallisce se trova link interni rotti
 
+Una cartella di uscita esistente viene sostituita solo se vuota o riconosciuta come sito
+generato da questo script; la radice del repository e le sue cartelle superiori sono vietate.
+
 Anteprima locale:
   python -m http.server 8000 --directory _site   # poi apri http://localhost:8000
 
@@ -38,6 +41,8 @@ from pygments.util import ClassNotFound
 
 QUI = os.path.dirname(os.path.abspath(__file__))
 RADICE = os.path.dirname(QUI)
+MARCATORE_SITO = "generato da sito/costruisci.py\n"
+VOCI_SITO_GENERATO = {".nojekyll", "404.html", "assets", "corso", "docs", "index.html", "labs"}
 
 ALIAS_LINGUAGGI = {"ps1": "powershell", "pwsh": "powershell", "sh": "bash", "shell": "bash",
                    "yml": "yaml", "md": "markdown", "text": "text", "": "text"}
@@ -140,9 +145,13 @@ def slug(testo, usati):
     return candidato
 
 
+class PercorsoUscitaNonSicuro(ValueError):
+    pass
+
+
 class Costruttore:
     def __init__(self, uscita):
-        self.uscita = uscita
+        self.uscita = os.path.abspath(uscita)
         self.struttura, self.pagine = carica_struttura()
         self.per_file = {p["file"]: p for p in self.pagine}
         self.repo_url = url_repository()
@@ -298,9 +307,7 @@ class Costruttore:
             f.write(contenuto)
 
     def costruisci(self):
-        if os.path.isdir(self.uscita):
-            shutil.rmtree(self.uscita)
-        os.makedirs(self.uscita)
+        self._prepara_uscita()
         for pagina in self.pagine:
             self.converti(pagina)
         for i, pagina in enumerate(self.pagine):
@@ -309,7 +316,56 @@ class Costruttore:
             self.scrivi_pagina(pagina, precedente, successiva)
         self.risorse()
         self.pagina_404()
+        with open(os.path.join(self.uscita, ".nojekyll"), "w", encoding="utf-8") as f:
+            f.write(MARCATORE_SITO)
         return len(self.pagine)
+
+    def _prepara_uscita(self):
+        uscita_originale = self.uscita
+        uscita = os.path.realpath(uscita_originale)
+        radice = os.path.realpath(RADICE)
+        try:
+            comune = os.path.commonpath((radice, uscita))
+        except ValueError:
+            comune = ""
+        if os.path.normcase(comune) == os.path.normcase(uscita):
+            raise PercorsoUscitaNonSicuro(
+                f"La cartella di uscita non puo' essere la radice del repository o una sua cartella superiore: {uscita}"
+            )
+        if os.path.islink(uscita_originale):
+            raise PercorsoUscitaNonSicuro(f"La cartella di uscita non puo' essere un collegamento simbolico: {uscita_originale}")
+        if os.path.exists(uscita):
+            if not os.path.isdir(uscita):
+                raise PercorsoUscitaNonSicuro(f"La cartella di uscita esiste ma non e' una directory: {uscita}")
+            voci = set(os.listdir(uscita))
+            if voci and not self._e_sito_generato(uscita, voci):
+                raise PercorsoUscitaNonSicuro(
+                    f"La cartella di uscita contiene file non riconosciuti come sito generato: {uscita}"
+                )
+            if voci:
+                shutil.rmtree(uscita)
+            else:
+                os.rmdir(uscita)
+        self.uscita = uscita
+        os.makedirs(self.uscita)
+
+    @staticmethod
+    def _e_sito_generato(uscita, voci):
+        if voci != VOCI_SITO_GENERATO:
+            return False
+        marcatore = os.path.join(uscita, ".nojekyll")
+        try:
+            with open(marcatore, encoding="utf-8") as file:
+                contenuto = file.read()
+        except OSError:
+            return False
+        if contenuto == MARCATORE_SITO:
+            return True
+        return (
+            contenuto == ""
+            and all(os.path.isfile(os.path.join(uscita, nome)) for nome in ("404.html", "index.html"))
+            and all(os.path.isdir(os.path.join(uscita, nome)) for nome in ("assets", "corso", "docs", "labs"))
+        )
 
     def risorse(self):
         cartella = os.path.join(self.uscita, "assets")
@@ -340,7 +396,10 @@ def main():
     parser.add_argument("--controlla", action="store_true", help="errore se ci sono link interni rotti")
     argomenti = parser.parse_args()
     costruttore = Costruttore(os.path.abspath(argomenti.uscita))
-    totale = costruttore.costruisci()
+    try:
+        totale = costruttore.costruisci()
+    except PercorsoUscitaNonSicuro as errore:
+        parser.error(str(errore))
     print(f"Sito generato in {argomenti.uscita}: {totale} pagine")
     if not costruttore.repo_url:
         print("Nota: URL del repository sconosciuto, i link ai file del repository restano relativi "

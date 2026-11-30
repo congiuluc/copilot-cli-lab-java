@@ -15,8 +15,11 @@ if (-not (Test-Path (Join-Path $privato 'AGENTS.md'))) {
     exit 1
 }
 $privato = (Resolve-Path $privato).Path
-if ($privato.StartsWith($radice + [System.IO.Path]::DirectorySeparatorChar, [System.StringComparison]::OrdinalIgnoreCase)) {
-    Write-Host "La cartella privata $privato e' dentro il repository: spostala fuori (es. C:\progetti\hb-privato)." -ForegroundColor Red
+$radice = [System.IO.Path]::GetFullPath($radice).TrimEnd([System.IO.Path]::DirectorySeparatorChar, [System.IO.Path]::AltDirectorySeparatorChar)
+$privato = [System.IO.Path]::GetFullPath($privato).TrimEnd([System.IO.Path]::DirectorySeparatorChar, [System.IO.Path]::AltDirectorySeparatorChar)
+if ($privato.Equals($radice, [System.StringComparison]::OrdinalIgnoreCase) -or
+    $privato.StartsWith($radice + [System.IO.Path]::DirectorySeparatorChar, [System.StringComparison]::OrdinalIgnoreCase)) {
+    Write-Host "La cartella privata $privato deve restare fuori dal repository: spostala fuori (es. C:\progetti\hb-privato)." -ForegroundColor Red
     exit 1
 }
 if (-not (Get-Command copilot -ErrorAction SilentlyContinue)) { Write-Host "Copilot CLI non trovata nel PATH (vedi Lab J7-0)." -ForegroundColor Red; exit 1 }

@@ -27,6 +27,7 @@ Su macOS/Linux usate `python3` al posto di `py`. Per avere nell'anteprima anche 
 - I link relativi ad altri Markdown pubblicati diventano link tra pagine del sito; i link a file non pubblicati (codice, script) puntano al file sul repository.
 - Gli avvisi in stile GitHub (`> [!NOTE]`, `> [!TIP]`, `> [!WARNING]`…) vengono resi come riquadri colorati, come su GitHub.
 - `--controlla` fa fallire la build se un link interno non porta a nulla: lo esegue anche la CI.
+- `--uscita` può indicare una cartella nuova o vuota; una cartella esistente non vuota viene sostituita solo se riconosciuta come sito generato. La radice del repository e le sue cartelle superiori non sono destinazioni valide.
 - Una nuova pagina va aggiunta in `struttura.json`, altrimenti non compare nel sito (e i link verso di essa puntano al repository).
 
 Pubblicazione: [`.github/workflows/pages.yml`](../.github/workflows/pages.yml) · documentazione: [Using custom workflows with GitHub Pages](https://docs.github.com/en/pages/getting-started-with-github-pages/using-custom-workflows-with-github-pages).
