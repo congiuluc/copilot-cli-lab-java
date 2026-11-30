@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="it" class="tema-scuro">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>$titolo_pagina · $titolo_sito</title>
+<meta name="description" content="$sottotitolo_sito">
+<meta name="sito-base" content="$base">
+<meta name="sito-pagina" content="$url_pagina">
+<script>try{var t=localStorage.getItem("copilot-corso:tema");if(t){document.documentElement.className="tema-"+t;}}catch(e){}document.documentElement.classList.add("js");</script>
+<link rel="stylesheet" href="${base}assets/stile.css">
+<link rel="stylesheet" href="${base}assets/codice.css">
+<link rel="stylesheet" href="${base}assets/presentazione.css">
+</head>
+<body class="presentazione">
+<main id="palco" class="palco" aria-label="$titolo_pagina" tabindex="-1">
+$slide
+</main>
+
+<section class="relatore" aria-label="Vista relatore" hidden>
+  <p class="relatore-etichetta">Slide successiva</p>
+  <div class="anteprima"></div>
+  <div class="cronometro">
+    <span><small>Tempo</small><strong class="trascorso">00:00</strong></span>
+    <span><small>Ora</small><strong class="orologio">--:--</strong></span>
+    <button type="button" data-azione="azzera-tempo">Azzera</button>
+  </div>
+</section>
+
+<aside class="pannello-note" aria-label="Note per il trainer" hidden>
+  <p class="relatore-etichetta">Note per il trainer</p>
+  <div class="note-contenuto"></div>
+</aside>
+
+<div class="panoramica" role="dialog" aria-modal="true" aria-label="Panoramica delle slide" hidden>
+  <div class="panoramica-testata"><strong>Panoramica</strong><button type="button" data-azione="panoramica">Chiudi (Esc)</button></div>
+  <div class="griglia"></div>
+</div>
+
+<div class="aiuto" role="dialog" aria-modal="true" aria-label="Comandi da tastiera" hidden>
+  <div class="aiuto-finestra">
+    <h2>Comandi da tastiera</h2>
+    <table>
+      <tr><td><kbd>→</kbd> <kbd>Spazio</kbd> <kbd>PagGiù</kbd></td><td>slide successiva</td></tr>
+      <tr><td><kbd>←</kbd> <kbd>PagSu</kbd></td><td>slide precedente</td></tr>
+      <tr><td><kbd>Home</kbd> <kbd>Fine</kbd></td><td>prima e ultima slide</td></tr>
+      <tr><td>numero + <kbd>Invio</kbd></td><td>vai alla slide</td></tr>
+      <tr><td><kbd>O</kbd></td><td>panoramica delle slide</td></tr>
+      <tr><td><kbd>N</kbd></td><td>note per il trainer</td></tr>
+      <tr><td><kbd>S</kbd></td><td>vista relatore in una nuova finestra (sincronizzata)</td></tr>
+      <tr><td><kbd>F</kbd></td><td>schermo intero</td></tr>
+      <tr><td><kbd>T</kbd></td><td>tema chiaro / scuro</td></tr>
+      <tr><td><kbd>Esc</kbd></td><td>chiude panoramica, note e aiuto</td></tr>
+    </table>
+    <button type="button" data-azione="aiuto">Chiudi</button>
+  </div>
+</div>
+
+<nav class="comandi" aria-label="Comandi della presentazione">
+  <a class="esci" href="$home" title="Torna al sito del corso">← Sito</a>
+  <button type="button" data-azione="precedente" aria-label="Slide precedente" title="Precedente (←)">‹</button>
+  <span class="contatore" aria-hidden="true">1 / $totale</span>
+  <button type="button" data-azione="successiva" aria-label="Slide successiva" title="Successiva (→)">›</button>
+  <span class="spazio"></span>
+  <button type="button" data-azione="panoramica" title="Panoramica (O)">Panoramica</button>
+  <button type="button" data-azione="note" title="Note per il trainer (N)" aria-pressed="false">Note</button>
+  <button type="button" data-azione="relatore" title="Vista relatore in una nuova finestra (S)">Relatore</button>
+  <button type="button" data-azione="schermo" title="Schermo intero (F)" aria-label="Schermo intero">⛶</button>
+  <button type="button" data-azione="tema" title="Tema chiaro/scuro (T)" aria-label="Cambia tema chiaro/scuro">◐</button>
+  <button type="button" data-azione="stampa" title="Stampa o salva in PDF" aria-label="Stampa o salva in PDF">⎙</button>
+  <button type="button" data-azione="aiuto" title="Comandi da tastiera (?)" aria-label="Comandi da tastiera">?</button>
+</nav>
+<div class="progresso" aria-hidden="true"><span></span></div>
+<p class="annuncio" aria-live="polite"></p>
+
+<script src="${base}assets/presentazione.js"></script>
+</body>
+</html>

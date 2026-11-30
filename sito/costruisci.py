@@ -49,6 +49,12 @@ ALIAS_LINGUAGGI = {"ps1": "powershell", "pwsh": "powershell", "sh": "bash", "she
 TITOLI_AVVISI = {"NOTE": "Nota", "TIP": "Suggerimento", "IMPORTANT": "Importante",
                  "WARNING": "Attenzione", "CAUTION": "Cautela"}
 
+TIPO_PRESENTAZIONE = "presentazione"
+RE_RECINTO = re.compile(r"^ {0,3}(`{3,}|~{3,})")
+RE_SEPARATORE_SLIDE = re.compile(r"^---\s*$")
+RE_NOTE_SLIDE = re.compile(r"^Note:\s*(.*)$")
+RE_CLASSI_SLIDE = re.compile(r"^<!--\s*slide:\s*([a-z0-9\- ]+?)\s*-->\s*$")
+
 
 # ---------------------------------------------------------------------------
 # Struttura del sito
@@ -149,6 +155,52 @@ class PercorsoUscitaNonSicuro(ValueError):
     pass
 
 
+def dividi_slide(sorgente):
+    """Divide il Markdown di una presentazione in slide.
+
+    Una riga con solo `---` separa due slide; da una riga che inizia con `Note:` fino alla fine
+    della slide ci sono le note del trainer; `<!-- slide: classe ... -->` aggiunge classi CSS.
+    Dentro i blocchi di codice queste righe restano testo normale.
+    """
+    slide = []
+    corrente = {"righe": [], "note": [], "classi": []}
+    in_note, recinto = False, None
+
+    def chiudi():
+        markdown = "\n".join(corrente["righe"]).strip("\n")
+        note = "\n".join(corrente["note"]).strip("\n")
+        if markdown.strip() or note.strip():
+            slide.append({"markdown": markdown, "note": note, "classi": corrente["classi"]})
+
+    for riga in sorgente.splitlines():
+        if recinto is None:
+            if RE_SEPARATORE_SLIDE.match(riga):
+                chiudi()
+                corrente = {"righe": [], "note": [], "classi": []}
+                in_note = False
+                continue
+            classi = RE_CLASSI_SLIDE.match(riga)
+            if classi:
+                corrente["classi"].extend(classi.group(1).split())
+                continue
+            note = RE_NOTE_SLIDE.match(riga)
+            if note and not in_note:
+                in_note = True
+                if note.group(1):
+                    corrente["note"].append(note.group(1))
+                continue
+            apertura = RE_RECINTO.match(riga)
+            if apertura:
+                recinto = apertura.group(1)
+        else:
+            chiusura = riga.strip()
+            if chiusura.startswith(recinto) and set(chiusura) == {recinto[0]}:
+                recinto = None
+        (corrente["note"] if in_note else corrente["righe"]).append(riga)
+    chiudi()
+    return slide
+
+
 class Costruttore:
     def __init__(self, uscita):
         self.uscita = os.path.abspath(uscita)
@@ -170,6 +222,8 @@ class Costruttore:
         self.md.add_render_rule("html_inline", regola_html)
         with open(os.path.join(QUI, "modello.html"), encoding="utf-8") as f:
             self.modello = Template(f.read())
+        with open(os.path.join(QUI, "presentazione.html"), encoding="utf-8") as f:
+            self.modello_presentazione = Template(f.read())
 
     # -- link --------------------------------------------------------------
     def _regola_link(self, renderer, tokens, idx, options, env):
@@ -215,31 +269,67 @@ class Costruttore:
         return href, False
 
     # -- singola pagina ------------------------------------------------------
-    def converti(self, pagina):
-        with open(os.path.join(RADICE, *pagina["file"].split("/")), encoding="utf-8") as f:
-            sorgente = f.read()
-        env = {"file": pagina["file"], "url": pagina["url"]}
+    def _rendi(self, sorgente, env, usati):
+        """Markdown → HTML con ancore sui titoli, avvisi e tabelle; restituisce anche i titoli."""
         tokens = self.md.parse(sorgente, env)
-        usati, indice, titolo = set(), [], pagina.get("titolo")
+        titoli = []
         for i, token in enumerate(tokens):
             if token.type != "heading_open":
                 continue
             testo = testo_semplice(tokens[i + 1].content)
             ancora = slug(testo, usati)
             token.attrSet("id", ancora)
-            livello = int(token.tag[1])
-            if livello == 1 and not titolo:
-                titolo = testo
-            if livello in (2, 3):
-                indice.append((livello, testo, ancora))
+            titoli.append((int(token.tag[1]), testo, ancora))
         corpo = self.md.renderer.render(tokens, self.md.options, env)
         corpo = re.sub(r"<blockquote>\s*<p>\[!(NOTE|TIP|IMPORTANT|WARNING|CAUTION)\]\s*(.*?)</blockquote>",
                        self._avviso, corpo, flags=re.S)
         corpo = re.sub(r"<table>", '<div class="tabella"><table>', corpo).replace("</table>", "</table></div>")
+        return corpo, titoli
+
+    @staticmethod
+    def _solo_testo(corpo):
+        return re.sub(r"\s+", " ", html.unescape(re.sub(r"<[^>]+>", " ", corpo))).strip()
+
+    def converti(self, pagina):
+        with open(os.path.join(RADICE, *pagina["file"].split("/")), encoding="utf-8") as f:
+            sorgente = f.read()
+        env = {"file": pagina["file"], "url": pagina["url"]}
+        corpo, titoli = self._rendi(sorgente, env, set())
+        titolo = pagina.get("titolo") or next((t for l, t, _ in titoli if l == 1), None)
+        pagina["titolo_completo"] = titolo or pagina["file"]
+        pagina["indice"] = [(l, t, a) for l, t, a in titoli if l in (2, 3)]
+        pagina["html"] = corpo
+        pagina["testo"] = self._solo_testo(corpo)
+
+    def converti_presentazione(self, pagina):
+        with open(os.path.join(RADICE, *pagina["file"].split("/")), encoding="utf-8") as f:
+            slide = dividi_slide(f.read())
+        if not slide:
+            raise ValueError(f"La presentazione {pagina['file']} non contiene slide")
+        env = {"file": pagina["file"], "url": pagina["url"]}
+        usati, parti, testi, indice = set(), [], [], []
+        titolo = pagina.get("titolo")
+        for numero, s in enumerate(slide, 1):
+            corpo, titoli = self._rendi(s["markdown"], env, usati)
+            note = self._rendi(s["note"], env, usati)[0] if s["note"].strip() else ""
+            titolo_slide = titoli[0][1] if titoli else f"Slide {numero}"
+            if not titolo:
+                titolo = next((t for l, t, _ in titoli if l == 1), None)
+            indice.append((2, titolo_slide, f"slide-{numero}"))
+            testi.append(self._solo_testo(corpo))
+            classi = " ".join(["slide"] + s["classi"])
+            etichetta = html.escape(f"{numero} di {len(slide)}: {titolo_slide}")
+            parti.append(
+                f'<section class="{classi}" id="slide-{numero}" data-numero="{numero}" '
+                f'data-titolo="{html.escape(titolo_slide)}" aria-roledescription="slide" aria-label="{etichetta}">\n'
+                f'<div class="slide-corpo">\n{corpo}</div>\n'
+                + (f'<aside class="note-relatore" aria-label="Note per il trainer">\n{note}</aside>\n' if note else "")
+                + "</section>")
         pagina["titolo_completo"] = titolo or pagina["file"]
         pagina["indice"] = indice
-        pagina["html"] = corpo
-        pagina["testo"] = re.sub(r"\s+", " ", html.unescape(re.sub(r"<[^>]+>", " ", corpo))).strip()
+        pagina["html"] = "\n".join(parti)
+        pagina["totale_slide"] = len(slide)
+        pagina["testo"] = " ".join(testi)
 
     @staticmethod
     def _avviso(m):
@@ -258,8 +348,9 @@ class Costruttore:
                 attuale = ' aria-current="page"' if p["url"] == corrente["url"] else ""
                 etichetta = html.escape(p.get("breve") or p["titolo_completo"])
                 lab = f' data-lab="{p["url"]}"' if p["tipo"] == "lab" else ""
+                stato = "▶ slide" if p["tipo"] == TIPO_PRESENTAZIONE else ""
                 parti.append(f'<li><a href="{relativo(p["url"], corrente["url"])}"{attuale}{lab}>'
-                             f'<span class="menu-testo">{etichetta}</span><span class="menu-stato"></span></a></li>')
+                             f'<span class="menu-testo">{etichetta}</span><span class="menu-stato">{stato}</span></a></li>')
             parti.append("</ul></details>")
         parti.append("</nav>")
         return "".join(parti)
@@ -301,6 +392,23 @@ class Costruttore:
                   if self.repo_url else ""),
             data=datetime.date.today().strftime("%d/%m/%Y"),
         )
+        self._scrivi_file(url, contenuto)
+
+    def scrivi_presentazione(self, pagina):
+        url = pagina["url"]
+        contenuto = self.modello_presentazione.substitute(
+            titolo_pagina=html.escape(pagina["titolo_completo"]),
+            titolo_sito=html.escape(self.struttura["titolo"]),
+            sottotitolo_sito=html.escape(self.struttura.get("sottotitolo", "")),
+            base=base_di(url),
+            home=relativo("index.html", url),
+            url_pagina=url,
+            totale=pagina["totale_slide"],
+            slide=pagina["html"],
+        )
+        self._scrivi_file(url, contenuto)
+
+    def _scrivi_file(self, url, contenuto):
         destinazione = os.path.join(self.uscita, *url.split("/"))
         os.makedirs(os.path.dirname(destinazione), exist_ok=True)
         with open(destinazione, "w", encoding="utf-8", newline="\n") as f:
@@ -309,11 +417,18 @@ class Costruttore:
     def costruisci(self):
         self._prepara_uscita()
         for pagina in self.pagine:
-            self.converti(pagina)
-        for i, pagina in enumerate(self.pagine):
-            precedente = self.pagine[i - 1] if i > 0 else None
-            successiva = self.pagine[i + 1] if i + 1 < len(self.pagine) else None
+            if pagina["tipo"] == TIPO_PRESENTAZIONE:
+                self.converti_presentazione(pagina)
+            else:
+                self.converti(pagina)
+        sequenza = [p for p in self.pagine if p["tipo"] != TIPO_PRESENTAZIONE]
+        for i, pagina in enumerate(sequenza):
+            precedente = sequenza[i - 1] if i > 0 else None
+            successiva = sequenza[i + 1] if i + 1 < len(sequenza) else None
             self.scrivi_pagina(pagina, precedente, successiva)
+        for pagina in self.pagine:
+            if pagina["tipo"] == TIPO_PRESENTAZIONE:
+                self.scrivi_presentazione(pagina)
         self.risorse()
         self.pagina_404()
         with open(os.path.join(self.uscita, ".nojekyll"), "w", encoding="utf-8") as f:

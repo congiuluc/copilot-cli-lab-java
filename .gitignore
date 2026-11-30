@@ -7,6 +7,7 @@ __pycache__/
 .classpath
 .settings/
 .idea/
+.playwright-mcp/
 *.iml
 # ...tranne la configurazione condivisa del progetto RAD del percorso B
 !/java7-rad/.project

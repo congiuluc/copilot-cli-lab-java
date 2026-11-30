@@ -201,6 +201,16 @@
           "breve": "BUG-J7-02"
         }
       ]
+    },
+    {
+      "titolo": "Per il trainer",
+      "tipo": "presentazione",
+      "pagine": [
+        {
+          "file": "corso/presentazione-trainer.md",
+          "breve": "Presentazione del corso"
+        }
+      ]
     }
   ]
 }

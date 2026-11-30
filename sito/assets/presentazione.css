@@ -1,0 +1,164 @@
+/* Presentazione del corso: slide 1280×720 scalate sulla finestra da presentazione.js. */
+
+body.presentazione { line-height: 1.45; }
+
+/* ---------- slide ---------- */
+.slide {
+  position: relative; box-sizing: border-box; width: 1280px; height: 720px; padding: 56px 72px 48px;
+  background: radial-gradient(110% 120% at 100% 0%, var(--accento-tenue), transparent 55%), var(--superficie);
+  color: var(--testo); font-size: 26px; overflow: hidden;
+}
+.slide::after {
+  content: attr(data-numero); position: absolute; right: 28px; bottom: 16px; font-size: 16px; color: var(--testo-tenue);
+}
+.slide-corpo { height: 100%; overflow: auto; }
+.slide h1, .slide h2, .slide h3 { line-height: 1.15; margin: 0 0 .5em; scroll-margin: 0; }
+.slide h1 { font-size: 56px; }
+.slide h2 { font-size: 40px; color: var(--testo); }
+.slide h2::after { content: ""; display: block; width: 72px; height: 4px; margin-top: 14px; border-radius: 4px; background: var(--accento); }
+.slide h3 { font-size: 30px; color: var(--accento); }
+.slide p, .slide ul, .slide ol { margin: 0 0 .6em; }
+.slide li { margin: 0 0 .3em; }
+.slide li > ul, .slide li > ol { margin: .3em 0 0; font-size: .9em; }
+.slide a { color: var(--link); }
+.slide strong { color: var(--accento-forte, var(--accento)); }
+.slide code { font-family: "Cascadia Code", "Cascadia Mono", Consolas, "SFMono-Regular", Menlo, monospace; font-size: .85em;
+  padding: .1em .35em; border-radius: 6px; background: var(--codice-sfondo); }
+.slide pre { margin: 0 0 .8em; padding: 16px 20px; border-radius: 12px; border: 1px solid var(--bordo);
+  background: var(--codice-sfondo); overflow: auto; font-size: 20px; line-height: 1.4; white-space: pre-wrap; overflow-wrap: anywhere; }
+.slide pre code { padding: 0; background: none; font-size: inherit; white-space: pre-wrap; overflow-wrap: anywhere; }
+.slide kbd { display: inline-block; padding: 0 .35em; border: 1px solid var(--bordo); border-bottom-width: 3px; border-radius: 6px;
+  background: var(--superficie-2); font: .8em "Cascadia Mono", Consolas, monospace; color: var(--testo); }
+.slide table { border-collapse: collapse; width: 100%; font-size: 21px; }
+.slide th, .slide td { padding: 8px 14px; border-bottom: 1px solid var(--bordo); text-align: left; vertical-align: top; }
+.slide th { background: var(--superficie-2); }
+.slide tr:last-child td { border-bottom: 0; }
+.slide .tabella { margin-bottom: .8em; }
+.slide .avviso { font-size: .9em; }
+.slide .schede { grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 20px; }
+.slide .scheda strong { font-size: 26px; color: var(--testo); }
+.slide .scheda span { font-size: 19px; }
+.slide .scheda .icona { font-size: 34px; }
+.slide blockquote { margin: 0 0 .8em; padding: .2em 0 .2em 1em; border-left: 4px solid var(--accento); color: var(--testo-tenue); }
+.slide img { max-width: 100%; max-height: 520px; }
+
+.slide.densa { font-size: 21px; }
+.slide.densa h2 { font-size: 34px; }
+.slide.densa pre { font-size: 17px; }
+.slide.densa table { font-size: 18px; }
+
+.slide.titolo .slide-corpo, .slide.sezione .slide-corpo, .slide.pausa .slide-corpo {
+  display: flex; flex-direction: column; justify-content: center;
+}
+.slide.titolo { background: radial-gradient(90% 120% at 0% 0%, rgba(163, 113, 247, .45), transparent 60%),
+  radial-gradient(80% 100% at 100% 100%, rgba(88, 166, 255, .25), transparent 60%), var(--superficie); }
+.slide.titolo h1 { font-size: 68px; }
+.slide.titolo p { color: var(--testo-tenue); font-size: 30px; }
+.slide.sezione { background: linear-gradient(135deg, var(--accento-tenue), transparent 70%), var(--superficie-2); }
+.slide.sezione h1 { font-size: 72px; }
+.slide.sezione p { color: var(--testo-tenue); font-size: 30px; }
+.slide.pausa { text-align: center; }
+.slide.pausa h1 { font-size: 80px; }
+.slide.lab { background: linear-gradient(180deg, rgba(63, 185, 80, .14), transparent 45%), var(--superficie); }
+.slide.lab h2::after { background: var(--successo); }
+
+.note-relatore { display: none; }
+
+/* ---------- senza JavaScript: slide in colonna ---------- */
+html:not(.js) .palco { display: flex; flex-direction: column; align-items: center; gap: 24px; padding: 24px 0 96px; }
+html:not(.js) .slide { border: 1px solid var(--bordo); border-radius: 12px; height: auto; min-height: 720px; }
+html:not(.js) .slide-corpo { height: auto; min-height: 616px; }
+html:not(.js) .note-relatore { display: block; margin-top: 24px; padding: 16px 24px; border-radius: 12px;
+  border: 1px dashed var(--bordo); background: var(--superficie-2); font-size: 18px; }
+html:not(.js) .comandi, html:not(.js) .progresso { display: none; }
+
+/* ---------- motore attivo ---------- */
+html.js, html.js body.presentazione { height: 100%; overflow: hidden; background: var(--sfondo); }
+.scalabile { position: relative; overflow: hidden; }
+.scalabile > .slide {
+  position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%) scale(var(--scala, 1));
+  box-shadow: var(--ombra); border-radius: 6px;
+}
+html.js .palco { position: fixed; inset: 0 0 52px 0; outline: none; }
+html.js .palco > .slide { visibility: hidden; }
+html.js .palco > .slide.attiva { visibility: visible; animation: entra-slide .25s ease; }
+@keyframes entra-slide { from { opacity: 0; } to { opacity: 1; } }
+@media (prefers-reduced-motion: reduce) { html.js .palco > .slide.attiva { animation: none; } }
+
+/* barra comandi */
+.comandi {
+  position: fixed; left: 0; right: 0; bottom: 0; height: 52px; box-sizing: border-box; padding: 0 12px;
+  display: flex; align-items: center; gap: 6px; background: var(--superficie); border-top: 1px solid var(--bordo); z-index: 20;
+  font-size: 15px;
+}
+.comandi button, .comandi .esci, .relatore button, .aiuto button, .panoramica-testata button {
+  font: inherit; font-size: 15px; min-height: 34px; min-width: 34px; padding: 0 12px; border-radius: 8px; cursor: pointer;
+  border: 1px solid var(--bordo); background: var(--superficie-2); color: var(--testo); text-decoration: none;
+  display: inline-flex; align-items: center; justify-content: center;
+}
+.comandi button:hover, .comandi .esci:hover { border-color: var(--accento); }
+.comandi [hidden] { display: none; }
+.comandi button[aria-pressed="true"] { background: var(--accento-tenue); border-color: var(--accento); }
+.comandi button:focus-visible, .comandi a:focus-visible, .panoramica .miniatura:focus-visible { outline: 3px solid var(--accento); outline-offset: 2px; }
+.comandi .contatore { min-width: 72px; text-align: center; color: var(--testo-tenue); font-variant-numeric: tabular-nums; }
+.comandi .spazio { flex: 1; }
+.progresso { position: fixed; left: 0; right: 0; bottom: 52px; height: 3px; z-index: 21; }
+.progresso span { display: block; height: 100%; width: 0; background: var(--accento); transition: width .25s ease; }
+.annuncio { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+/* note sotto la slide */
+.pannello-note { position: fixed; left: 0; right: 0; bottom: 52px; height: 30vh; box-sizing: border-box; padding: 14px 24px;
+  overflow: auto; background: var(--superficie-2); border-top: 1px solid var(--bordo); font-size: 18px; z-index: 10; }
+.pannello-note .note-contenuto > :last-child { margin-bottom: 0; }
+.relatore-etichetta { margin: 0 0 8px; font-size: 12px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: var(--testo-tenue); }
+body.con-note .palco { bottom: calc(52px + 30vh); }
+
+/* vista relatore (finestra separata) */
+body.vista-relatore .palco { inset: 0 38vw 52px 0; }
+body.vista-relatore .relatore { position: fixed; top: 0; right: 0; width: 38vw; height: 46vh; box-sizing: border-box; padding: 14px 18px;
+  display: flex; flex-direction: column; border-left: 1px solid var(--bordo); background: var(--superficie); }
+body.vista-relatore .anteprima { flex: 1; min-height: 0; }
+body.vista-relatore .pannello-note { left: auto; top: 46vh; width: 38vw; height: auto; border-left: 1px solid var(--bordo); font-size: 20px; }
+.cronometro { display: flex; align-items: center; gap: 24px; padding-top: 10px; }
+.cronometro span { display: flex; flex-direction: column; }
+.cronometro small { font-size: 12px; color: var(--testo-tenue); text-transform: uppercase; letter-spacing: .06em; }
+.cronometro strong { font-size: 30px; font-variant-numeric: tabular-nums; }
+.anteprima .fine { display: flex; height: 100%; align-items: center; justify-content: center; color: var(--testo-tenue); }
+
+/* panoramica */
+.panoramica { position: fixed; inset: 0 0 52px 0; z-index: 30; overflow: auto; padding: 18px 24px; background: var(--sfondo); }
+.panoramica-testata { display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px; font-size: 18px; }
+.panoramica .griglia { display: grid; grid-template-columns: repeat(auto-fill, minmax(256px, 1fr)); gap: 18px; }
+.miniatura { display: block; padding: 0; border: 2px solid var(--bordo); border-radius: 8px; background: none; cursor: pointer;
+  color: var(--testo); text-align: left; font: inherit; }
+.miniatura:hover { border-color: var(--accento); }
+.miniatura.attuale { border-color: var(--accento); box-shadow: 0 0 0 3px var(--accento-tenue); }
+.miniatura .scalabile { aspect-ratio: 16 / 9; width: 100%; }
+.miniatura .scalabile > .slide { box-shadow: none; border-radius: 0; }
+.miniatura .didascalia { display: block; padding: 6px 10px; font-size: 13px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+/* aiuto */
+.aiuto { position: fixed; inset: 0; z-index: 40; display: flex; align-items: center; justify-content: center; background: rgba(0, 0, 0, .55); }
+.aiuto[hidden], .panoramica[hidden], .relatore[hidden], .pannello-note[hidden] { display: none; }
+.aiuto-finestra { max-width: 560px; padding: 22px 28px; border-radius: 14px; background: var(--superficie); border: 1px solid var(--bordo); box-shadow: var(--ombra); }
+.aiuto-finestra h2 { margin: 0 0 12px; font-size: 22px; }
+.aiuto-finestra table { border-collapse: collapse; margin-bottom: 16px; font-size: 15px; }
+.aiuto-finestra td { padding: 5px 10px 5px 0; vertical-align: top; }
+.aiuto kbd { display: inline-block; padding: 1px 7px; border: 1px solid var(--bordo); border-bottom-width: 2px; border-radius: 6px;
+  background: var(--superficie-2); font: 13px "Cascadia Mono", Consolas, monospace; }
+
+/* ---------- stampa / PDF: una slide per pagina ---------- */
+@media print {
+  @page { size: 1280px 720px; margin: 0; }
+  html, html.js, html.js body.presentazione { height: auto !important; overflow: visible !important; }
+  body.presentazione { margin: 0; background: none; }
+  .comandi, .progresso, .pannello-note, .relatore, .panoramica, .aiuto, .annuncio { display: none !important; }
+  html .palco, html.js .palco { position: static !important; display: block !important; padding: 0 !important; }
+  html .palco > .slide, html.js .palco > .slide, .scalabile > .slide {
+    position: relative !important; left: auto !important; top: auto !important; transform: none !important; visibility: visible !important;
+    opacity: 1 !important; box-shadow: none !important; border: 0 !important; border-radius: 0 !important;
+    page-break-after: always; break-after: page; print-color-adjust: exact; -webkit-print-color-adjust: exact;
+  }
+  .note-relatore { display: none !important; }
+  .slide-corpo { overflow: hidden; }
+}

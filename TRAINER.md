@@ -12,7 +12,7 @@ La verifica comprende **sia il risultato sia la comprensione**: test realmente e
 
 ## 1. Mappa deck → laboratori
 
-Numeri di slide come in PowerPoint (si parte da 1).
+Numeri di slide come in PowerPoint (si parte da 1). In alternativa al PowerPoint c'è la **presentazione web** sul sito del corso (menu "Per il trainer"): sorgente [`corso/presentazione-trainer.md`](corso/presentazione-trainer.md), con note del trainer (`N`), vista relatore sincronizzata (`S`) e consegna di ogni lab per entrambi i percorsi. Le soluzioni restano solo in questa guida.
 
 | Orario | Modulo del deck | Slide di riferimento | Lab | Minuti di lab |
 |---|---|---|---|---|
@@ -191,7 +191,7 @@ Tabella completa con le fonti: [docs/disponibilita-piattaforme.md](docs/disponib
 
 ## 9. Sito del corso (GitHub Pages)
 
-- **Cosa pubblica**: home, capitoli del corso (`corso/`), lab dei due percorsi (`labs/`), riferimenti (`docs/`). Ordine e titoli del menu: [`sito/struttura.json`](sito/struttura.json). `TRAINER.md` e `SOLUZIONI.md` **non** sono pubblicati.
+- **Cosa pubblica**: home, capitoli del corso (`corso/`), lab dei due percorsi (`labs/`), riferimenti (`docs/`) e la presentazione del trainer (`corso/presentazione-trainer.md`, pubblica come il resto del sito: niente soluzioni nelle note). Ordine e titoli del menu: [`sito/struttura.json`](sito/struttura.json). `TRAINER.md` e `SOLUZIONI.md` **non** sono pubblicati.
 - **Come**: il workflow [`pages.yml`](.github/workflows/pages.yml) esegue `python sito/costruisci.py --controlla` (fallisce se un link interno è rotto) e pubblica `_site/` con `actions/deploy-pages`. Si avvia a ogni push su `main` che tocca `corso/`, `labs/`, `docs/` o `sito/`, oppure a mano.
 - **Visibilità**: con GitHub Enterprise Cloud il sito di un repository privato può essere privato (solo chi ha accesso al repository). Con account EMU (e quindi su GHE.com) i siti sono sempre pubblicati privatamente ([GitHub Pages limits](https://docs.github.com/en/enterprise-cloud@latest/pages/getting-started-with-github-pages/github-pages-limits)).
 - **Passo passo**: nei lab ogni titolo `### N. …` diventa un passo con la spunta **Fatto**; l'avanzamento resta nel browser del partecipante (localStorage), nessun dato viene inviato.
