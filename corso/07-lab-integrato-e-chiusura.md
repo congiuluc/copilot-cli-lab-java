@@ -47,17 +47,11 @@ Nel Lab J7-6 implementate le campagne di rilevazione seguendo il piano del Lab J
 
 Poi revisione con l'agente `revisore-java7` e commit **senza** file privati.
 
-**Windows (PowerShell)**
-
 ```powershell
-PS> ./scripts/verifica-lab-j7.ps1 6
+PS> mvn -f java7-rad/pom.xml clean verify "-Dj7lab6=true"
 ```
 
-**Codespaces / Linux / macOS (bash)**
-
-```bash
-$ ./scripts/verifica-lab-j7.sh 6
-```
+Lo stesso comando funziona in bash: `clean` evita risultati residui, `verify` include Animal Sniffer, `-Dj7lab6=true` aggiunge i test di accettazione. Attesi 29 test eseguiti e nessun fallimento: una build verde senza il profilo non dimostra l'implementazione della richiesta.
 
 ## Prompt efficaci
 
@@ -110,7 +104,7 @@ Perché la configurazione è per ambiente: se manca in un ambiente, il codice fu
 <details>
 <summary>Che cosa controllate prima di aprire la pull request?</summary>
 
-Il diff (`/diff`), la revisione (`/review` o l'agente revisore), lo script di verifica del lab e, nel percorso B, che nel commit non ci siano `AGENTS.md` né documenti privati.
+Il diff (`/diff`), la revisione (`/review` o l'agente revisore), l'esito del comando Maven del lab (test eseguiti, falliti e saltati) e, nel percorso B, che nel commit non ci siano `AGENTS.md` né documenti privati.
 
 </details>
 

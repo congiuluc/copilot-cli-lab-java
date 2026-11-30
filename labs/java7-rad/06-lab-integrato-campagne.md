@@ -58,13 +58,15 @@ Switched to a new branch 'feature/20260115_feedback_campagne'
 **Windows (PowerShell)**
 
 ```powershell
-PS> ./scripts/j7/avvia-copilot-j7.ps1
+PS> $env:COPILOT_CUSTOM_INSTRUCTIONS_DIRS = 'C:\progetti\hb-privato'
+PS> copilot -n j7-campagne --add-dir "$env:COPILOT_CUSTOM_INSTRUCTIONS_DIRS"
 ```
 
 **Codespaces / Linux / macOS (bash)**
 
 ```bash
-$ ./scripts/j7/avvia-copilot-j7.sh
+$ export COPILOT_CUSTOM_INSTRUCTIONS_DIRS="$HOME/hb-privato"
+$ copilot -n j7-campagne --add-dir "$COPILOT_CUSTOM_INSTRUCTIONS_DIRS"
 ```
 
 ```text
@@ -177,25 +179,15 @@ Poi controlla tu, con un comando che non passa da Copilot:
 
 **Dove:** in un secondo terminale (oppure in Copilot con `!`).
 
-**Windows (PowerShell)**
-
 ```powershell
-PS> ./scripts/verifica-lab-j7.ps1 6
+PS> mvn -f java7-rad/pom.xml clean verify "-Dj7lab6=true"
 ```
 
-**Codespaces / Linux / macOS (bash)**
+**Cosa dovresti vedere:** **29 test eseguiti**, nessun fallimento, nessun test saltato e `BUILD SUCCESS`, incluso il controllo API di Animal Sniffer.
 
-```bash
-$ ./scripts/verifica-lab-j7.sh 6
-```
+**Leggi i parametri:** `-f` seleziona il modulo; `clean` elimina i suoi risultati precedenti per evitare classi o report residui; `verify` esegue test e controllo API; `-Dj7lab6=true` attiva il profilo che aggiunge `src/test-accettazione/java`. Senza questa proprietà, una build verde non verifica FR-J7-01. Le virgolette sono adatte sia a PowerShell sia a bash.
 
-**Cosa dovresti vedere:**
-
-```text
-Test eseguiti: 29, falliti: 0, saltati: 0
-
-Lab J7-6 OK
-```
+**Alternativa con output nel contesto:** chiedi a Copilot `Esegui mvn -f java7-rad/pom.xml clean verify "-Dj7lab6=true". Riporta numero di test, fallimenti ed esito del controllo API. Non modificare i test.` Approva il comando dopo averlo letto. Se usi `!`, invece, devi riportargli tu l'eventuale errore.
 
 > [!IMPORTANT]
 > Se un test fallisce, incolla a Copilot il nome del test e il messaggio: correggi il **codice**, mai i test in `src/test-accettazione`.
@@ -236,7 +228,7 @@ HB_FEEDBACK_OPERAZIONE <- contratto 0000000DEMO, distinta 184562, voto 4, tags I
   ehcache.xml di tutti gli ambienti.
 ```
 
-**Cosa dovresti vedere:** la tabella dei 9 punti. Correggi gli eventuali `da correggere` (fuori dall'agente, che è di sola lettura) e ripeti `verifica-lab-j7 6`.
+**Cosa dovresti vedere:** la tabella dei 9 punti. Correggi gli eventuali `da correggere` (fuori dall'agente, che è di sola lettura) e ripeti il comando Maven del passo 8.
 
 ### 11. Committa senza file privati
 
@@ -272,26 +264,18 @@ $ git push -u origin feature/20260115_feedback_campagne
 
 ## Verifica finale
 
-- [ ] `verifica-lab-j7 6`: 29 test, 0 falliti.
+- [ ] `mvn -f java7-rad/pom.xml clean verify "-Dj7lab6=true"`: 29 test, 0 falliti, controllo API superato.
 - [ ] `java7-rad/sql/dba/20260115_campagna_feedback.sql` esiste con tabella, colonna, commenti e rollback.
 - [ ] La cache `CampagneFeedback` è in tutti e sei gli `ehcache.xml`.
 - [ ] La prova in debug locale mostra la campagna 12.
 - [ ] Il revisore non segnala punti `da correggere`.
 - [ ] Il commit non contiene file privati; il documento di sviluppo privato è aggiornato.
 
-**Windows (PowerShell)**
-
 ```powershell
-PS> ./scripts/verifica-lab-j7.ps1 6
 PS> git show --stat HEAD
 ```
 
-**Codespaces / Linux / macOS (bash)**
-
-```bash
-$ ./scripts/verifica-lab-j7.sh 6
-$ git show --stat HEAD
-```
+**Prova finale senza wrapper:** spiega al collega come avvieresti la sessione con nome, contesto privato e sola lettura per una review; poi quale opzione toglieresti per implementare. Devi saper motivare `--add-dir`, `--available-tools` e `--resume`, non solo copiare il comando.
 
 ## Se qualcosa va storto
 

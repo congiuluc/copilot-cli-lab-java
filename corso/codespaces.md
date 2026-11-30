@@ -149,10 +149,10 @@ Apri l'indirizzo che la CLI mostra (su GitHub.com è `https://github.com/login/d
 **Dove:** nel terminale, nella root del repository.
 
 ```bash
-$ ./scripts/verifica-lab.sh 0
+$ mvn test
 ```
 
-**Cosa dovresti vedere:** **5 test falliti**, con il messaggio che sono quelli dei bug BUG-101, BUG-102 e BUG-103. È voluto: li correggerai nel Lab 3. Poi prosegui con il [Lab 0](../labs/00-setup.md) dal passo dell'avvio di Copilot.
+**Cosa dovresti vedere:** `BUILD FAILURE` con **solo i 5 test falliti** elencati nel [Lab 0](../labs/00-setup.md): sono i bug BUG-101, BUG-102 e BUG-103, non errori di compilazione. È voluto: li correggerai nel Lab 3. Poi prosegui dal passo dell'avvio di Copilot.
 
 ### 8. Fai la prima build del percorso B
 
@@ -160,7 +160,7 @@ $ ./scripts/verifica-lab.sh 0
 **Dove:** nel terminale, nella root del repository.
 
 ```bash
-$ ./scripts/verifica-lab-j7.sh 0
+$ mvn -f java7-rad/pom.xml test
 ```
 
 **Cosa dovresti vedere:** la build del modulo `java7-rad` e i test che falliscono per i bug voluti BUG-J7-01 e BUG-J7-02 (li correggerai nel Lab J7-3). Poi prosegui con il [Lab J7-0](../labs/java7-rad/00-ambiente-rad.md), seguendo le istruzioni per Codespaces.
@@ -184,7 +184,8 @@ Un codespace acceso consuma ore di calcolo; uno fermo consuma solo spazio disco;
 | Aspetto | Windows (aula) | Codespaces |
 |---|---|---|
 | shell | PowerShell 7, prefisso `PS> ` | bash, prefisso `$ ` |
-| script del repository | `./scripts/NOME.ps1 ARG` | `./scripts/NOME.sh ARG` (stessi argomenti) |
+| comandi principali | `copilot` e Maven | stessi comandi; cambiano assegnazione delle variabili e comandi di shell |
+| helper facoltativi del trainer | `./scripts/NOME.ps1 ARG` | `./scripts/NOME.sh ARG` (stessi argomenti) |
 | JDK | quello che hai installato (percorso B: 8, 11 o 17) | 17, già pronto |
 | accesso a Copilot | `copilot login` apre il browser | `/login` con device code |
 | percorso A | identico | identico |

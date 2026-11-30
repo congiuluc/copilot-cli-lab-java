@@ -40,13 +40,15 @@ Dettagli e fonti ufficiali: [docs/disponibilita-piattaforme.md](../../docs/dispo
 **Windows (PowerShell)**
 
 ```powershell
-PS> ./scripts/j7/avvia-copilot-j7.ps1
+PS> $env:COPILOT_CUSTOM_INSTRUCTIONS_DIRS = 'C:\progetti\hb-privato'
+PS> copilot --add-dir "$env:COPILOT_CUSTOM_INSTRUCTIONS_DIRS"
 ```
 
 **Codespaces / Linux / macOS (bash)**
 
 ```bash
-$ ./scripts/j7/avvia-copilot-j7.sh
+$ export COPILOT_CUSTOM_INSTRUCTIONS_DIRS="$HOME/hb-privato"
+$ copilot --add-dir "$COPILOT_CUSTOM_INSTRUCTIONS_DIRS"
 ```
 
 ```text
@@ -76,7 +78,9 @@ $ copilot --deny-tool 'shell(git push)'
 **Cosa dovresti vedere:** Copilot non può eseguire `git push`: lo strumento è negato senza alcuna domanda, e Copilot ti suggerisce di farlo tu.
 
 > [!NOTE]
-> Per questa prova Copilot è avviato con `copilot` e non con lo script: la cartella privata non serve. Le regole *deny* vincono sempre sulle *allow*, anche su `--allow-all-tools`.
+> Per questa prova la cartella privata non serve. Le regole *deny* vincono sempre sulle *allow*, anche su `--allow-all-tools`. L'opzione vale per questo avvio: se riprendi la conversazione e vuoi mantenere il divieto, ripassala esplicitamente.
+
+**Leggi la regola:** gli apici fanno arrivare `shell(git push)` come un unico argomento alla CLI. `--deny-tool='shell'` negherebbe invece **tutti** i comandi di shell, inclusi Maven e Git in lettura. `--available-tools='view,grep,glob'` sarebbe ancora diverso: la shell non sarebbe nemmeno visibile al modello.
 
 ### 3. Guarda i permessi della sessione
 
@@ -103,13 +107,13 @@ $ git checkout main -- java7-rad/src/main/java/it/workshop/hb/feedback/dao/Feedb
 **Windows (PowerShell)**
 
 ```powershell
-PS> ./scripts/j7/avvia-copilot-j7.ps1
+PS> copilot --add-dir "$env:COPILOT_CUSTOM_INSTRUCTIONS_DIRS"
 ```
 
 **Codespaces / Linux / macOS (bash)**
 
 ```bash
-$ ./scripts/j7/avvia-copilot-j7.sh
+$ copilot --add-dir "$COPILOT_CUSTOM_INSTRUCTIONS_DIRS"
 ```
 
 ```text
@@ -124,7 +128,7 @@ $ git restore --staged --worktree java7-rad/src/main/java/it/workshop/hb/feedbac
 
 ### 5. Attiva gli hook del repository
 
-**Perché:** le istruzioni orientano, gli hook **garantiscono**: un hook `preToolUse` viene eseguito prima di ogni strumento e può negarlo.
+**Perché:** le istruzioni orientano, un hook `preToolUse` controlla gli strumenti intercettati e può negarli. Gli script qui hanno un ruolo specifico: applicare un controllo automatico. Non sono un passaggio necessario per avviare Copilot né una garanzia contro ogni possibile modifica; restano indispensabili diff e build.
 
 **Dove:** nel terminale (lascia Copilot aperto o chiudilo, lo riavvierai).
 
@@ -162,13 +166,13 @@ $ chmod +x tools/hooks/*.sh
 **Windows (PowerShell)**
 
 ```powershell
-PS> ./scripts/j7/avvia-copilot-j7.ps1
+PS> copilot --add-dir "$env:COPILOT_CUSTOM_INSTRUCTIONS_DIRS"
 ```
 
 **Codespaces / Linux / macOS (bash)**
 
 ```bash
-$ ./scripts/j7/avvia-copilot-j7.sh
+$ copilot --add-dir "$COPILOT_CUSTOM_INSTRUCTIONS_DIRS"
 ```
 
 ```text
@@ -224,6 +228,8 @@ $ echo "nota privata di prova" > docs/20260115_prova.md
 Nel repository ci sono file privati (AGENTS.md, _TEMPLATE.md o docs/AAAAMMGG_*.md): niente git add -A, git add . o git commit -a. Sposta i file privati nella cartella privata e aggiungi i file del lavoro per nome.
 ```
 
+**Prova ragionata:** spiega perché eseguire lo stesso `git add` con `!` o nel terminale aggirerebbe l'hook di Copilot. Non provarlo sui file privati: il controllo non sostituisce la revisione dello staging con `git diff --cached --name-only`.
+
 Poi cancella il file di prova:
 
 **Windows (PowerShell)**
@@ -258,6 +264,7 @@ $ rm docs/20260115_prova.md
 - [ ] `/security-review` ha segnalato la SQL injection della versione di `main`.
 - [ ] `/env` mostra gli hook; l'hook ha negato lo stream e il `git add -A` con il file privato.
 - [ ] `git status --short` non mostra file modificati.
+- [ ] Sai distinguere un diniego del modello, una regola `--deny-tool` e il messaggio prodotto da un hook.
 
 ```bash
 $ git log --oneline -2

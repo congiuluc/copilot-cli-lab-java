@@ -2,6 +2,14 @@
 
 Repository di esercizio per il deck **Workshop GitHub Copilot CLI** (4 ore, sviluppatori Java/React, solo terminale accanto a IBM RAD 9.6).
 
+## Impostazione didattica: insegnare la CLI, non i wrapper
+
+I partecipanti eseguono i comandi `copilot` e Maven mostrati nei lab. Prima di incollare, chiedete di riconoscere **prompt, opzioni e permessi**; dopo l'esecuzione fate spiegare l'effetto di un parametro e quando scegliere l'alternativa. Non sostituite questi passaggi con `avvia-copilot-j7`, `verifica-lab` o gli script di `scripts/copilot/`: gli helper restano utili per la vostra preparazione e per le integrazioni facoltative.
+
+Dedicate il tempo alla pratica: `copilot` rispetto a `-i` e `-p`, `@file`, `/plan`, `/diff`, `/rewind`, `--resume`, filtri dei tool e review. Gli hook restano come esempio mirato di controllo automatico; nel Lab 5 del percorso A sono un approfondimento facoltativo, come MCP. Nel Lab J7-5 si esegue prima il comando diretto, poi eventualmente lo strumento esterno RAD.
+
+La verifica comprende **sia il risultato sia la comprensione**: test realmente eseguiti (non saltati), diff pertinente, capacità di spiegare i flag. Una risposta corretta del modello non prova che un hook sia intervenuto: serve osservare il messaggio del tool.
+
 ## 1. Mappa deck → laboratori
 
 Numeri di slide come in PowerPoint (si parte da 1).
@@ -24,7 +32,7 @@ Stessi moduli e stessi orari del percorso A, progetto diverso: il modulo [`java7
 
 | Orario | Modulo del deck | Lab | Minuti di lab | Tema specifico |
 |---|---|---|---|---|
-| 0:00 – 0:20 | 1 · Fondamenti e setup CLI | [J7-0](labs/java7-rad/00-ambiente-rad.md) | 15 | RAD, JDK per Java 7, cartella privata, `avvia-copilot-j7`, `copilot instruction list` |
+| 0:00 – 0:20 | 1 · Fondamenti e setup CLI | [J7-0](labs/java7-rad/00-ambiente-rad.md) | 15 | RAD, JDK per Java 7, cartella privata, variabile delle istruzioni, `--add-dir`, `copilot instruction list` |
 | 0:20 – 0:45 | 2 · Capire il codebase | [J7-1](labs/java7-rad/01-capire-e-dare-contesto.md) | 25 | sola lettura, catena Interfaccia → Bean → BO → DAO, mappa e AGENTS.md privati, istruzioni `applyTo` |
 | 0:45 – 1:20 | 3 · Metodo di lavoro | [J7-2](labs/java7-rad/02-dal-requisito-al-piano.md) | 20 | FR-J7-01 → `/plan` con vincoli → checklist → documento di sviluppo privato |
 | 1:30 – 2:10 | 4 · Sessione interattiva | [J7-3](labs/java7-rad/03-sessione-interattiva-bug.md) | 20 | BUG-J7-01 (config `coll-b`), BUG-J7-02 (SQL concatenato), `/diff`, `/rewind`, `!` |
@@ -47,9 +55,9 @@ Il deck non ha slide sul percorso B: le slide di riferimento sono le stesse del 
       b) solo `git clone` o zip: tutto funziona, tranne issue e pull request (si usano i file in `docs/` con `@`).
 - [ ] Policy dell'organizzazione/enterprise: **Copilot CLI** attiva; **MCP** consentito se si fa il passo 7 del Lab 5; **Copilot in the cloud** attivo se si prova `/delegate`.
 - [ ] Rete: servizi GitHub e Copilot raggiungibili dal proxy; **Maven Central** o mirror interno; `learn.microsoft.com` per il server MCP facoltativo.
-- [ ] Portatili: JDK 8+ con `JAVA_HOME`, Maven 3, Git, PowerShell 7, Copilot CLI aggiornata (`copilot update`). Far eseguire `./scripts/verifica-prerequisiti.ps1` e `./scripts/verifica-lab.ps1 0` **prima** del giorno del workshop: la prima build scarica le dipendenze.
+- [ ] Portatili: JDK 8+ con `JAVA_HOME`, Maven 3, Git, PowerShell 7, Copilot CLI aggiornata (`copilot update`). Far eseguire i controlli di versione e `mvn test` del Lab 0 **prima** del giorno del workshop: la prima build scarica le dipendenze. Gli helper `verifica-prerequisiti` e `verifica-lab` restano facoltativi per il trainer.
 - [ ] **GitHub Codespaces** (alternativa all'installazione locale, per entrambi i percorsi): abilitare Codespaces per l'organizzazione e decidere chi paga; provare una volta la creazione dal repository dei partecipanti (la prima creazione richiede qualche minuto: `scripts/codespaces/post-create.sh` scarica le dipendenze Maven). Su GHE.com Codespaces è disponibile in tutte le regioni, sui repository di organizzazione. Guida per i partecipanti: [corso/codespaces.md](corso/codespaces.md).
-- [ ] IBM RAD 9.6 (o Eclipse) con JUnit 4; JDK **8, 11 o 17** per Maven (JDK 20+ non compila per Java 7). Far eseguire prima del workshop `./scripts/j7/scarica-librerie.ps1` e `./scripts/verifica-lab-j7.ps1 0`: scaricano jar, plugin e firma di Animal Sniffer.
+- [ ] IBM RAD 9.6 (o Eclipse) con JUnit 4; JDK **8, 11 o 17** per Maven (JDK 20+ non compila per Java 7). Preparare i jar con il comando `dependency:copy-dependencies` del Lab J7-0. Per scaricare e verificare anche la firma di Animal Sniffer sulla baseline con bug, eseguire `mvn -f java7-rad/pom.xml verify "-Dmaven.test.skip=true"`; poi `mvn -f java7-rad/pom.xml test` deve mostrare i due fallimenti attesi.
 - [ ] **PowerShell 7** (`pwsh`) sui PC Windows: serve agli hook del Lab J7-4 (senza `pwsh` l'hook va in errore e **nega tutto**, è fail-closed).
 - [ ] Cartella privata: decidere il percorso (default `C:\progetti\hb-privato`; con un altro percorso i partecipanti impostano `HB_PRIVATO`). Verificare che non sia dentro un repository (OneDrive aziendale sincronizzato non è un problema per git, ma lo è per la riservatezza: meglio una cartella locale).
 - [ ] Codespaces: JDK 17 del dev container, cartella privata `~/hb-privato` (persa con *Rebuild Container*).
@@ -63,10 +71,10 @@ Questo repository è stato generato senza poter eseguire Maven: la prima esecuzi
 | Branch | Comando | Risultato atteso |
 |---|---|---|
 | `main` | `mvn test` | compila; **5 test falliti** (elenco sotto); i test dei lab 2 e 6 risultano saltati |
-| `checkpoint/lab2` | `./scripts/verifica-lab.ps1 2` | 7 test di FR-001 verdi |
-| `soluzioni` | `./scripts/verifica-lab.ps1 tutti` | tutti i test verdi, compresi quelli dei lab 2 e 6 |
-| `main` | `./scripts/verifica-lab-j7.ps1 0` | compila a livello 1.7, Animal Sniffer ok, **18 test, 2 falliti** (elenco sotto); i test di accettazione non sono compilati |
-| `soluzioni` | `./scripts/verifica-lab-j7.ps1 6` | **29 test, 0 falliti** (18 + 11 di accettazione FR-J7-01) |
+| `checkpoint/lab2` | `mvn test "-Dlab2=true" "-Dtest=EstrattoContoServiceTest"` | 7 test di FR-001 verdi |
+| `soluzioni` | `mvn test "-Dlab2=true" "-Dlab6=true"` | tutti i test verdi, compresi quelli dei lab 2 e 6 |
+| `main` | `mvn -f java7-rad/pom.xml test` | compila a livello 1.7, **18 test, 2 falliti** (elenco sotto); i test di accettazione non sono compilati; non arriva ad Animal Sniffer |
+| `soluzioni` | `mvn -f java7-rad/pom.xml clean verify "-Dj7lab6=true"` | **29 test, 0 falliti** (18 + 11 di accettazione FR-J7-01), controllo API Java 7 superato |
 | tutti | `python sito/costruisci.py --controlla` | sito generato in `_site/`, nessun link interno rotto |
 
 Test che falliscono su `main`, di proposito:
@@ -121,6 +129,7 @@ Problemi che la security review dovrebbe trovare (almeno 5):
 - `--secret-env-vars` toglie la variabile dall'ambiente della shell e dei server MCP dell'agente.
 
 ### Lab 5
+- Far eseguire prima i comandi espliciti, spiegando `-p` rispetto a `-i`, `-s`, `--available-tools` e `--share`. Il JSONL contiene eventi della CLI: non equivale a un array applicativo di TODO. Gli script pronti si leggono solo dopo, come esempio facoltativo.
 - Gli agenti personalizzati si caricano all'avvio: dopo la copia bisogna **riavviare** la CLI.
 - Hook `preToolUse` di tipo command: se lo script va in errore il comando viene **negato** (fail-closed); se va in timeout il comando prosegue ([hooks reference](https://docs.github.com/en/copilot/reference/hooks-reference)). Gli script del repository terminano sempre con `exit 0` per questo.
 - In modalità `-p` gli hook del repository si caricano solo se la cartella è già considerata attendibile: far avviare prima una sessione interattiva e confermare la fiducia.
@@ -144,7 +153,7 @@ Problemi che la security review dovrebbe trovare (almeno 5):
 | Sintomo | Causa | Soluzione |
 |---|---|---|
 | `mvn test -Dlab2=true` non esegue i test in PowerShell | parsing degli argomenti con `-D` | mettere l'argomento tra virgolette: `mvn test "-Dlab2=true"`, oppure usare `scripts/verifica-lab.ps1` |
-| Dopo il Lab 5 **ogni** comando shell viene negato con "hook errored" | lo script dell'hook non parte (manca `pwsh` o la [execution policy](https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.core/about/about_execution_policies) blocca gli script) | installare [PowerShell 7](https://learn.microsoft.com/en-us/powershell/scripting/install/installing-powershell-on-windows), oppure `Unblock-File tools/hooks/*.ps1`; in emergenza aggiungere `"disableAllHooks": true` in `.github/hooks/sicurezza.json` |
+| Dopo il Lab 5 **ogni** comando shell viene negato con "hook errored" | il comando dell'hook non parte, ad esempio perché manca `pwsh` | verificare `pwsh --version` e `.github/hooks/conferma-shell.json`; se necessario rimuovere solo il file copiato per la demo. Per l'hook alternativo `sicurezza.json`, controllare anche la [execution policy](https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.core/about/about_execution_policies) e gli script in `tools/hooks/` |
 | L'agente `revisore-sicurezza` non compare | CLI non riavviata o file nella cartella sbagliata | `.github/agents/revisore-sicurezza.agent.md`, poi riavviare |
 | `/mcp` mostra il server come non connesso | rete o policy MCP | il passo è facoltativo: saltarlo |
 | `#3` non trovato | issue non create o numerate diversamente | `./scripts/crea-issue.ps1` oppure `@docs/issues/...` |
@@ -153,7 +162,7 @@ Problemi che la security review dovrebbe trovare (almeno 5):
 | `Undefined reference: java.time...` nella build del modulo Java 7 | Animal Sniffer ha trovato API di Java 8 | è il comportamento atteso: correggere il codice in Java 7 |
 | In RAD: *missing required library lib/...jar* | jar non scaricati | `./scripts/j7/scarica-librerie.ps1`, poi F5 sul progetto |
 | `avvia-copilot-j7`: *Cartella privata non trovata* | cartella non creata o percorso diverso | `prepara-cartella-privata`; con un altro percorso impostare `HB_PRIVATO` |
-| Copilot non conosce ambienti e regole | CLI avviata con `copilot` e non con lo script | `/exit` e `avvia-copilot-j7` |
+| Copilot non conosce ambienti e regole | variabile delle istruzioni non impostata nel terminale di avvio | `/exit`, impostare `COPILOT_CUSTOM_INSTRUCTIONS_DIRS`, controllare `copilot instruction list`, avviare con `--add-dir` come nel Lab J7-0 |
 | Dopo il Lab J7-4 ogni modifica o comando viene negato | hook in errore: manca `pwsh` (Windows) o il bit di esecuzione (Codespaces) | installare PowerShell 7 / `chmod +x tools/hooks/*.sh`, riavviare Copilot |
 | `verifica-lab-j7 6` su `main`: errori di compilazione | normale prima del Lab J7-6 | i test di accettazione compilano solo dopo l'implementazione |
 | Il documento di sviluppo finisce nel repository | percorso relativo interpretato sulla root del repository | percorso completo della cartella privata nel prompt; l'hook impedisce comunque il commit |
@@ -191,7 +200,7 @@ Tabella completa con le fonti: [docs/disponibilita-piattaforme.md](docs/disponib
 ## 10. GitHub Codespaces
 
 - **Cosa c'è**: [`.devcontainer/devcontainer.json`](.devcontainer/devcontainer.json) usa l'immagine `mcr.microsoft.com/devcontainers/java:17` con Maven, Copilot CLI, GitHub CLI e Python; alla creazione [`scripts/codespaces/post-create.sh`](scripts/codespaces/post-create.sh) compila i due progetti (scarica dipendenze e plugin) e installa il generatore del sito.
-- **Risultati**: in Codespaces valgono gli stessi risultati attesi di Windows (JDK 17 compila il percorso A per Java 8 e il percorso B con `release 7`). Gli script da usare sono i `.sh`.
+- **Risultati**: in Codespaces valgono gli stessi risultati attesi di Windows (JDK 17 compila il percorso A per Java 8 e il percorso B con `release 7`). I comandi `copilot` e Maven dei lab restano gli stessi; per variabili e comandi di shell si usa la variante bash. Gli helper facoltativi sono i `.sh`.
 - **Percorso B senza RAD**: in Codespaces non c'è RAD; i partecipanti lavorano dal terminale con l'editor di VS Code nel browser. La cartella privata è `~/hb-privato` e si perde con *Rebuild Container*.
 - **Costi**: il dev container chiede almeno 2 core. Sul repository pubblico un codespace è pagato dall'account personale di chi lo crea, salvo che l'organizzazione proprietaria lo consenta a proprie spese; GitHub Free include 120 ore di calcolo al mese con moltiplicatore 2 per la macchina a 2 core, cioè 60 ore, e 15 GB-mese di spazio ([GitHub Codespaces billing](https://docs.github.com/en/billing/concepts/product-billing/github-codespaces)). Ricordare ai partecipanti di fermare il codespace a fine giornata e di eliminarlo dopo il workshop ([guida](corso/codespaces.md)).
 - **Disponibilità**: GitHub.com ✓ e GHE.com ✓ (tutte le regioni di data residency), sui repository di organizzazione; le feature del dev container si scaricano da `ghcr.io` (su GHE.com: non documentato). Fonti in [docs/disponibilita-piattaforme.md](docs/disponibilita-piattaforme.md).

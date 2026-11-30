@@ -11,7 +11,7 @@
 
 ## Prima di iniziare
 
-- [ ] Lab J7-0 completato: `verifica-lab-j7 0` con 2 test falliti.
+- [ ] Lab J7-0 completato: prima build Maven con i 2 test falliti previsti.
 - [ ] Terminale nella root del repository, branch `main` aggiornato.
 - [ ] Hai letto [BUG-J7-01](../../docs/issues/BUG-J7-01-config-ambiente-mancante.md) e [BUG-J7-02](../../docs/issues/BUG-J7-02-sql-concatenato.md).
 
@@ -53,19 +53,21 @@ Switched to a new branch 'feature/20260115_correzioni_feedback'
 **Windows (PowerShell)**
 
 ```powershell
-PS> ./scripts/j7/avvia-copilot-j7.ps1
+PS> $env:COPILOT_CUSTOM_INSTRUCTIONS_DIRS = 'C:\progetti\hb-privato'
+PS> copilot -n j7-bugfix --add-dir "$env:COPILOT_CUSTOM_INSTRUCTIONS_DIRS"
 ```
 
 **Codespaces / Linux / macOS (bash)**
 
 ```bash
-$ ./scripts/j7/avvia-copilot-j7.sh
+$ export COPILOT_CUSTOM_INSTRUCTIONS_DIRS="$HOME/hb-privato"
+$ copilot -n j7-bugfix --add-dir "$COPILOT_CUSTOM_INSTRUCTIONS_DIRS"
 ```
 
 Nel prompt di Copilot:
 
 ```text
-> !mvn -q -f java7-rad/pom.xml test -Dtest=ConfigurazioneAmbientiTest
+> !mvn -f java7-rad/pom.xml test "-Dtest=ConfigurazioneAmbientiTest"
 ```
 
 **Cosa dovresti vedere:** il test fallisce e il messaggio elenca i problemi di `coll-b`.
@@ -160,25 +162,13 @@ Accetta la modifica, poi:
 
 **Dove:** in un secondo terminale nella root del repository (oppure in Copilot con `!` davanti).
 
-**Windows (PowerShell)**
-
 ```powershell
-PS> ./scripts/verifica-lab-j7.ps1 3
+PS> mvn -f java7-rad/pom.xml verify
 ```
 
-**Codespaces / Linux / macOS (bash)**
+**Cosa dovresti vedere:** 18 test, nessun fallimento e `BUILD SUCCESS`. `verify` esegue anche Animal Sniffer, mentre `test` si ferma prima del controllo API. `-f` mantiene il terminale nella root e seleziona il modulo giusto.
 
-```bash
-$ ./scripts/verifica-lab-j7.sh 3
-```
-
-**Cosa dovresti vedere:**
-
-```text
-Test eseguiti: 18, falliti: 0, saltati: 0
-
-Lab J7-3 OK
-```
+**Prova l'alternativa:** chiedi a Copilot `Esegui mvn -f java7-rad/pom.xml verify e distingui esito dei test e controllo API Java 7`. Rispetto a `!mvn`, stavolta l'output entra nel contesto e può guidare una correzione.
 
 ### 9. Fai il commit dei soli file corretti
 
@@ -199,23 +189,15 @@ $ git status --short
 
 ## Verifica finale
 
-- [ ] `verifica-lab-j7 3`: 18 test, 0 falliti.
+- [ ] `mvn -f java7-rad/pom.xml verify`: 18 test, 0 falliti, controllo API superato.
 - [ ] Il commit contiene solo i due file di `coll-b` e `FeedbackDistintaDAO.java`.
 - [ ] In `FeedbackDistintaDAO.java` nessun valore è concatenato nello SQL.
 
-**Windows (PowerShell)**
-
 ```powershell
-PS> ./scripts/verifica-lab-j7.ps1 3
 PS> git show --stat HEAD
 ```
 
-**Codespaces / Linux / macOS (bash)**
-
-```bash
-$ ./scripts/verifica-lab-j7.sh 3
-$ git show --stat HEAD
-```
+Per riprendere la conversazione dopo `/exit`, usa `copilot --resume=j7-bugfix` con `--add-dir` come al passo 2, nello stesso terminale con la variabile impostata. `--continue` è più breve, ma riprende la sessione più recente, non necessariamente quella dei bug.
 
 ## Se qualcosa va storto
 

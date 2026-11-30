@@ -40,7 +40,7 @@ bo.FeedbackBO               logica: validazioni, distinta, configurazione, cache
 | `sql/ddl/` | schema attuale delle tabelle (riferimento) |
 | `sql/dba/` | script da consegnare ai DBA ([convenzione](sql/dba/LEGGIMI.md)) |
 | `rad/` | configurazioni di avvio di RAD |
-| `lib/` | jar per RAD, scaricati con `scripts/j7/scarica-librerie` ([istruzioni](lib/LEGGIMI.md)) |
+| `lib/` | jar per RAD, scaricati con Maven `dependency:copy-dependencies` ([istruzioni](lib/LEGGIMI.md)) |
 | `src/test/java` | test JUnit di esercizio e `DebugLocaleFeedback` (prova manuale in debug) |
 | `src/test-accettazione/java` | test di accettazione di [FR-J7-01](../docs/richieste/FR-J7-01-campagne-feedback.md), attivi solo con `-Dj7lab6=true` |
 
@@ -51,7 +51,7 @@ Difetti voluti per i lab: [BUG-J7-01](../docs/issues/BUG-J7-01-config-ambiente-m
 
 ## Aprirlo in RAD (o Eclipse)
 
-1. Scarica i jar in `lib/` (una volta sola, dalla root del repository): `./scripts/j7/scarica-librerie.ps1` (Windows) o `./scripts/j7/scarica-librerie.sh`.
+1. Scarica i jar in `lib/` (una volta sola, dalla root del repository): `mvn -f java7-rad/pom.xml dependency:copy-dependencies "-DoutputDirectory=lib" "-DincludeScope=test"`, identico in PowerShell e bash.
 2. **File › Import › General › Existing Projects into Workspace**, cartella `java7-rad`: il progetto si chiama **`hb-feedback-j7`** ed è già configurato per Java 7 (compliance 1.7, codifica UTF-8, output in `bin/`). Non spuntare *Copy projects into workspace*.
 3. Nella cartella `rad/` ci sono le configurazioni di avvio condivise, che RAD trova da solo:
    - **Run › External Tools**: `Copilot CLI - terminale nel repository`, `Copilot CLI - spiega il file selezionato`, `Copilot CLI - revisione Java 7 del file selezionato`;
@@ -60,21 +60,25 @@ Difetti voluti per i lab: [BUG-J7-01](../docs/issues/BUG-J7-01-config-ambiente-m
 
 ## Build da riga di comando
 
-**Windows (PowerShell)**
+**PowerShell e bash**, dalla root del repository:
 
 ```powershell
-PS> ./scripts/verifica-lab-j7.ps1 0
-PS> mvn -q -f java7-rad/pom.xml test "-Dj7lab6=true"
+PS> mvn -f java7-rad/pom.xml test
 ```
 
-**Codespaces / Linux / macOS (bash)**
+Il primo comando ha i due fallimenti attesi di `main`. Dopo le correzioni del Lab J7-3:
 
-```bash
-$ ./scripts/verifica-lab-j7.sh 0
-$ mvn -q -f java7-rad/pom.xml test -Dj7lab6=true
+```powershell
+PS> mvn -f java7-rad/pom.xml verify
+```
+
+Solo dopo l'implementazione di FR-J7-01:
+
+```powershell
+PS> mvn -f java7-rad/pom.xml clean verify "-Dj7lab6=true"
 ```
 
 - Su `main`: 18 test, **2 falliscono di proposito** (BUG-J7-01 e BUG-J7-02). Con `-Dj7lab6=true` la compilazione dei test di accettazione fallisce finché FR-J7-01 non è implementata.
 - **JDK**: per compilare a livello 7 serve un JDK **8, 11 o 17** (dal JDK 20 `javac` non accetta più la release 7). Con JDK 9–19 la build usa `--release 7`.
-- **Controllo delle API**: Animal Sniffer confronta il bytecode con le API di Java 7 e fa fallire la build se il codice usa, per esempio, `java.time` o `Comparator.comparing`, che con un JDK 8 compilerebbero senza errori.
+- **Controllo delle API**: nella fase `verify`, Animal Sniffer confronta il bytecode con le API di Java 7 e fa fallire la build se il codice usa, per esempio, `java.time` o `Comparator.comparing`, che con un JDK 8 compilerebbero senza errori. Il solo `test` non arriva a questo controllo.
 - I test girano con il fuso `Europe/Rome` e leggono `config/` dalla cartella del modulo.

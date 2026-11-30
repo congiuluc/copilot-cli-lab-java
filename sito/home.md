@@ -6,6 +6,8 @@
 <p>Benvenuto. In mezza giornata impari a usare GitHub Copilot direttamente dal terminale, accanto a IBM RAD oppure in GitHub Codespaces: capire un codebase, pianificare, correggere bug, lavorare in sicurezza e automatizzare. Poca teoria, molti laboratori da seguire passo passo.</p>
 </div>
 
+Nei lab esegui direttamente i **comandi di Copilot CLI**, capisci i parametri e confronti le alternative: sessione interattiva o `-p`, piano o autopilot, permessi puntuali o tool in sola lettura. Gli script di avvio e verifica sono comodità facoltative, non il centro del percorso.
+
 ## Come iniziare in 3 passi
 
 1. **Scegli l'ambiente.** Sul tuo PC **Windows** (PowerShell, JDK, Maven e Copilot CLI installati; IBM RAD per il percorso B) oppure in **[GitHub Codespaces](../corso/codespaces.md)**, che apre nel browser un ambiente già pronto con JDK 17, Maven, Copilot CLI e GitHub CLI.
@@ -34,7 +36,7 @@
 
 <div class="schede">
 <a class="scheda" href="../corso/cheatsheet-copilot-cli.md"><strong>Cheatsheet di Copilot CLI</strong><span>Avvio, accesso, scorciatoie, slash command, permessi, personalizzazione, script e ricette.</span></a>
-<a class="scheda" href="../docs/cheatsheet-completa-copilot-cli.md"><strong>Cheatsheet completa</strong><span>Tutti i comandi da terminale, le opzioni, i 73 slash command, le scorciatoie e le variabili d'ambiente, ognuno con la sua descrizione.</span></a>
+<a class="scheda" href="../docs/cheatsheet-completa-copilot-cli.md"><strong>Cheatsheet completa</strong><span>Tutti i comandi da terminale, le opzioni, gli slash command con alias, le scorciatoie e le variabili d'ambiente, ognuno con la sua descrizione.</span></a>
 <a class="scheda" href="../corso/codespaces.md"><strong>Lavorare in GitHub Codespaces</strong><span>Creare il codespace, fare l'accesso con il device code, fermarlo ed eliminarlo.</span></a>
 <a class="scheda" href="../corso/README.md"><strong>Il corso</strong><span>Agenda e 7 moduli: concetti, comandi, disponibilità e fonti ufficiali.</span></a>
 <a class="scheda" href="../corso/come-usare-il-sito.md"><strong>Come seguire il corso</strong><span>Convenzioni dei lab, avanzamento dei passi, copia dei comandi, ricerca.</span></a>
@@ -52,7 +54,7 @@
 ## Prima del workshop
 
 1. Licenza GitHub Copilot assegnata e policy **Copilot CLI** abilitata nell'organizzazione.
-2. **Windows**: PowerShell 7, Git, JDK e Maven da riga di comando, Copilot CLI installata (`winget install GitHub.Copilot`) e accesso già fatto (`copilot login`); per il percorso B anche IBM RAD (o Eclipse) e un JDK 8, 11 o 17. Controllo: `./scripts/verifica-prerequisiti.ps1`.
+2. **Windows**: PowerShell 7, Git, JDK e Maven da riga di comando, Copilot CLI installata (`winget install GitHub.Copilot`) e accesso già fatto (`copilot login`); per il percorso B anche IBM RAD (o Eclipse) e un JDK 8, 11 o 17. Controlli diretti e primo `copilot --help` nel [Lab 0](../labs/00-setup.md).
 3. **Codespaces**: accesso al repository e organizzazione che consente Codespaces. Non serve installare nulla.
 
 > [!NOTE]

@@ -1,0 +1,473 @@
+- generic [ref=f22e2]:
+  - heading "0 notifiche" [level=2] [ref=f22e3]
+  - generic [ref=f22e4]:
+    - generic:
+      - generic "Salta il menu di navigazione":
+        - button "Chiudi menu" [ref=f22e6] [cursor=pointer]
+    - generic [ref=f22e9]:
+      - banner [ref=f22e11]:
+        - generic [ref=f22e15]:
+          - button [ref=f22e16] [cursor=pointer]
+          - generic [ref=f22e18]:
+            - status [ref=f22e19]
+            - search [ref=f22e20]:
+              - textbox "Cerca" [ref=f22e24]
+      - main [ref=f22e27]:
+        - generic [ref=f22e29]:
+          - complementary "Barra laterale" [ref=f22e30]:
+            - generic [ref=f22e33]:
+              - generic [ref=f22e38]:
+                - link [ref=f22e39] [cursor=pointer]:
+                  - /url: https://www.linkedin.com/in/congiuluc/
+                  - generic [ref=f22e40]:
+                    - figure [aria-hidden] [ref=f22e42]
+                    - figure [ref=f22e45]
+                - generic [ref=f22e47]:
+                  - link "Visualizza il profilo di Luca Congiu" [ref=f22e48] [cursor=pointer]:
+                    - /url: https://www.linkedin.com/in/congiuluc/
+                    - generic [ref=f22e49]:
+                      - paragraph [ref=f22e52]: Luca Congiu
+                      - paragraph [ref=f22e55]: Cloud Solution Architect presso Microsoft (22K+) - DotNetCode Community Leader - Technical Speaker
+                      - paragraph [ref=f22e56]: Roma, Lazio
+                  - link [ref=f22e57] [cursor=pointer]:
+                    - /url: https://www.linkedin.com/in/congiuluc/
+                    - generic [ref=f22e58]:
+                      - figure [aria-hidden] [ref=f22e59]
+                      - paragraph [ref=f22e61]: Microsoft
+              - generic [ref=f22e64]:
+                - link "Dashboard" [ref=f22e66] [cursor=pointer]:
+                  - /url: https://www.linkedin.com/dashboard/
+                  - paragraph [ref=f22e68]: Dashboard
+                - generic [ref=f22e70]:
+                  - link "Visitatori del profilo 376" [ref=f22e72] [cursor=pointer]:
+                    - /url: https://www.linkedin.com/me/profile-views/
+                    - generic [ref=f22e74]:
+                      - paragraph [ref=f22e76]: Visitatori del profilo
+                      - paragraph [ref=f22e77]: "376"
+                  - link "Impressioni post 1.515" [ref=f22e79] [cursor=pointer]:
+                    - /url: https://www.linkedin.com/analytics/creator/content/
+                    - generic [ref=f22e81]:
+                      - paragraph [ref=f22e83]: Impressioni post
+                      - paragraph [ref=f22e84]: "1.515"
+              - generic [ref=f22e88]:
+                - button "Gestisci" [expanded] [ref=f22e89] [cursor=pointer]:
+                  - paragraph [ref=f22e91]: Gestisci
+                - generic [ref=f22e94]:
+                  - generic [ref=f22e96]:
+                    - paragraph [ref=f22e97]: Pagine
+                    - link [ref=f22e98] [cursor=pointer]:
+                      - /url: https://www.linkedin.com/company/dotnetcode/
+                      - generic [ref=f22e99]:
+                        - figure [ref=f22e100]
+                        - paragraph [ref=f22e105]: DotNetCode
+                    - link [ref=f22e106] [cursor=pointer]:
+                      - /url: https://www.linkedin.com/company/azuredayit/
+                      - generic [ref=f22e107]:
+                        - figure [ref=f22e108]
+                        - paragraph [ref=f22e113]: Azure Day
+                    - link [ref=f22e114] [cursor=pointer]:
+                      - /url: https://www.linkedin.com/company/mysocialposter/
+                      - generic [ref=f22e115]:
+                        - figure [ref=f22e116]
+                        - paragraph [ref=f22e121]: MySocialPoster
+                    - link [ref=f22e122] [cursor=pointer]:
+                      - /url: https://www.linkedin.com/company/azure-meetup-roma/
+                      - generic [ref=f22e123]:
+                        - figure [ref=f22e124]
+                        - paragraph [ref=f22e129]: Azure Meetup Roma
+                  - link [ref=f22e130] [cursor=pointer]:
+                    - /url: https://www.linkedin.com/
+                    - paragraph [ref=f22e132]: Mostra tutto (10)
+              - generic [ref=f22e136]:
+                - menu [ref=f22e137]:
+                  - menuitem [ref=f22e138] [cursor=pointer]:
+                    - paragraph [ref=f22e141]: Fai pubblicità su LinkedIn
+                - menu [ref=f22e142]:
+                  - paragraph [ref=f22e145]: Fai crescere il tuo business più velocemente
+                - menu [ref=f22e146]:
+                  - menuitem [ref=f22e148] [cursor=pointer]:
+                    - paragraph [ref=f22e151]:
+                      - strong [ref=f22e152]: Prova la pagina Premium
+          - region "CTA principale" [ref=f22e153]:
+            - list [ref=f22e154]:
+              - listitem [ref=f22e156]:
+                - generic [ref=f22e157]:
+                  - generic [ref=f22e158]:
+                    - link [ref=f22e160] [cursor=pointer]:
+                      - /url: https://www.linkedin.com/in/congiuluc/it/
+                      - figure [aria-hidden] [ref=f22e161]
+                    - button "Crea un post" [ref=f22e164] [cursor=pointer]:
+                      - generic [ref=f22e167]:
+                        - paragraph [ref=f22e168]: Crea un post
+                        - generic:
+                          - paragraph
+                  - generic [ref=f22e169]:
+                    - button [ref=f22e170] [cursor=pointer]:
+                      - paragraph [ref=f22e173]: Video
+                    - button [ref=f22e174] [cursor=pointer]:
+                      - paragraph [ref=f22e177]: Foto
+                    - link [ref=f22e178] [cursor=pointer]:
+                      - /url: /article/new/
+                      - paragraph [ref=f22e181]: Scrivi un articolo
+              - listitem [ref=f22e186]:
+                - generic [ref=f22e188]:
+                  - heading "Post nel feed" [level=2]
+                  - generic [ref=f22e190]:
+                    - generic [ref=f22e191]:
+                      - link [ref=f22e194] [cursor=pointer]:
+                        - /url: https://www.linkedin.com/in/renatosgribeiro/
+                        - figure [ref=f22e195]
+                      - paragraph [ref=f22e198]:
+                        - generic [ref=f22e199]:
+                          - text: Consigliato da
+                          - link "Visualizza il profilo di Renato Ribeiro" [ref=f22e200] [cursor=pointer]:
+                            - /url: https://www.linkedin.com/in/renatosgribeiro/
+                            - strong [ref=f22e201]: Renato Ribeiro
+                    - button "Apri il menu dei controlli per il post di sujith k" [ref=f22e202] [cursor=pointer]
+                    - button "Nascondi il post di sujith k" [ref=f22e205] [cursor=pointer]
+                  - generic [ref=f22e208]:
+                    - link [ref=f22e211] [cursor=pointer]:
+                      - /url: https://www.linkedin.com/in/sujith-k-21416a78/
+                      - figure [ref=f22e212]
+                    - generic [ref=f22e215]:
+                      - link [ref=f22e218] [cursor=pointer]:
+                        - /url: https://www.linkedin.com/in/sujith-k-21416a78/
+                        - generic "sujith k Profilo Verificato 2°" [ref=f22e222]:
+                          - paragraph [ref=f22e225]: sujith k
+                          - paragraph [ref=f22e227]:
+                            - generic [ref=f22e228]: • 2°
+                      - paragraph [ref=f22e232]: Azure Architect/Platform Lead
+                      - paragraph [ref=f22e234]:
+                        - generic [ref=f22e235]: 1g •
+                      - link "sujith k Profilo Verificato 2°":
+                        - /url: https://www.linkedin.com/in/sujith-k-21416a78/
+                    - button "Segui sujith k" [ref=f22e240] [cursor=pointer]:
+                      - generic [ref=f22e241]: Segui
+                  - paragraph [ref=f22e247]:
+                    - generic [ref=f22e248]:
+                      - text: "🚀 Microsoft Foundry Hosted Agents on AKS: Bringing Agentic AI to Your Own Kubernetes InfrastructureOne interesting announcement from Microsoft Ignite 2026 is the introduction of AKS AI Manager for Microsoft Foundry.Microsoft is expanding the deployment choices for Foundry Hosted Agents, allowing enterprises to run agent workloads on their own Azure Kubernetes Service (AKS) clusters.What changes with this approach?Previously, Foundry Hosted Agents ran on Microsoft-managed hosting infrastructure.With the new customer-owned AKS hosting option:🔹 Run Foundry Hosted Agents on your own AKS clusters.🔹 Continue using Foundry APIs, Azure Developer CLI (azd), and existing agent endpoints.🔹 Each agent session runs in its own pod inside a lightweight VM for isolation.🔹 Retain control over AKS networking, node pools, container registry and storage.🔹 Integrate with existing enterprise infrastructure, security policies and monitoring practices.Who manages what?Microsoft Foundry:* Agent lifecycle management.* Foundry service integration.* Agent development and deployment experience.Customer Platform Team:* AKS cluster operations.* Networking and connectivity.* Node pools and compute capacity.* Container registry and storage.* Infrastructure monitoring and policies.Why is this important for enterprise AI platforms?Many organizations already have established Kubernetes platforms, enterprise landing zones, networking controls and security requirements.This approach brings the Foundry developer experience closer to existing enterprise infrastructure, without requiring teams to completely change their agent development workflow.For Cloud Architects and Platform Engineers, this introduces an interesting new architectural choice:Microsoft-managed Agent Hosting vs Customer-owned AKS Hosting.Agentic AI is evolving beyond application development. Infrastructure architecture, isolation, governance and operational ownership are becoming equally important.Looking forward to exploring this deployment model for enterprise Azure AI Landing Zones.Note: Customer-owned AKS hosting is in limited preview, with public preview targeted for early December 2026."
+                      - 'link "Visualizza hashtag: #microsoftfoundry" [ref=f22e251] [cursor=pointer]':
+                        - /url: https://www.linkedin.com/search/results/all/?keywords=%23microsoftfoundry&origin=HASH_TAG_FROM_FEED
+                        - strong [ref=f22e252]: "#MicrosoftFoundry"
+                      - 'link "Visualizza hashtag: #azureai" [ref=f22e254] [cursor=pointer]':
+                        - /url: https://www.linkedin.com/search/results/all/?keywords=%23azureai&origin=HASH_TAG_FROM_FEED
+                        - strong [ref=f22e255]: "#AzureAI"
+                      - 'link "Visualizza hashtag: #agenticai" [ref=f22e257] [cursor=pointer]':
+                        - /url: https://www.linkedin.com/search/results/all/?keywords=%23agenticai&origin=HASH_TAG_FROM_FEED
+                        - strong [ref=f22e258]: "#AgenticAI"
+                      - 'link "Visualizza hashtag: #aks" [ref=f22e260] [cursor=pointer]':
+                        - /url: https://www.linkedin.com/search/results/all/?keywords=%23aks&origin=HASH_TAG_FROM_FEED
+                        - strong [ref=f22e261]: "#AKS"
+                      - 'link "Visualizza hashtag: #azurekubernetesservice" [ref=f22e263] [cursor=pointer]':
+                        - /url: https://www.linkedin.com/search/results/all/?keywords=%23azurekubernetesservice&origin=HASH_TAG_FROM_FEED
+                        - strong [ref=f22e264]: "#AzureKubernetesService"
+                      - 'link "Visualizza hashtag: #cloudarchitecture" [ref=f22e266] [cursor=pointer]':
+                        - /url: https://www.linkedin.com/search/results/all/?keywords=%23cloudarchitecture&origin=HASH_TAG_FROM_FEED
+                        - strong [ref=f22e267]: "#CloudArchitecture"
+                      - 'link "Visualizza hashtag: #platformengineering" [ref=f22e269] [cursor=pointer]':
+                        - /url: https://www.linkedin.com/search/results/all/?keywords=%23platformengineering&origin=HASH_TAG_FROM_FEED
+                        - strong [ref=f22e270]: "#PlatformEngineering"
+                      - 'link "Visualizza hashtag: #aiinfrastructure" [ref=f22e272] [cursor=pointer]':
+                        - /url: https://www.linkedin.com/search/results/all/?keywords=%23aiinfrastructure&origin=HASH_TAG_FROM_FEED
+                        - strong [ref=f22e273]: "#AIInfrastructure"
+                      - 'link "Visualizza hashtag: #azure" [ref=f22e275] [cursor=pointer]':
+                        - /url: https://www.linkedin.com/search/results/all/?keywords=%23azure&origin=HASH_TAG_FROM_FEED
+                        - strong [ref=f22e276]: "#Azure"
+                      - text: "#Strategy#EnterpriseAI"
+                  - button "Mostra traduzione" [ref=f22e278] [cursor=pointer]
+                  - generic [ref=f22e281]:
+                    - link [ref=f22e282] [cursor=pointer]:
+                      - /url: https://www.linkedin.com/
+                      - figure [ref=f22e283]:
+                        - img "Visualizza immagine" [ref=f22e284]
+                    - button "Questa immagine ha le credenziali del contenuto." [ref=f22e285] [cursor=pointer]:
+                      - figure [aria-hidden] [ref=f22e287]
+                  - generic [ref=f22e289]:
+                    - link "Passa a un altro account" [ref=f22e290] [cursor=pointer]:
+                      - /url: https://www.linkedin.com/
+                      - figure [aria-hidden] [ref=f22e292]
+                    - generic [ref=f22e295]:
+                      - 'button "Stato pulsante reazione: nessuna reazione" [ref=f22e298] [cursor=pointer]':
+                        - generic [ref=f22e299]: "216"
+                      - button "Apri il menu delle reazioni"
+                    - button "Commenta" [ref=f22e304] [cursor=pointer]:
+                      - generic [ref=f22e305]: "7"
+                    - button "Diffondi il post" [ref=f22e310] [cursor=pointer]:
+                      - generic [ref=f22e311]: "36"
+                    - link "Invia" [ref=f22e316] [cursor=pointer]:
+                      - /url: https://www.linkedin.com/
+                    - link "216 reazioni" [ref=f22e319] [cursor=pointer]:
+                      - /url: https://www.linkedin.com/
+              - listitem [ref=f22e328]:
+                - generic [ref=f22e330]:
+                  - heading "Post nel feed" [level=2]
+                  - generic [ref=f22e332]:
+                    - link [ref=f22e335] [cursor=pointer]:
+                      - /url: https://www.linkedin.com/company/here/
+                      - figure [ref=f22e336]
+                    - generic [ref=f22e339]:
+                      - link [ref=f22e342] [cursor=pointer]:
+                        - /url: https://www.linkedin.com/company/here/
+                        - generic "HERE Technologies Verificato" [ref=f22e346]:
+                          - paragraph [ref=f22e349]: HERE Technologies
+                          - paragraph [ref=f22e351]
+                      - paragraph [ref=f22e356]: 289.575 follower
+                      - paragraph [ref=f22e358]: Post sponsorizzato
+                      - link "HERE Technologies Verificato":
+                        - /url: https://www.linkedin.com/company/here/
+                    - button "Segui HERE Technologies" [ref=f22e362] [cursor=pointer]:
+                      - generic [ref=f22e363]: Segui
+                    - button "Apri il menu dei controlli per il post di HERE Technologies" [ref=f22e367] [cursor=pointer]
+                  - paragraph [ref=f22e372]:
+                    - generic [ref=f22e373]: HERE Location Reasoning helps AI plan routes that account for vehicle constraints, road restrictions and real-world feasibility.
+                  - button "Mostra traduzione" [ref=f22e375] [cursor=pointer]
+                  - button "Riproduci video" [ref=f22e382] [cursor=pointer]
+                  - link:
+                    - /url: https://www.here.com/solutions/here-location-reasoning?utm_source=LinkedIn&utm_medium=paidsocial&utm_campaign=HLR_wave3_HLR&li_fat_id=09b8f782-9bd1-4e89-b743-cb3d181033f7
+                  - generic [ref=f22e385]:
+                    - link [ref=f22e386] [cursor=pointer]:
+                      - /url: https://www.here.com/solutions/here-location-reasoning?utm_source=LinkedIn&utm_medium=paidsocial&utm_campaign=HLR_wave3_HLR&li_fat_id=09b8f782-9bd1-4e89-b743-cb3d181033f7
+                      - paragraph [ref=f22e389]: Not every route works for every vehicle
+                    - link "Scopri di più" [ref=f22e390] [cursor=pointer]:
+                      - /url: https://www.here.com/solutions/here-location-reasoning?utm_source=LinkedIn&utm_medium=paidsocial&utm_campaign=HLR_wave3_HLR&li_fat_id=09b8f782-9bd1-4e89-b743-cb3d181033f7
+                  - generic [ref=f22e393]:
+                    - link "Passa a un altro account" [ref=f22e394] [cursor=pointer]:
+                      - /url: https://www.linkedin.com/
+                      - figure [aria-hidden] [ref=f22e396]
+                    - generic [ref=f22e399]:
+                      - 'button "Stato pulsante reazione: nessuna reazione" [ref=f22e402] [cursor=pointer]':
+                        - generic [ref=f22e403]: "18"
+                      - button "Apri il menu delle reazioni"
+                    - button "Commenta" [ref=f22e408] [cursor=pointer]
+                    - button "Diffondi il post" [ref=f22e411] [cursor=pointer]
+                    - link "Invia" [ref=f22e414] [cursor=pointer]:
+                      - /url: https://www.linkedin.com/
+                    - link "18 reazioni" [ref=f22e417] [cursor=pointer]:
+                      - /url: https://www.linkedin.com/
+              - listitem [ref=f22e424]:
+                - generic [ref=f22e426]:
+                  - heading "Post nel feed" [level=2]
+                  - generic [ref=f22e428]:
+                    - link [ref=f22e431] [cursor=pointer]:
+                      - /url: https://www.linkedin.com/in/hammadr/
+                      - figure [ref=f22e432]
+                    - generic [ref=f22e435]:
+                      - link [ref=f22e438] [cursor=pointer]:
+                        - /url: https://www.linkedin.com/in/hammadr/
+                        - generic "Hammad Raza Profilo Premium 1°" [ref=f22e442]:
+                          - paragraph [ref=f22e445]: Hammad Raza
+                          - paragraph [ref=f22e447]:
+                            - generic [ref=f22e448]: • 1°
+                      - paragraph [ref=f22e452]: Driving Business Growth Through Data & AI | Microsoft | Cloud & Digital Transformation | Senior Technical Leader
+                      - paragraph [ref=f22e456]:
+                        - link "Vai al mio blog" [ref=f22e457] [cursor=pointer]:
+                          - /url: https://www.linkedin.com/pulse/from-software-engineer-ai-six-weeks-hammad-raza-gh3ye/
+                      - paragraph [ref=f22e459]:
+                        - generic [ref=f22e460]: 17h •
+                      - link "Hammad Raza Profilo Premium 1°":
+                        - /url: https://www.linkedin.com/in/hammadr/
+                    - button "Apri il menu dei controlli per il post di Hammad Raza" [ref=f22e462] [cursor=pointer]
+                    - button "Nascondi il post di Hammad Raza" [ref=f22e465] [cursor=pointer]
+                  - paragraph [ref=f22e470]:
+                    - generic [ref=f22e471]:
+                      - text: 📢✨️
+                      - 'link "Visualizza hashtag: #workiq" [ref=f22e473] [cursor=pointer]':
+                        - /url: https://www.linkedin.com/search/results/all/?keywords=%23workiq&origin=HASH_TAG_FROM_FEED
+                        - strong [ref=f22e474]: "#WorkIQ"
+                      - text: Connects
+                      - 'link "Visualizza hashtag: #microsoft365" [ref=f22e476] [cursor=pointer]':
+                        - /url: https://www.linkedin.com/search/results/all/?keywords=%23microsoft365&origin=HASH_TAG_FROM_FEED
+                        - strong [ref=f22e477]: "#Microsoft365"
+                      - text: ", ERP, CRM, and Tools🎯"
+                      - 'link "Visualizza hashtag: #frontier" [ref=f22e480] [cursor=pointer]':
+                        - /url: https://www.linkedin.com/search/results/all/?keywords=%23frontier&origin=HASH_TAG_FROM_FEED
+                        - strong [ref=f22e481]: "#Frontier"
+                      - text: models are widely available, but models alone do not know an organization’s customers, decisions, relationships, or work in progress. Microsoft Work IQ is the intelligence layer that connects Copilot and agents to organizational knowledge, business data, tools, memory, and existing controls.🧭 Work IQ grounds Microsoft Copilot in emails, meetings, chats, files, and people. The same intelligence supports Cowork, Autopilot, Code, and custom agents through Work IQ APIs, so context and memory can carry across sessions and products.⚡ The new Listen capability lets agents respond to messages and business events without waiting for a prompt or repeatedly polling. Agents can take on longer-running work and request more information when needed.⚒️ New SharePoint tools expose more than 60 native operations across lists, libraries, approvals, Quick Steps, and versioning. An agent can therefore create a working tracker instead of merely explaining how to build one.🧩 Business Applications in Work IQ combines Dynamics 365 ERP and CRM data with Power Platform and Microsoft 365 context. Teams real-time transcripts make meeting content available while the meeting is happening, while Engage and memory add people, organizational, and cross-session context.🔐 Governance is enforced outside the LLM. Administrators set a tenant-wide ceiling for agent actions; each agent policy can narrow it but never exceed it. For Agent 365-registered agents, makers propose policies, admins approve or deny them, and Work IQ evaluates every call using the agent’s identity.📌
+                      - link "Apri http://WorkIQ.Read" [ref=f22e483] [cursor=pointer]:
+                        - /url: https://www.linkedin.com/safety/go/?url=http%3A%2F%2FWorkIQ%2ERead&urlhash=2SZr&mt=CI7OWxYYuOq4GIt38cIu_4Tvr_Isdy6aQE-5bvs3d8Fwyf9DssEqZZZB0iiCuDJaltneH7ym2JMHiZiQoUFg4gViFIiP1sq3WVCpcQ0NWhwW1bjaFQgWzIX5J4o2HtJJ99avfQp3AJeLNemmRXspW5cZhDpeyklGr5XY_H5R_4xgMNOz9YgB5MnkPjI&isSdui=true
+                        - strong [ref=f22e484]: WorkIQ.Read
+                      - text: "and WorkIQ.Act separate reading from acting across connected data. Policies can allow, block, or require human approval, while an isolated model with no tool access sanitizes content before the agent sees it to reduce prompt-injection exposure.🚀 Work IQ is generally available in Microsoft Foundry and Copilot Studio and is accessible through MCP, REST, and A2A. Developers get one governed layer for context, action, and control instead of rebuilding that plumbing for every agent.✅ The takeaway: useful enterprise agents need more than a strong model. They need shared context, event awareness, memory, native tools, identity-aware permissions, sanitization, emerging provenance signals, and per-call policy enforcement to get the right work done safely.👉 Read the full article:"
+                      - link "Apri https://lnkd.in/eKCgVrK7" [ref=f22e486] [cursor=pointer]:
+                        - /url: https://www.linkedin.com/safety/go/?url=https%3A%2F%2Flnkd%2Ein%2FeKCgVrK7&urlhash=BDPV&mt=sFU5xos1KmcD3B8hWWgMZyhiX4EiKNPWxASlmMwI1gGY9GxPhKHaSdC1bKucPdFogXVxgVWsZMHjOOmZENYzNHaeFw40LE0pDs1hx2uDtiEWvlNosVaUFfmfS6yxF6KMJ0_9Lp7jslJffJ4K1-h92nJtDeXfugbLJcXdG5aRzlIXdQDJISrsxKJov7I&isSdui=true
+                        - strong [ref=f22e487]: https://lnkd.in/eKCgVrK7
+                      - 'link "Visualizza hashtag: #microsoftworkiq" [ref=f22e489] [cursor=pointer]':
+                        - /url: https://www.linkedin.com/search/results/all/?keywords=%23microsoftworkiq&origin=HASH_TAG_FROM_FEED
+                        - strong [ref=f22e490]: "#MicrosoftWorkIQ"
+                      - 'link "Visualizza hashtag: #workiq" [ref=f22e492] [cursor=pointer]':
+                        - /url: https://www.linkedin.com/search/results/all/?keywords=%23workiq&origin=HASH_TAG_FROM_FEED
+                        - strong [ref=f22e493]: "#WorkIQ"
+                      - 'link "Visualizza hashtag: #microsoft365" [ref=f22e495] [cursor=pointer]':
+                        - /url: https://www.linkedin.com/search/results/all/?keywords=%23microsoft365&origin=HASH_TAG_FROM_FEED
+                        - strong [ref=f22e496]: "#Microsoft365"
+                      - 'link "Visualizza hashtag: #microsoftcopilot" [ref=f22e498] [cursor=pointer]':
+                        - /url: https://www.linkedin.com/search/results/all/?keywords=%23microsoftcopilot&origin=HASH_TAG_FROM_FEED
+                        - strong [ref=f22e499]: "#MicrosoftCopilot"
+                      - 'link "Visualizza hashtag: #microsoftfoundry" [ref=f22e501] [cursor=pointer]':
+                        - /url: https://www.linkedin.com/search/results/all/?keywords=%23microsoftfoundry&origin=HASH_TAG_FROM_FEED
+                        - strong [ref=f22e502]: "#MicrosoftFoundry"
+                      - 'link "Visualizza hashtag: #copilotstudio" [ref=f22e504] [cursor=pointer]':
+                        - /url: https://www.linkedin.com/search/results/all/?keywords=%23copilotstudio&origin=HASH_TAG_FROM_FEED
+                        - strong [ref=f22e505]: "#CopilotStudio"
+                      - 'link "Visualizza hashtag: #agenticai" [ref=f22e507] [cursor=pointer]':
+                        - /url: https://www.linkedin.com/search/results/all/?keywords=%23agenticai&origin=HASH_TAG_FROM_FEED
+                        - strong [ref=f22e508]: "#AgenticAI"
+                      - 'link "Visualizza hashtag: #aiagents" [ref=f22e510] [cursor=pointer]':
+                        - /url: https://www.linkedin.com/search/results/all/?keywords=%23aiagents&origin=HASH_TAG_FROM_FEED
+                        - strong [ref=f22e511]: "#AIAgents"
+                      - 'link "Visualizza hashtag: #mcp" [ref=f22e513] [cursor=pointer]':
+                        - /url: https://www.linkedin.com/search/results/all/?keywords=%23mcp&origin=HASH_TAG_FROM_FEED
+                        - strong [ref=f22e514]: "#MCP"
+                      - 'link "Visualizza hashtag: #a2a" [ref=f22e516] [cursor=pointer]':
+                        - /url: https://www.linkedin.com/search/results/all/?keywords=%23a2a&origin=HASH_TAG_FROM_FEED
+                        - strong [ref=f22e517]: "#A2A"
+                      - 'link "Visualizza hashtag: #enterpriseai" [ref=f22e519] [cursor=pointer]':
+                        - /url: https://www.linkedin.com/search/results/all/?keywords=%23enterpriseai&origin=HASH_TAG_FROM_FEED
+                        - strong [ref=f22e520]: "#EnterpriseAI"
+                      - 'link "Visualizza hashtag: #aigovernance" [ref=f22e522] [cursor=pointer]':
+                        - /url: https://www.linkedin.com/search/results/all/?keywords=%23aigovernance&origin=HASH_TAG_FROM_FEED
+                        - strong [ref=f22e523]: "#AIGovernance"
+                      - 'link "Visualizza hashtag: #responsibleai" [ref=f22e525] [cursor=pointer]':
+                        - /url: https://www.linkedin.com/search/results/all/?keywords=%23responsibleai&origin=HASH_TAG_FROM_FEED
+                        - strong [ref=f22e526]: "#ResponsibleAI"
+                  - button "Mostra traduzione" [ref=f22e528] [cursor=pointer]
+                  - generic [ref=f22e531]:
+                    - link [ref=f22e532] [cursor=pointer]:
+                      - /url: https://www.linkedin.com/
+                      - figure [ref=f22e533]:
+                        - img "Visualizza immagine" [ref=f22e534]
+                    - button "Questa immagine ha le credenziali del contenuto." [ref=f22e535] [cursor=pointer]:
+                      - figure [aria-hidden] [ref=f22e537]
+                  - generic [ref=f22e539]:
+                    - link "Passa a un altro account" [ref=f22e540] [cursor=pointer]:
+                      - /url: https://www.linkedin.com/
+                      - figure [aria-hidden] [ref=f22e542]
+                    - generic [ref=f22e545]:
+                      - 'button "Stato pulsante reazione: nessuna reazione" [ref=f22e548] [cursor=pointer]':
+                        - generic [ref=f22e549]: "6"
+                      - button "Apri il menu delle reazioni"
+                    - button "Commenta" [ref=f22e554] [cursor=pointer]:
+                      - generic [ref=f22e555]: "1"
+                    - button "Diffondi il post" [ref=f22e560] [cursor=pointer]
+                    - link "Invia" [ref=f22e563] [cursor=pointer]:
+                      - /url: https://www.linkedin.com/
+                    - link "6 reazioni" [ref=f22e566] [cursor=pointer]:
+                      - /url: https://www.linkedin.com/
+              - progressbar "In corso" [ref=f22e573]
+          - complementary "Area complementare" [ref=f22e574]:
+            - generic [ref=f22e575]:
+              - generic [ref=f22e576]:
+                - generic [ref=f22e580]:
+                  - generic [ref=f22e581]:
+                    - paragraph [ref=f22e582]: LinkedIn Notizie
+                    - button "Tooltip informazioni" [ref=f22e583] [cursor=pointer]
+                  - paragraph [ref=f22e586]: Storie principali
+                  - generic [ref=f22e587]:
+                    - link [ref=f22e589] [cursor=pointer]:
+                      - /url: https://www.linkedin.com/news/story/federica-brignone-si-ritira-9774418/
+                      - generic [ref=f22e591]:
+                        - paragraph [ref=f22e593]: Federica Brignone si ritira
+                        - generic [ref=f22e594]:
+                          - paragraph [ref=f22e595]: 4 giorni fa
+                          - paragraph [ref=f22e596]: •
+                          - paragraph [ref=f22e597]: 1.150 lettori
+                    - link [ref=f22e599] [cursor=pointer]:
+                      - /url: https://www.linkedin.com/news/story/voci-contro-la-violenza-di-genere-7819532/
+                      - generic [ref=f22e601]:
+                        - paragraph [ref=f22e603]: Voci contro la violenza di genere
+                        - generic [ref=f22e604]:
+                          - paragraph [ref=f22e605]: 4 giorni fa
+                          - paragraph [ref=f22e606]: •
+                          - paragraph [ref=f22e607]: 740 lettori
+                    - link [ref=f22e609] [cursor=pointer]:
+                      - /url: https://www.linkedin.com/news/story/chi-sarà-il-nuovo-presidente-della-bce-9775810/
+                      - generic [ref=f22e611]:
+                        - paragraph [ref=f22e613]: Chi sarà il nuovo presidente della Bce
+                        - generic [ref=f22e614]:
+                          - paragraph [ref=f22e615]: 3 giorni fa
+                          - paragraph [ref=f22e616]: •
+                          - paragraph [ref=f22e617]: 558 lettori
+                    - link [ref=f22e619] [cursor=pointer]:
+                      - /url: https://www.linkedin.com/news/story/lavoro-e-lavori-in-evoluzione-9770218/
+                      - generic [ref=f22e621]:
+                        - paragraph [ref=f22e623]: Lavoro (e lavori) in evoluzione
+                        - generic [ref=f22e624]:
+                          - paragraph [ref=f22e625]: 2 giorni fa
+                          - paragraph [ref=f22e626]: •
+                          - paragraph [ref=f22e627]: 520 lettori
+                    - link [ref=f22e629] [cursor=pointer]:
+                      - /url: https://www.linkedin.com/news/story/le-commerce-domina-il-black-friday-7835620/
+                      - generic [ref=f22e631]:
+                        - paragraph [ref=f22e633]: L'e-commerce domina il Black Friday
+                        - generic [ref=f22e634]:
+                          - paragraph [ref=f22e635]: 3 giorni fa
+                          - paragraph [ref=f22e636]: •
+                          - paragraph [ref=f22e637]: 379 lettori
+                    - button "Mostra altre notizie" [ref=f22e638] [cursor=pointer]
+                - generic [ref=f22e647]:
+                  - paragraph [ref=f22e648]: I rompicapo di oggi
+                  - generic [ref=f22e649]:
+                    - link "Gioca a Sumbreak" [ref=f22e651] [cursor=pointer]:
+                      - /url: https://www.linkedin.com/games/sumbreak/
+                      - generic [ref=f22e653]:
+                        - figure [aria-hidden] [ref=f22e654]
+                        - generic [ref=f22e655]:
+                          - paragraph [ref=f22e656]:
+                            - strong [ref=f22e657]: Sumbreak
+                            - text: "#12"
+                          - paragraph [ref=f22e658]: 487 collegamenti hanno giocato
+                    - link "Gioca a Zip" [ref=f22e661] [cursor=pointer]:
+                      - /url: https://www.linkedin.com/games/zip/
+                      - generic [ref=f22e663]:
+                        - figure [aria-hidden] [ref=f22e664]
+                        - generic [ref=f22e665]:
+                          - paragraph [ref=f22e666]:
+                            - strong [ref=f22e667]: Zip
+                            - text: "#622"
+                          - paragraph [ref=f22e668]: 721 collegamenti hanno giocato
+                    - link "Gioca a Patches" [ref=f22e671] [cursor=pointer]:
+                      - /url: https://www.linkedin.com/games/patches/
+                      - generic [ref=f22e673]:
+                        - figure [aria-hidden] [ref=f22e674]
+                        - generic [ref=f22e675]:
+                          - paragraph [ref=f22e676]:
+                            - strong [ref=f22e677]: Patches
+                            - text: "#257"
+                          - paragraph [ref=f22e678]: 534 collegamenti hanno giocato
+                    - link "Gioca a Mini Sudoku" [ref=f22e681] [cursor=pointer]:
+                      - /url: /games/mini-sudoku/
+                      - generic [ref=f22e683]:
+                        - figure [aria-hidden] [ref=f22e684]
+                        - generic [ref=f22e685]:
+                          - paragraph [ref=f22e686]:
+                            - strong [ref=f22e687]: Mini Sudoku
+                            - text: "#475"
+                          - paragraph [ref=f22e688]: 400 collegamenti hanno giocato
+                    - button "Mostra altro" [ref=f22e691] [cursor=pointer]
+              - generic [ref=f22e699]:
+                - generic [ref=f22e700]:
+                  - link [ref=f22e701] [cursor=pointer]:
+                    - /url: https://about.linkedin.com/
+                    - paragraph [ref=f22e702]: Informazioni
+                  - link [ref=f22e703] [cursor=pointer]:
+                    - /url: https://www.linkedin.com/accessibility/
+                    - paragraph [ref=f22e704]: Accessibilità
+                  - link [ref=f22e705] [cursor=pointer]:
+                    - /url: https://www.linkedin.com/help/linkedin/
+                    - paragraph [ref=f22e706]: Centro assistenza
+                  - button [ref=f22e707] [cursor=pointer]:
+                    - paragraph [ref=f22e709]: Privacy e condizioni
+                  - link [ref=f22e711] [cursor=pointer]:
+                    - /url: https://www.linkedin.com/help/linkedin/answer/62931/
+                    - paragraph [ref=f22e712]: Opzioni per gli annunci pubblicitari
+                  - link [ref=f22e713] [cursor=pointer]:
+                    - /url: https://www.linkedin.com/ad/start/?trk=n_nav_ads_rr
+                    - paragraph [ref=f22e714]: Pubblicità
+                  - button [ref=f22e715] [cursor=pointer]:
+                    - paragraph [ref=f22e717]: Servizi alle aziende
+                  - link [ref=f22e719] [cursor=pointer]:
+                    - /url: https://www.linkedin.com/mobile/
+                    - paragraph [ref=f22e720]: Scarica l’app LinkedIn
+                  - link [ref=f22e721] [cursor=pointer]:
+                    - /url: https://www.linkedin.com/
+                    - paragraph [ref=f22e722]: Altro
+                - paragraph [ref=f22e725]: LinkedIn Corporation © 2026

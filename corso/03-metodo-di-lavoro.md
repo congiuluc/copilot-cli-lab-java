@@ -32,7 +32,7 @@ Potete aggiungere contesto, reindirizzare o fermare l'agente in qualsiasi moment
 
 1. **Plan**: `/plan PROMPT`, oppure `Shift+Tab` fino alla modalità plan, oppure `copilot --plan`. L'agente studia il cambiamento, fa domande e scrive il piano; voi lo correggete **prima** che scriva codice. In modalità plan le modifiche ai file del progetto sono bloccate.
 2. **Implement**: approvate il piano o descrivete comportamento atteso e vincoli; l'agente cerca nel codice, modifica i file e usa i tool chiedendo i permessi.
-3. **Verify**: chiedete di eseguire i test o lo script di verifica. Controllate che cosa ha **davvero** verificato.
+3. **Verify**: chiedete di eseguire il comando Maven del lab, indicando proprietà e classi selezionate. Controllate che cosa ha **davvero** verificato, compresi i test saltati.
 4. **Review**: `/diff` e `/review` prima di commit o merge; `/rewind` se è andato fuori strada.
 
 Esempio di prompt con verifica (percorso A):
@@ -71,7 +71,7 @@ PS> copilot instruction list
 ```
 
 > [!NOTE]
-> Nel percorso B la regola "solo Java 7" vive in due posti: nell'`AGENTS.md` **privato** (fuori dal repository, caricato con `COPILOT_CUSTOM_INSTRUCTIONS_DIRS` dallo script `scripts/j7/avvia-copilot-j7`) e in `.github/instructions/java7.instructions.md` con `applyTo: "java7-rad/**"`. Le istruzioni sono una **richiesta** al modello: la build con Animal Sniffer e l'hook `guardia-java7` del Lab J7-4 sono le **verifiche**.
+> Nel percorso B la regola "solo Java 7" vive in due posti: nell'`AGENTS.md` **privato** (fuori dal repository, caricato impostando `COPILOT_CUSTOM_INSTRUCTIONS_DIRS` prima di avviare `copilot`) e in `.github/instructions/java7.instructions.md` con `applyTo: "java7-rad/**"`. `--add-dir` rende accessibile la cartella privata. Le istruzioni sono una **richiesta** al modello: la build con Animal Sniffer (`mvn -f java7-rad/pom.xml verify`) e l'hook `guardia-java7` del Lab J7-4 sono le **verifiche**.
 
 ## Disponibilità
 

@@ -19,19 +19,33 @@ Non hai Java, Maven o Copilot sul tuo PC? Lavora nel browser con GitHub Codespac
 
 [![Open in GitHub Codespaces · percorso A](https://github.com/codespaces/badge.svg)](https://codespaces.new/congiuluc/copilot-cli-lab-java?quickstart=1&devcontainer_path=.devcontainer%2Fpercorso-a%2Fdevcontainer.json)
 
+## Come si impara: prima la CLI, poi l'automazione
+
+Il percorso principale usa **comandi espliciti**, non script di avvio o verifica del workshop. Per ogni comando importante trovi lo scopo, i parametri e un'alternativa: prova a cambiare un'opzione e osserva cosa cambia. Gli script restano disponibili come comodità per il trainer, non sono un prerequisito per i partecipanti.
+
+| Dove scrivi | Esempio | Chi lavora |
+|---|---|---|
+| Terminale | `copilot -n bugfix` | la CLI apre una sessione con nome |
+| Dentro Copilot | `/plan Correggi il bug...` | Copilot analizza prima di implementare |
+| Dentro Copilot | `Esegui mvn test e spiega i fallimenti` | l'agente esegue il comando e legge l'output, previa eventuale approvazione |
+| Dentro Copilot | `!mvn test` | esegui tu: l'output non entra nel contesto dell'agente |
+| Terminale | `mvn test` | Maven verifica il codice; non è un'opzione di Copilot |
+
+Quando incontri un'opzione nuova, usa `copilot --help`, `copilot help permissions` o `/help`: imparare a trovare una variante è parte del lab.
+
 ## I laboratori
 
 | Lab | Modulo del deck | Durata | Cosa produci | Verifica |
 |---|---|---|---|---|
-| [0 · Setup e primo avvio](00-setup.md) | 1 · Fondamenti e setup | 10' | ambiente pronto, prima build con 5 test falliti attesi, primo dialogo con Copilot | `verifica-lab 0`, `/user` |
+| [0 · Setup e primo avvio](00-setup.md) | 1 · Fondamenti e setup | 10' | ambiente pronto, prima build con 5 test falliti attesi, primo dialogo con Copilot | `mvn test`, `/user`, `--help` |
 | [1 · Capire il codebase](01-capire-il-codebase.md) | 2 · Capire il codebase | 15' | `.github/copilot-instructions.md` e `docs/ARCHITETTURA.md` rivisti e committati | `git log` |
-| [2 · Plan → Implement → Verify → Review](02-plan-implement-verify-review.md) | 3 · Metodo di lavoro | 20' | FR-001 implementata: 7 test di accettazione verdi + 2 test tuoi | `verifica-lab 2` |
-| [3 · Sessione interattiva: bug, diff, rewind](03-sessione-interattiva-bugfix.md) | 4 · Sessione interattiva | 25' | BUG-101, BUG-102 e BUG-103 corretti, nessun test fallito | `verifica-lab 3` |
+| [2 · Plan → Implement → Verify → Review](02-plan-implement-verify-review.md) | 3 · Metodo di lavoro | 20' | FR-001 implementata: 7 test di accettazione verdi + 2 test tuoi | Maven con `-Dlab2=true` e selezione delle classi |
+| [3 · Sessione interattiva: bug, diff, rewind](03-sessione-interattiva-bugfix.md) | 4 · Sessione interattiva | 25' | BUG-101, BUG-102 e BUG-103 corretti, nessun test fallito | `mvn test`, `--resume` |
 | [4 · Permessi e sicurezza](04-permessi-e-sicurezza.md) | 5 · Permessi e sicurezza | 20' | report di sicurezza con almeno 5 problemi, 1 corretto | report + `/diff` |
-| [5 · Automazione e personalizzazione](05-automazione-e-personalizzazione.md) | 6 · Automazione e personalizzazione | 20' | istruzioni, agente, skill e hook del team; l'hook blocca un comando | `/env` |
-| [6 · Lab integrato](06-lab-integrato.md) | 7 · Lab integrato e chiusura | 25' | FR-002 verde, review fatta, pull request o commit | `verifica-lab 6` |
+| [5 · Automazione e personalizzazione](05-automazione-e-personalizzazione.md) | 6 · Automazione e personalizzazione | 20' | `-p` rispetto a `-i`, JSONL, agente e skill; hook e MCP facoltativi | comandi diretti, `/env` |
+| [6 · Lab integrato](06-lab-integrato.md) | 7 · Lab integrato e chiusura | 25' | FR-002 verde, review fatta, pull request o commit | Maven con `-Dlab6=true`, `/review`, `/usage` |
 
-`verifica-lab N` significa `./scripts/verifica-lab.ps1 N` su Windows e `./scripts/verifica-lab.sh N` in Codespaces.
+I comandi Maven completi e i conteggi attesi sono nei singoli lab. Gli helper `scripts/verifica-lab.ps1` e `.sh` restano facoltativi: non confondere il loro messaggio `Lab N OK` con il risultato nativo di Maven. Controlla sempre anche i test saltati.
 
 ## Dove lavori: Windows o Codespaces
 

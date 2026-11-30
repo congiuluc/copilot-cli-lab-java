@@ -3,8 +3,9 @@
 > Documento di contesto per le sessioni con GitHub Copilot CLI: fatti verificati sul codice e
 > conoscenza operativa del team. Vive nella **cartella privata** (Windows `C:\progetti\hb-privato`,
 > Codespaces `~/hb-privato`), FUORI dal repository: **non va mai committato**.
-> Copilot lo carica perché la CLI si avvia con `scripts/j7/avvia-copilot-j7` (variabile
-> `COPILOT_CUSTOM_INSTRUCTIONS_DIRS`). Aggiornalo quando cambia qualcosa di strutturale.
+> Copilot lo carica con la variabile `COPILOT_CUSTOM_INSTRUCTIONS_DIRS` impostata prima
+> dell'avvio; `copilot --add-dir` rende accessibile la cartella privata.
+> Aggiornalo quando cambia qualcosa di strutturale.
 
 ---
 
@@ -112,7 +113,7 @@ applica le modifiche **senza riavviare**.
   l'EAR su WebSphere di sviluppo o collaudo.
 - **Test**: in un progetto legacy come questo **non esistono test automatici**; la verifica si fa **in debug locale**.
   Nel repository del workshop ci sono test JUnit di esercizio che il trainer usa per controllare i lab
-  (`./scripts/verifica-lab-j7.ps1` / `.sh`): eseguili se servono, ma **non aggiungere test nuovi al
+  (`mvn -f java7-rad/pom.xml verify`, con `"-Dj7lab6=true"` per l'accettazione): eseguili se servono, ma **non aggiungere test nuovi al
   progetto** e non proporre test automatici come soluzione. Ogni modifica deve indicare i passi di
   verifica manuale (classe `DebugLocaleFeedback`, configurazione di RAD "Debug locale feedback").
 - **Database**: gli script DDL/DML li scrive il team **a mano** e li consegna ai **DBA**.

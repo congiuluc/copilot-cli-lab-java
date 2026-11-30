@@ -5,7 +5,7 @@
 Tutti i comandi della CLI con una descrizione: comandi da terminale, opzioni di avvio, slash command, scorciatoie, pattern dei permessi, variabili d'ambiente e argomenti di aiuto. Per i comandi più usati nei lab, con esempi e ricette, parti dalla [cheatsheet sintetica](../corso/cheatsheet-copilot-cli.md).
 
 > [!NOTE]
-> Elenco ricavato dall'aiuto della CLI installata (`copilot --help`, `copilot help commands`, `copilot help environment`, `copilot <comando> --help`; versione 1.0.95) e verificato sul [Command reference ufficiale](https://docs.github.com/en/copilot/reference/copilot-cli-reference/cli-command-reference). La CLI si aggiorna spesso: `copilot help` e `/help` restano la fonte più aggiornata.
+> Slash command e alias aggiornati alla **CLI 1.0.118-2**, verificati sull'aiuto della build e su `copilot help commands`. Le altre sezioni mantengono il riferimento alla versione 1.0.95 (`copilot --help`, `copilot help environment`, `copilot <comando> --help`) e al [Command reference ufficiale](https://docs.github.com/en/copilot/reference/copilot-cli-reference/cli-command-reference). La CLI si aggiorna spesso: `copilot help` e `/help` restano la fonte più aggiornata.
 
 ## Disponibilità GitHub.com / GHE.com
 
@@ -206,7 +206,9 @@ Si aggiungono a `copilot` (per esempio `copilot --model auto --plan`). Fonte: `c
 
 ## 3. Slash command
 
-Si scrivono nella sessione; digita `/` per l'elenco. Fonte: `copilot help commands` e [Command reference · Slash commands](https://docs.github.com/en/copilot/reference/copilot-cli-reference/cli-command-reference).
+Si scrivono nella sessione; digita `/` per l'elenco disponibile. Fonte: `copilot help commands` e aiuto dei singoli comandi della **CLI 1.0.118-2**. Gli alias indicati eseguono lo stesso comando; `/new` e `/clear`, `/agent` e `/agents`, `/config` e `/settings` non sono coppie di alias.
+
+L'elenco copre i comandi integrati documentati dalla build, incluso `/code` sperimentale. Skill, plugin e comandi personalizzati aggiungono altre voci: vedi [Comandi dinamici](#comandi-dinamici). Le funzioni sperimentali possono cambiare; abilitarle con `/settings experimental on` richiede un riavvio (oppure avvia con `copilot --experimental`).
 
 ### Ambiente dell'agente
 
@@ -214,7 +216,7 @@ Si scrivono nella sessione; digita `/` per l'elenco. Fonte: `copilot help comman
 |---|---|
 | `/init` | Crea o aggiorna .github/copilot-instructions.md per il repository. |
 | `/agent [nome]` | Sfoglia e sceglie un agente personalizzato. |
-| `/skills` | Gestisce le skill (per esempio /skills list); una skill si usa con /NOME-SKILL. |
+| `/skills` (alias `/skill`) | Gestisce le skill: list, get, add, remove, reload; una skill si usa con /NOME-SKILL. |
 | `/mcp` | Gestisce la configurazione dei server MCP. |
 | `/plugin` | Gestisce plugin e marketplace di plugin. |
 
@@ -222,70 +224,71 @@ Si scrivono nella sessione; digita `/` per l'elenco. Fonte: `copilot help comman
 
 | Comando | Descrizione |
 |---|---|
-| `/model` | Sceglie il modello della sessione ('auto' lascia scegliere a Copilot); /config model imposta il predefinito. |
+| `/model` (alias `/models`) | Sceglie il modello della sessione ('auto' lascia scegliere a Copilot); /config model imposta il predefinito; /model plan sceglie quello per il piano. |
 | `/delegate [prompt]` | Invia la sessione a GitHub: Copilot crea una pull request; --base sceglie il branch di destinazione. |
 | `/fleet [prompt]` | Attiva la modalità fleet: parti indipendenti del compito eseguite in parallelo da subagenti. |
-| `/autopilot [obiettivo]` | Attiva/disattiva l'autopilot o imposta un obiettivo, con limite --max-ai-credits N. |
-| `/tasks` | Mostra e gestisce i task: subagenti e comandi della shell in background. |
+| `/autopilot [obiettivo]` (alias `/goal`) | Attiva/disattiva l'autopilot o imposta un obiettivo, con limite --max-ai-credits N. |
+| `/tasks` | Mostra subagenti, shell in background e workflow disponibili, con stato e dettagli. |
 
 ### Codice
 
 | Comando | Descrizione |
 |---|---|
 | `/ide` | Collega la sessione a un workspace dell'IDE. |
+| `/code` | Continua la sessione in VS Code Chat (sperimentale). Non è un alias di /ide. |
 | `/diff` | Rivede le modifiche nella cartella corrente, con commenti riga per riga. |
 | `/pr` | Lavora sulla pull request del branch corrente (/pr create, /pr view…). |
 | `/review [prompt]` | Avvia l'agente di code review sulle modifiche. |
-| `/security-review` | Analizza le modifiche in stage e non in stage alla ricerca di vulnerabilità. |
+| `/security-review [istruzioni]` | Analizza le modifiche in stage e non in stage alla ricerca di vulnerabilità; con working tree pulito analizza il diff del branch. |
 | `/rubber-duck` | Chiede una critica indipendente del lavoro corrente all'agente rubber duck. |
-| `/lsp` | Gestisce i language server (avvio, arresto, ricarica). |
+| `/lsp` | Gestisce i language server: logs, list, test, reload, help. |
 | `/terminal-setup` | Configura il terminale per andare a capo con Shift+Enter. |
 
 ### Permessi
 
 | Comando | Descrizione |
 |---|---|
-| `/permissions` | Cambia o mostra la modalità dei permessi (default, assisted, allow-all, show). |
-| `/allow-all (/yolo)` | Concede tool, percorsi e URL: solo in ambienti usa e getta. |
-| `/sandbox` | Gestisce la sandbox: percorsi, rete e altro (/sandbox enable, /sandbox status). |
+| `/permissions [manual\|assisted\|allow-all\|show]` | Cambia o mostra la modalità dei permessi. |
+| `/allow-all [on\|off\|show]` (alias `/yolo`) | Concede tool, percorsi e URL: solo in ambienti usa e getta. |
+| `/sandbox` | Gestisce sandbox e permessi; enable/disable persistono per le nuove sessioni, salvo obblighi di policy. Aggiungi session per limitare la modifica alla sessione corrente. |
 | `/add-dir <percorso>` | Consente l'accesso a una cartella e carica le sue skill e agenti .github come attendibili. |
 | `/list-dirs` | Mostra le cartelle consentite e i permessi su percorsi esatti della sessione. |
-| `/cwd [percorso]` | Mostra o cambia la cartella di lavoro. |
-| `/reset-allowed-tools` | Azzera le approvazioni di tool e percorsi date nella sessione. |
+| `/cwd [percorso]` (alias `/cd`) | Mostra o cambia la cartella di lavoro. |
+| `/reset-allowed-tools` | Azzera le approvazioni di tool e percorsi esatti della sessione, disattiva allow-all e cancella le approvazioni salvate per questa posizione. |
 
 ### Sessione
 
 | Comando | Descrizione |
 |---|---|
 | `/new` | Avvia una nuova conversazione (/new worktree in un nuovo worktree). |
-| `/clear` | Abbandona la sessione corrente e riparte da zero. |
-| `/resume` | Passa a un'altra sessione per ID locale o cloud, ID task o nome. |
+| `/clear [prompt]` (alias `/reset`) | Abbandona la sessione corrente e riparte da zero. |
+| `/resume` (alias `/continue`) | Passa a un'altra sessione per ID locale o cloud, ID task o nome. |
 | `/rename [nome]` | Rinomina la sessione o genera un nome dalla conversazione. |
-| `/fork [nome]` | Copia la sessione in una nuova; /fork worktree in un nuovo worktree. |
+| `/fork [nome]` (alias `/branch`) | Copia la sessione in una nuova e ci passa; l'originale resta attiva in background. /fork worktree usa un nuovo worktree. |
 | `/worktree` | Crea un worktree dal ramo di base e ci passa, lasciando indietro le modifiche non salvate. |
 | `/move` | Sposta le modifiche non committate in un nuovo worktree e ci passa. |
 | `/context` | Mostra quanti token del contesto stai usando, con una visualizzazione. |
 | `/usage` | Mostra metriche e statistiche d'uso della sessione. |
-| `/session` | Mostra e gestisce le sessioni (sottocomandi per i dettagli). |
+| `/session` (alias `/sessions`) | Mostra e gestisce le sessioni (sottocomandi per i dettagli). |
 | `/compact [focus]` | Riassume la conversazione per liberare contesto, con istruzioni facoltative. |
-| `/share` | Esporta sessione o ricerca in Markdown, HTML, gist o link GitHub. |
+| `/share` (alias `/export`) | Apre le azioni di condivisione; esporta sessione o ricerca con file, html, gist, research o link. |
 | `/remote` | Condivide la sessione: controllo da GitHub web e mobile o da un'altra CLI. |
 | `/copy` | Copia negli appunti l'ultima risposta. |
-| `/rewind (alias /undo)` | Annulla l'ultimo turno e ripristina i file modificati. |
+| `/undo` (alias `/rewind`) | Sceglie un turno precedente: ripristina solo la conversazione oppure anche i file modificati da Copilot. Elimina i turni successivi e non si annulla: prima fai /fork per conservarli. |
 
 ### Aiuto e impostazioni
 
 | Comando | Descrizione |
 |---|---|
 | `/help` | Mostra l'aiuto dei comandi interattivi. |
-| `/changelog [summarize]` | Mostra il changelog della CLI; 'summarize' chiede un riassunto. |
-| `/feedback` | Invia un feedback sulla CLI. |
+| `/changelog [summarize\|last\|since]` (alias `/release-notes`) | Mostra il changelog della CLI; summarize chiede un riassunto. |
+| `/feedback` (alias `/bug`) | Segnala un problema o suggerimento come issue pubblica su GitHub oppure invia feedback privato; i log restano locali finché non li alleghi. |
 | `/diagnose [prompt]` | Analizza il log della sessione corrente. |
-| `/theme` | Mostra o imposta la modalità colori. |
-| `/statusline · /footer` | Configura gli elementi della barra di stato. |
-| `/update` | Aggiorna la CLI all'ultima versione. |
+| `/theme` | Apre il selettore dei colori; /theme <modalità> è deprecato, usa /settings theme <modalità>. |
+| `/statusline` (alias `/footer`) | Configura gli elementi della barra di stato. |
+| `/update [stable\|prerelease]` (alias `/upgrade`) | Aggiorna la CLI all'ultima versione del canale scelto. |
 | `/version` | Mostra la versione e controlla gli aggiornamenti. |
-| `/experimental` | Mostra le funzioni sperimentali o attiva/disattiva la modalità sperimentale. |
+| `/experimental` | Mostra le funzioni sperimentali; on/off sono deprecati, usa /settings experimental on oppure off. |
 | `/memory` | Mostra lo stato della memoria o la attiva/disattiva. |
 | `/instructions` | Mostra e attiva/disattiva i file di istruzioni caricati. |
 | `/app` | Propone l'app desktop GitHub Copilot. |
@@ -294,26 +297,40 @@ Si scrivono nella sessione; digita `/` per l'elenco. Fonte: `copilot help comman
 
 | Comando | Descrizione |
 |---|---|
-| `/ask <domanda>` | Domanda veloce che non entra nella cronologia. |
+| `/after [ritardo] [prompt]` | Pianifica una sola esecuzione nella sessione di un prompt, una skill o uno slash command pianificabile; esempio: /after 10m ricontrolla i test. |
+| `/ahp` | Gestisce host e sessioni tramite Agent Host Protocol (sessions, attach, hosts, connect, status…). |
+| `/ask [domanda]` (alias `/btw`) | Domanda a lato che non entra nella cronologia; senza domanda può riaprire una risposta recente in cache. |
 | `/chronicle` | Strumenti e statistiche sulla cronologia delle sessioni. |
 | `/collect-debug-logs` | Raccoglie i log in un .tgz locale, da condividere con GitHub previo consenso o in un gist segreto. |
 | `/computer` | Mostra o attiva/disattiva Computer Use. |
+| `/config [area]` | Apre la configurazione o un'area (per esempio /config mcp); gli altri argomenti funzionano come /settings. |
 | `/env` | Mostra istruzioni, server MCP, skill, agenti, hook, plugin, LSP ed estensioni caricati. |
-| `/exit` | Esce dalla CLI; /exit print stampa la sessione all'uscita. |
-| `/keep-alive` | Gestisce la modalità che impedisce lo standby del sistema. |
+| `/environments` | Apre la gestione delle connessioni in ingresso e in uscita. |
+| `/every [intervallo] [prompt]` (alias `/loop`) | Pianifica esecuzioni ricorrenti nella sessione; esempio: /every 5m controlla i test. Senza intervallo il modello decide quando rieseguire. |
+| `/exit [print]` (alias `/quit`) | Esce dalla CLI; /exit print stampa la sessione all'uscita dallo schermo alternativo. |
+| `/index` | Ispeziona e gestisce l'indice di ricerca condiviso del worktree (sperimentale). |
+| `/keep-alive [on\|off\|busy\|durata]` (alias `/caffeinate`) | Impedisce lo standby per questa esecuzione; durata come 30m, 2h, 1d; senza argomenti mostra lo stato. |
 | `/limits` | Mostra o modifica i limiti; quello di AI credits è indicativo. |
 | `/login` | Accede a Copilot. |
-| `/logout` | Esce da una sessione di accesso OAuth. |
+| `/logout` | Disconnette un account aggiunto con /login e cancella le credenziali salvate; non disconnette token d'ambiente né l'accesso di gh. |
 | `/user` | Gestisce gli account collegati (show, list, switch). |
 | `/plan [prompt]` | Crea un piano di implementazione prima di scrivere codice. |
 | `/refine` | Riscrive un prompt confuso in uno chiaro da rivedere (Ctrl+X poi /refine sul testo in corso). |
 | `/research <argomento>` | Ricerca approfondita su GitHub e sul web. |
 | `/restart` | Riavvia la CLI ripristinando le sessioni attive supportate. |
-| `/search` | Cerca nella timeline della conversazione (sperimentale). |
+| `/search [testo]` (alias `/find`) | Cerca nella timeline della conversazione (sperimentale). |
 | `/settings` | Apre le impostazioni o mostra, imposta, rimuove un valore; --repo/--local per il repository. |
-| `/subagents` | Configura i modelli predefiniti e per agente dei subagenti. |
+| `/subagents` (alias `/agents`) | Configura modello e impostazioni dei subagenti, oppure li abilita/disabilita. Non seleziona un agente come /agent. |
 | `/vim` | Attiva/disattiva i comandi Vim nell'input. |
 | `/voice` | Gestisce la modalità voce (trascrizione con Foundry Local). |
+
+### Comandi dinamici
+
+| Forma | Descrizione |
+|---|---|
+| `/NOME-SKILL [argomenti]` | Esegue una skill disponibile; scoprila con /skills list. Non è un comando integrato uguale per tutti. |
+| `/PLUGIN:SKILL [argomenti]` | Esegue una skill di un plugin; se skill e plugin hanno lo stesso nome basta /PLUGIN. |
+| `/NOME-COMANDO [argomenti]` | Esegue un prompt Markdown in .claude/commands/NOME-COMANDO.md; in caso di collisione prevale il comando integrato. I file .github/prompts/*.prompt.md di VS Code non vengono caricati come slash command. |
 
 ## 4. Scorciatoie da tastiera
 

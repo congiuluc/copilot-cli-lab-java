@@ -66,6 +66,10 @@ PS> copilot --allow-tool='shell(mvn:*)' --allow-tool='shell(git:*)' --deny-tool=
 
 **Cosa dovresti vedere:** il prompt di Copilot, come sempre. Le regole valgono solo per questa sessione: `mvn` e `git` sono permessi senza domande, `git push` e le modifiche a `pom.xml` sono vietati.
 
+**Leggi i parametri:** gli apici mantengono `shell(...)` come argomento unico in PowerShell e bash. `:*` estende la regola ai sottocomandi: `shell(git:*)` include anche comandi che modificano la storia. È una scelta ampia per questa dimostrazione, non un'impostazione da salvare per ogni progetto. Per il lavoro normale preferisci, per esempio, `--allow-tool='shell(git status)'` e approva le altre operazioni singolarmente.
+
+`--available-tools` cambia gli strumenti **visibili** al modello; `--allow-tool` e `--deny-tool` ne regolano l'**esecuzione**. Una regola `write(pom.xml)` riguarda i tool di modifica, non impedisce a una shell autorizzata di scrivere lo stesso file: non è una sandbox.
+
 ### 3. Metti alla prova le regole
 
 **Perché:** vedi con i tuoi occhi l'effetto di ogni regola.
@@ -196,6 +200,7 @@ PS> git commit -m "Lab 4: SQL injection in ReportMovimentiDao"
 - [ ] Hai un report con almeno 5 problemi (terminale o `sessione-review-lab4.md`).
 - [ ] Hai corretto la SQL injection e `/diff` mostra solo `ReportMovimentiDao.java`.
 - [ ] Sai spiegare perché `git push` è stato negato anche con `shell(git:*)`.
+- [ ] Sai restringere una regola allow e spiegare perché il prompt "non modificare file" non sostituisce i permessi.
 
 ## Se qualcosa va storto
 

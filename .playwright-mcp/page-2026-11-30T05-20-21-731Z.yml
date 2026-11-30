@@ -1,0 +1,79 @@
+- generic [ref=e2]:
+  - heading "0 notifications" [level=2] [ref=e3]
+  - main [ref=e8]:
+    - generic [ref=e9]:
+      - link "LinkedIn" [ref=e13] [cursor=pointer]:
+        - /url: /
+      - generic [ref=e26]:
+        - heading "Sign in" [level=1] [ref=e27]
+        - generic [ref=e28]:
+          - paragraph [ref=e29]: New to LinkedIn?
+          - link "Join now" [ref=e30] [cursor=pointer]:
+            - /url: /signup/cold-join/?fromLogin=true
+        - generic [ref=e34]:
+          - generic [ref=e35]:
+            - generic [ref=e38]:
+              - button
+            - button "Sign in with Microsoft" [ref=e40] [cursor=pointer]:
+              - generic [ref=e41]:
+                - figure [aria-hidden] [ref=e42]
+                - generic [ref=e43]: Sign in with Microsoft
+            - button "Sign in with Apple" [ref=e45] [cursor=pointer]:
+              - generic [ref=e46]:
+                - figure [aria-hidden] [ref=e47]
+                - generic [ref=e48]: Sign in with Apple
+            - paragraph [ref=e50]:
+              - text: By continuing, you agree to LinkedIn’s
+              - link [ref=e52] [cursor=pointer]:
+                - /url: https://www.linkedin.com/legal/user-agreement/
+                - strong [ref=e53]: User Agreement
+              - text: ","
+              - link [ref=e55] [cursor=pointer]:
+                - /url: https://www.linkedin.com/legal/privacy-policy/
+                - strong [ref=e56]: Privacy Policy
+              - text: ", and"
+              - link [ref=e58] [cursor=pointer]:
+                - /url: https://www.linkedin.com/legal/cookie-policy/
+                - strong [ref=e59]: Cookie Policy
+              - text: .
+          - paragraph [ref=e61]: or
+          - generic [ref=e62]:
+            - generic [ref=e65]:
+              - generic [ref=e66]: Email or phone
+              - textbox "Email or phone" [ref=e69]
+            - generic [ref=e71]:
+              - generic [ref=e72]: Password
+              - generic [ref=e74]:
+                - textbox "Password" [ref=e75]
+                - button "Show password" [ref=e77] [cursor=pointer]
+            - generic [ref=e80]:
+              - link "Forgot password?" [ref=e81] [cursor=pointer]:
+                - /url: /passwordReset/?session_redirect=https%3A%2F%2Fwww.linkedin.com%2Ffeed%2F
+              - generic [ref=e87]:
+                - generic [ref=e89]:
+                  - checkbox "Keep me signed in" [checked]
+                - paragraph [ref=e92]: Keep me signed in
+            - button "Sign in" [ref=e93] [cursor=pointer]
+      - generic [ref=e98]:
+        - paragraph [ref=e99]: LinkedIn Corporation © 2026
+        - generic [ref=e100]:
+          - link [ref=e101] [cursor=pointer]:
+            - /url: https://www.linkedin.com/legal/user-agreement/
+            - paragraph [ref=e102]: User Agreement
+          - link [ref=e103] [cursor=pointer]:
+            - /url: https://www.linkedin.com/legal/privacy-policy/
+            - paragraph [ref=e104]: Privacy Policy
+          - link [ref=e105] [cursor=pointer]:
+            - /url: https://www.linkedin.com/help/linkedin/answer/a403269/
+            - paragraph [ref=e106]: Community Guidelines
+          - link [ref=e107] [cursor=pointer]:
+            - /url: https://www.linkedin.com/legal/cookie-policy/
+            - paragraph [ref=e108]: Cookie Policy
+          - link [ref=e109] [cursor=pointer]:
+            - /url: https://www.linkedin.com/legal/copyright-policy/
+            - paragraph [ref=e110]: Copyright Policy
+          - link [ref=e111] [cursor=pointer]:
+            - /url: https://www.linkedin.com/help/linkedin/
+            - paragraph [ref=e112]: Send Feedback
+          - button [ref=e113] [cursor=pointer]:
+            - paragraph [ref=e115]: Language

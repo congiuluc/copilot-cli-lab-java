@@ -38,13 +38,15 @@ Dettagli e fonti ufficiali: [docs/disponibilita-piattaforme.md](../../docs/dispo
 **Windows (PowerShell)**
 
 ```powershell
-PS> ./scripts/j7/avvia-copilot-j7.ps1
+PS> $env:COPILOT_CUSTOM_INSTRUCTIONS_DIRS = 'C:\progetti\hb-privato'
+PS> copilot -n j7-piano --add-dir "$env:COPILOT_CUSTOM_INSTRUCTIONS_DIRS"
 ```
 
 **Codespaces / Linux / macOS (bash)**
 
 ```bash
-$ ./scripts/j7/avvia-copilot-j7.sh
+$ export COPILOT_CUSTOM_INSTRUCTIONS_DIRS="$HOME/hb-privato"
+$ copilot -n j7-piano --add-dir "$COPILOT_CUSTOM_INSTRUCTIONS_DIRS"
 ```
 
 **Cosa dovresti vedere:** la CLI pronta, avviata nella root del repository.
@@ -89,6 +91,8 @@ $ ./scripts/j7/avvia-copilot-j7.sh
 > [!NOTE]
 > In alternativa puoi passare in **plan mode** con `Shift+Tab` (il ciclo è standard → plan → autopilot) e scrivere il prompt senza `/plan`. Per uscire dal plan mode premi di nuovo `Shift+Tab` fino a tornare in standard.
 
+**Parametri e alternative:** `copilot --plan -n j7-piano` partirebbe già in plan mode, ma nel percorso B devi mantenere anche variabile e `--add-dir`. `/plan` è invece un comando della sessione corrente. In questo lab non scegliere l'implementazione automatica del piano: devi solo analizzarlo e documentarlo.
+
 ### 4. Valuta il piano con la checklist
 
 **Perché:** il piano è tuo, non di Copilot: lo approvi solo se rispetta le regole del progetto.
@@ -116,6 +120,8 @@ $ ./scripts/j7/avvia-copilot-j7.sh
 **Perché:** il piano approvato diventa il documento dello sviluppo: lo leggerai (e lo leggerà Copilot) nel Lab J7-6.
 
 **Dove:** nel prompt di Copilot.
+
+Torna in modalità standard con `Shift+Tab` **senza approvare l'implementazione**. Devi consentire soltanto la scrittura del documento privato:
 
 ```text
 > Crea docs/20260115_feedback_campagne.md nella cartella privata partendo da
@@ -159,6 +165,7 @@ $ ./scripts/j7/avvia-copilot-j7.sh
 ## Verifica finale
 
 - [ ] Il piano soddisfa i sei punti della checklist.
+- [ ] Hai corretto almeno un punto del piano o spiegato perché la prima proposta soddisfa tutti i vincoli.
 - [ ] `docs/20260115_feedback_campagne.md` esiste nella cartella privata.
 - [ ] L'indice di AGENTS.md contiene la riga dello sviluppo.
 - [ ] Il repository non è cambiato rispetto alla fine del Lab J7-1.
@@ -181,7 +188,7 @@ $ git status --short
 | Il piano modifica anche il modulo Web o crea un nuovo controller | perimetro non chiaro | chiedi di rispettare "solo canale App, controller `/feedback` esistente" |
 | Copilot vuole iniziare a scrivere codice | plan mode non attivo o prompt ambiguo | rispondi **No** alla richiesta di permesso e ricorda "nessun codice in questo passo" |
 | Il documento è stato creato nel repository | percorso relativo interpretato sulla root del repository | cancellalo e ripeti il passo 5 con il percorso completo della cartella privata |
-| Dopo `/clear` Copilot non trova lo sviluppo | indice di AGENTS.md non aggiornato o sessione senza variabile | ripeti il passo 6 e riavvia con `avvia-copilot-j7` |
+| Dopo `/clear` Copilot non trova lo sviluppo | indice di AGENTS.md non aggiornato o sessione senza variabile | ripeti il passo 6 e il comando di avvio del passo 1 |
 
 ## Se sei rimasto indietro
 

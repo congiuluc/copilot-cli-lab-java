@@ -149,6 +149,10 @@
           "breve": "Cheatsheet completa Copilot CLI"
         },
         {
+          "file": "docs/esempi-personalizzazione-copilot.md",
+          "breve": "Esempi di personalizzazione Copilot CLI"
+        },
+        {
           "file": "docs/disponibilita-piattaforme.md",
           "breve": "Disponibilità GitHub.com / GHE.com"
         },

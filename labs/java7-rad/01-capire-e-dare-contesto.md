@@ -11,7 +11,7 @@
 
 ## Prima di iniziare
 
-- [ ] Lab J7-0 completato: cartella privata pronta e `verifica-lab-j7 0` con 2 test falliti.
+- [ ] Lab J7-0 completato: cartella privata pronta e prima build Maven con i 2 test falliti previsti.
 - [ ] Terminale nella root del repository, branch `main`.
 
 ## Disponibilità
@@ -37,16 +37,20 @@ Dettagli e fonti ufficiali: [docs/disponibilita-piattaforme.md](../../docs/dispo
 **Windows (PowerShell)**
 
 ```powershell
-PS> ./scripts/j7/avvia-copilot-j7.ps1 sola-lettura
+PS> $env:COPILOT_CUSTOM_INSTRUCTIONS_DIRS = 'C:\progetti\hb-privato'
+PS> copilot -n j7-esplorazione --add-dir "$env:COPILOT_CUSTOM_INSTRUCTIONS_DIRS" --available-tools='view,grep,glob'
 ```
 
 **Codespaces / Linux / macOS (bash)**
 
 ```bash
-$ ./scripts/j7/avvia-copilot-j7.sh sola-lettura
+$ export COPILOT_CUSTOM_INSTRUCTIONS_DIRS="$HOME/hb-privato"
+$ copilot -n j7-esplorazione --add-dir "$COPILOT_CUSTOM_INSTRUCTIONS_DIRS" --available-tools='view,grep,glob'
 ```
 
-**Cosa dovresti vedere:** la CLI pronta. Lo script ha aggiunto l'opzione `--available-tools=view,grep,glob` ([cheatsheet](../../corso/cheatsheet-copilot-cli.md)).
+**Cosa dovresti vedere:** la CLI pronta. `--available-tools` è una lista separata da virgole: `view` legge, `grep` cerca testo, `glob` cerca file. Né modifica né shell sono esposti al modello. Dire soltanto "non modificare" nel prompt, invece, è un'istruzione e non rimuove i tool.
+
+**Prova tu:** chiedi `Esegui mvn -v`. Copilot deve spiegare che non dispone della shell, non chiedere di autorizzarla. Poi continua l'esplorazione.
 
 ### 2. Chiedi la mappa dei livelli
 
@@ -109,16 +113,16 @@ $ ./scripts/j7/avvia-copilot-j7.sh sola-lettura
 **Windows (PowerShell)**
 
 ```powershell
-PS> ./scripts/j7/avvia-copilot-j7.ps1
+PS> copilot --resume=j7-esplorazione --add-dir "$env:COPILOT_CUSTOM_INSTRUCTIONS_DIRS"
 ```
 
 **Codespaces / Linux / macOS (bash)**
 
 ```bash
-$ ./scripts/j7/avvia-copilot-j7.sh
+$ copilot --resume=j7-esplorazione --add-dir "$COPILOT_CUSTOM_INSTRUCTIONS_DIRS"
 ```
 
-**Cosa dovresti vedere:** una nuova sessione. Con `/list-dirs` controlli che la cartella privata sia tra quelle consentite.
+**Cosa dovresti vedere:** la conversazione precedente, senza il filtro di tool passato al primo avvio. `--resume` conserva la mappa ricostruita; aprire una nuova sessione senza riprenderla richiederebbe di riesplorare i file. Con `/list-dirs` controlli la cartella privata; per le modifiche approva una richiesta alla volta.
 
 ### 6. Salva la mappa nella cartella privata
 
@@ -188,15 +192,15 @@ $ cp lab-assets/java7/github/instructions/java7.instructions.md .github/instruct
 **Windows (PowerShell)**
 
 ```powershell
-PS> $env:COPILOT_CUSTOM_INSTRUCTIONS_DIRS = 'C:\progetti\hb-privato'; copilot instruction list; Remove-Item Env:COPILOT_CUSTOM_INSTRUCTIONS_DIRS
-PS> ./scripts/j7/avvia-copilot-j7.ps1
+PS> copilot instruction list
+PS> copilot --add-dir "$env:COPILOT_CUSTOM_INSTRUCTIONS_DIRS"
 ```
 
 **Codespaces / Linux / macOS (bash)**
 
 ```bash
-$ COPILOT_CUSTOM_INSTRUCTIONS_DIRS=~/hb-privato copilot instruction list
-$ ./scripts/j7/avvia-copilot-j7.sh
+$ copilot instruction list
+$ copilot --add-dir "$COPILOT_CUSTOM_INSTRUCTIONS_DIRS"
 ```
 
 Nella nuova sessione:
@@ -254,10 +258,10 @@ $ git status --short
 
 | Sintomo | Causa probabile | Soluzione |
 |---|---|---|
-| Copilot chiede di modificare file nei passi 2-4 | sessione avviata senza `sola-lettura` | rispondi **No**, `/exit` e riavvia con `sola-lettura` |
-| *Permission denied* o percorso non consentito sulla cartella privata | sessione avviata con `copilot` e non con lo script (manca `--add-dir`) | `/add-dir` con il percorso della cartella privata, oppure riavvia con lo script |
+| Copilot chiede di modificare file nei passi 2-4 | manca `--available-tools` | rispondi **No**, `/exit` e ripeti il comando del passo 1 |
+| *Permission denied* o percorso non consentito sulla cartella privata | manca `--add-dir` | `/add-dir` con il percorso della cartella privata, oppure riavvia con l'opzione |
 | `java7.instructions.md` non compare in `copilot instruction list` | comando lanciato fuori dalla root del repository | `cd` nella root del repository e ripeti |
-| Manca la voce **Nested AGENTS.md** | variabile non impostata o cartella sbagliata | controlla il percorso; con lo script è impostata automaticamente |
+| Manca la voce **Nested AGENTS.md** | variabile non impostata o cartella sbagliata | ripeti l'assegnazione del passo 1 nel terminale corrente e controlla il percorso |
 | Copilot ha creato `docs/mappa-...md` dentro il repository | percorso non indicato in modo esplicito | cancellalo (`git status` per trovarlo) e ripeti il passo 6 con il percorso completo |
 
 ## Se sei rimasto indietro

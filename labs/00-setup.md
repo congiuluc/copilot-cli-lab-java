@@ -60,46 +60,37 @@ PS> cd copilot-cli-lab-java
 
 ### 3. Verifica i prerequisiti
 
-**Perché:** uno script controlla in un colpo solo Git, Java, Maven e Copilot CLI.
+**Perché:** riconosci gli strumenti che userai e impari a consultare l'aiuto della CLI installata.
 
 **Dove:** nel terminale, nella root del repository.
 
-**Windows (PowerShell)**
-
 ```powershell
-PS> ./scripts/verifica-prerequisiti.ps1
+PS> git --version
+PS> java -version
+PS> javac -version
+PS> mvn -v
+PS> copilot --version
+PS> copilot --help
 ```
 
-**Codespaces / Linux / macOS (bash)**
+**Cosa dovresti vedere:** le versioni dei cinque strumenti e l'elenco di comandi e opzioni di Copilot. Un comando non trovato indica cosa manca nel `PATH`. I comandi sono identici anche in Codespaces.
 
-```bash
-$ ./scripts/verifica-prerequisiti.sh
-```
-
-**Cosa dovresti vedere:** una riga `[OK]` per Git, Java (runtime), Java (compilatore javac), Maven e GitHub Copilot CLI, poi `Prerequisiti OK`. Una riga `[MANCA]` indica lo strumento da installare.
+**Parametri e alternative:** `--version` mostra la versione senza aprire una sessione; `--help` elenca le opzioni di avvio. Per l'aiuto su un sottocomando usa `copilot login --help`; per gli slash command usa `copilot help commands` dal terminale oppure `/help` nella sessione. Non sono prompt da inviare al modello e non richiedono una risposta generata.
 
 > [!TIP]
 > Mancano strumenti su Windows? [Copilot CLI](https://docs.github.com/copilot/how-tos/set-up/install-copilot-cli) (`winget install GitHub.Copilot`), [Microsoft Build of OpenJDK](https://learn.microsoft.com/en-us/java/openjdk/install), [PowerShell 7](https://learn.microsoft.com/en-us/powershell/scripting/install/installing-powershell-on-windows). Dopo l'installazione chiudi e riapri il terminale.
 
 ### 4. Crea le issue del workshop (facoltativo)
 
-**Perché:** con le issue su GitHub potrai citarle in Copilot con `#numero` nel Lab 1.
+**Perché:** con una issue su GitHub potrai citarla in Copilot con `#numero` nel Lab 1. Puoi anche saltare questo passo e usare `@file`.
 
-**Dove:** nel terminale. Serve il repository su GitHub e la GitHub CLI (`gh`) autenticata. Fallo **una sola volta**: l'ordine decide i numeri #1-#8.
-
-**Windows (PowerShell)**
+**Dove:** nel terminale. Serve il tuo repository su GitHub e la GitHub CLI (`gh`) autenticata. Non creare duplicati se il trainer ha già preparato le issue.
 
 ```powershell
-PS> ./scripts/crea-issue.ps1
+PS> gh issue create --title "BUG-103: IBAN formattato" --body-file docs/issues/BUG-103-iban-formattato.md
 ```
 
-**Codespaces / Linux / macOS (bash)**
-
-```bash
-$ ./scripts/crea-issue.sh
-```
-
-**Cosa dovresti vedere:** `Issue create: #1 BUG-101, #2 BUG-102, #3 BUG-103, #4 FR-001, #5 FR-002, ...`. Se lo script risponde che `gh` non è stata trovata, va bene lo stesso: nei lab userai i file in `docs/` con `@`.
+**Cosa dovresti vedere:** l'URL della issue creata: annota il **numero effettivo**, non presumere che sia #3. `--title` imposta il titolo, `--body-file` prende il testo dal Markdown. Questo è un comando di **GitHub CLI**, non di Copilot CLI. Per creare tutte le issue nell'ordine convenzionale, il trainer può usare gli helper `scripts/crea-issue.ps1` o `.sh`.
 
 ### 5. Esegui la prima build
 
@@ -107,19 +98,13 @@ $ ./scripts/crea-issue.sh
 
 **Dove:** nel terminale.
 
-**Windows (PowerShell)**
-
 ```powershell
-PS> ./scripts/verifica-lab.ps1 0
+PS> mvn test
 ```
 
-**Codespaces / Linux / macOS (bash)**
+**Cosa dovresti vedere:** il riepilogo di Maven con **5 test falliti** e `BUILD FAILURE`, quindi un codice di uscita diverso da zero. È voluto solo in questa baseline: confronta i nomi con l'elenco sotto, non ignorare errori di compilazione o dipendenze. Sono i bug che correggerai nel Lab 3.
 
-```bash
-$ ./scripts/verifica-lab.sh 0
-```
-
-**Cosa dovresti vedere:** il riepilogo di Maven con **5 test falliti** e alla fine il messaggio `OK: i test falliti sono quelli dei bug BUG-101, BUG-102, BUG-103.` È voluto: sono i bug che correggerai nel Lab 3.
+**Parametri e alternative:** `test` compila ed esegue i test; `mvn -q test` riduce i messaggi, ma all'inizio conviene vedere il riepilogo completo. Dal prossimo lab chiederai anche a Copilot di eseguire Maven: così potrà leggerne l'output.
 
 ```text
 CalcolatoreCommissioniTest.ordinarioGiovaniGratuitoEsattamenteAllaSoglia
@@ -146,6 +131,8 @@ PS> copilot
 
 > [!TIP]
 > Su un prompt vuoto scrivi `?` per l'aiuto rapido. Scorciatoie e slash command sono riassunti nella [cheatsheet](../corso/cheatsheet-copilot-cli.md).
+
+**Prova un'alternativa:** dopo `/exit`, avvia `copilot -i "Leggi pom.xml e descrivi lo stack senza modificare file"`. `-i` (forma lunga `--interactive`) invia un primo prompt e lascia aperta la conversazione. `copilot` senza opzioni, invece, aspetta la tua prima richiesta. Nel Lab 5 confronterai entrambi con `-p`, che termina dopo la risposta.
 
 ### 7. Accedi con il tuo account
 
@@ -209,9 +196,10 @@ Poi riavvia `copilot` e controlla account e versione:
 
 ## Verifica finale
 
-- [ ] `verifica-lab 0` mostra 5 test falliti e il messaggio `OK`.
+- [ ] `mvn test` fallisce solo con i 5 test elencati, senza errori di compilazione.
 - [ ] Copilot risponde dalla root del repository citando Maven e JUnit 4.
 - [ ] `/user` mostra il tuo account.
+- [ ] Sai trovare un'opzione con `copilot --help` e distinguere `copilot`, `-i` e uno slash command.
 
 ## Se qualcosa va storto
 
@@ -222,8 +210,6 @@ Poi riavvia `copilot` e controlla account e versione:
 | il device code è scaduto | sono passati troppi minuti | ripeti `/login` e inserisci subito il nuovo codice |
 | Maven non scarica le dipendenze | proxy o mirror | configura `~/.m2/settings.xml` come indicato dall'IT |
 | `JAVA_HOME` non impostata | JRE invece di JDK | installa un JDK e imposta `JAVA_HOME` |
-| `Permission denied` su uno script `.sh` | script senza permesso di esecuzione | `bash ./scripts/verifica-lab.sh 0` oppure `chmod +x scripts/*.sh` |
-| Windows blocca lo script `.ps1` | execution policy | `Unblock-File ./scripts/*.ps1` oppure chiedi all'IT |
 
 ## Se sei rimasto indietro
 

@@ -72,7 +72,7 @@ Installazione su Windows: [Copilot CLI](https://docs.github.com/copilot/how-tos/
 
 ## Riferimenti del corso
 
-- [Cheatsheet di GitHub Copilot CLI](cheatsheet-copilot-cli.md): tutti i comandi usati nei lab, verificati sulla CLI 1.0.95.
+- [Cheatsheet di GitHub Copilot CLI](cheatsheet-copilot-cli.md): comandi usati nei lab, con tutti gli slash command e alias aggiornati alla CLI 1.0.118-2.
 - [Cheatsheet completa](../docs/cheatsheet-completa-copilot-cli.md): tutti i comandi da terminale, le opzioni, gli slash command, le scorciatoie e le variabili d'ambiente, con descrizione.
 - [Lavorare in GitHub Codespaces](codespaces.md): creare, usare, fermare ed eliminare il codespace.
 - [Disponibilità GitHub.com / GHE.com](../docs/disponibilita-piattaforme.md): per ogni funzione, con la fonte ufficiale.

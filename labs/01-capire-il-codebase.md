@@ -91,7 +91,7 @@ Per andare a capo senza inviare usa `Shift+Enter` o `Alt+Enter`; se incolli il b
 
 **Perché:** con `#` e un numero Copilot legge una issue o una pull request del tuo repository su GitHub.
 
-**Dove:** nel prompt di Copilot. Se nel Lab 0 hai creato le issue, la #3 è BUG-103:
+**Dove:** nel prompt di Copilot. Usa `#` e il numero effettivo annotato nel Lab 0. Nell'esempio è #3 (vale se il trainer ha creato le issue nell'ordine convenzionale):
 
 ```text
 > Riassumi #3 e indica i file da modificare per risolverla. Non modificare file.
@@ -122,6 +122,10 @@ Senza issue su GitHub usa il file equivalente:
 ```
 
 **Cosa dovresti vedere:** quanta parte della finestra di contesto stai usando.
+
+**Parametri e alternative:** `/model` cambia modello nella conversazione corrente; `copilot --model auto` lo sceglie all'avvio di una nuova sessione. `@file` restringe il contesto a un riferimento preciso; `@cartella` è utile per esplorare, ma può portare più materiale. `/context` misura lo spazio usato, `/usage` il consumo: non sono la stessa cosa.
+
+**Prova tu:** fai la stessa domanda prima senza riferimenti e poi con `@src/main/java/it/workshop/banca/servizi/BonificoService.java`. Confronta metodi e file citati, non solo la lunghezza della risposta.
 
 ### 7. Genera le istruzioni con `/init`
 
@@ -188,6 +192,7 @@ Senza issue su GitHub usa il file equivalente:
 - [ ] `.github/copilot-instructions.md` contiene le regole su Java 8, BigDecimal, JUnit 4 e package legacy.
 - [ ] `docs/ARCHITETTURA.md` esiste, è sotto le 60 righe e l'hai letto.
 - [ ] Il commit c'è:
+- [ ] Sai scegliere fra `@file`, `#numero`, `!comando` e una richiesta di esecuzione a Copilot.
 
 ```text
 > !git log --oneline -1 --stat

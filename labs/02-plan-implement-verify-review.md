@@ -54,6 +54,8 @@ PS> copilot -n fr-001
 
 **Cosa dovresti vedere:** il prompt di Copilot, come nel Lab 0. Il nome ti servirà per riprendere la sessione se la chiudi.
 
+**Parametri e alternative:** `-n` equivale a `--name`; il nome identifica la conversazione, **non** crea un branch Git. `copilot --plan -n fr-001` apre direttamente in plan mode; `/plan` permette invece di entrarci durante una conversazione già avviata.
+
 ### 3. Chiedi un piano con `/plan`
 
 **Perché:** in **plan mode** Copilot analizza e propone i passi senza modificare file. Correggere un piano costa meno che correggere codice.
@@ -114,25 +116,19 @@ Accetta il piano dal menu. Se il menu non compare, premi `Shift+Tab` fino alla m
 > [!IMPORTANT]
 > Se Copilot vuole modificare `EstrattoConto.java` o un file di test, rispondi **no** e ricordagli il vincolo. Se una modifica è già stata applicata, `/rewind` annulla l'ultimo turno e ripristina i file.
 
-### 6. Verifica con lo script
+### 6. Verifica con un comando Maven mirato
 
 **Perché:** il giudizio finale lo danno i test, non la risposta di Copilot.
 
 **Dove:** nel terminale (apri un secondo terminale oppure usa `!` dentro Copilot).
 
-**Windows (PowerShell)**
-
 ```powershell
-PS> ./scripts/verifica-lab.ps1 2
+PS> mvn test "-Dlab2=true" "-Dtest=EstrattoContoServiceTest"
 ```
 
-**Codespaces / Linux / macOS (bash)**
+**Cosa dovresti vedere:** **7 test eseguiti**, nessun fallimento e nessun test saltato in `EstrattoContoServiceTest`, con `BUILD SUCCESS`. Le virgolette funzionano anche in bash.
 
-```bash
-$ ./scripts/verifica-lab.sh 2
-```
-
-**Cosa dovresti vedere:** **7 test verdi** di `EstrattoContoServiceTest` e il messaggio `Lab 2 OK`.
+**Leggi i parametri:** `-Dlab2=true` attiva i test di questo requisito; `-Dtest=...` seleziona la classe. Senza il primo parametro una build verde può nascondere test saltati; senza il secondo ritrovi anche i bug non ancora corretti del Lab 3. `-q` è facoltativo: toglilo quando vuoi leggere il riepilogo.
 
 Se qualcosa fallisce, dai a Copilot **il nome del test**:
 
@@ -187,21 +183,15 @@ Se qualcosa fallisce, dai a Copilot **il nome del test**:
 
 ## Verifica finale
 
-- [ ] `verifica-lab 2` mostra 7 test verdi e `Lab 2 OK`.
+- [ ] Il comando del passo 6 mostra 7 test verdi, non saltati.
 - [ ] `EstrattoContoServiceCasiLimiteTest` ha almeno 2 test verdi.
 - [ ] Il diff tocca solo i file attesi ed è nel commit.
 
-**Windows (PowerShell)**
-
 ```powershell
-PS> ./scripts/verifica-lab.ps1 2
+PS> mvn test "-Dlab2=true" "-Dtest=EstrattoContoServiceTest,EstrattoContoServiceCasiLimiteTest"
 ```
 
-**Codespaces / Linux / macOS (bash)**
-
-```bash
-$ ./scripts/verifica-lab.sh 2
-```
+**Prova tu:** spiega perché qui vengono selezionate **due** classi e perché il solo `BUILD SUCCESS` non dimostra che i test di accettazione siano stati eseguiti.
 
 ## Se qualcosa va storto
 
@@ -209,7 +199,7 @@ $ ./scripts/verifica-lab.sh 2
 |---|---|---|
 | falliscono `estrattoDelMeseDiMarzo` e `periodoSenzaMovimenti` | saldo iniziale calcolato senza i movimenti successivi al periodo | chiedi di applicare il criterio 5 di FR-001 |
 | fallisce `movimentiOrdinatiPerDataEPoiPerId` | ordinamento solo per data | chiedi di ordinare per data e poi per id |
-| i test risultano saltati | manca `-Dlab2=true` o le virgolette in PowerShell | usa lo script `verifica-lab`, che le mette già |
+| i test risultano saltati | manca `-Dlab2=true` o le virgolette in PowerShell | ripeti il comando del passo 6 con entrambi gli argomenti `-D` tra virgolette |
 | Copilot ha modificato un test o `EstrattoConto` | vincolo ignorato | `/rewind`, oppure `!git restore PERCORSO-DEL-FILE` |
 | Copilot si blocca o va fuori strada | piano poco chiaro | `Esc` per fermarlo, poi riformula con compito, vincoli e verifica |
 

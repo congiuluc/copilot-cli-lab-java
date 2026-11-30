@@ -6,7 +6,7 @@
 
 - Aggiungere al repository un **custom agent** di sola lettura, `revisore-java7`, con la checklist del progetto.
 - Aggiungere una **skill**, `verifica-manuale-j7`, che prepara i passi di verifica manuale in debug locale.
-- Usare Copilot **da dentro RAD** con gli strumenti esterni (spiegazione e revisione del file selezionato).
+- Eseguire direttamente `copilot --agent` e `copilot -p`, comprendendo le opzioni prima dell'integrazione facoltativa in RAD.
 - Eseguire la prova manuale in debug locale con `DebugLocaleFeedback`.
 
 ## Prima di iniziare
@@ -63,13 +63,15 @@ $ cp -r lab-assets/java7/github/skills/verifica-manuale-j7 .github/skills/
 **Windows (PowerShell)**
 
 ```powershell
-PS> ./scripts/j7/avvia-copilot-j7.ps1
+PS> $env:COPILOT_CUSTOM_INSTRUCTIONS_DIRS = 'C:\progetti\hb-privato'
+PS> copilot --add-dir "$env:COPILOT_CUSTOM_INSTRUCTIONS_DIRS"
 ```
 
 **Codespaces / Linux / macOS (bash)**
 
 ```bash
-$ ./scripts/j7/avvia-copilot-j7.sh
+$ export COPILOT_CUSTOM_INSTRUCTIONS_DIRS="$HOME/hb-privato"
+$ copilot --add-dir "$COPILOT_CUSTOM_INSTRUCTIONS_DIRS"
 ```
 
 ```text
@@ -93,11 +95,13 @@ $ ./scripts/j7/avvia-copilot-j7.sh
 
 **Cosa dovresti vedere:** l'analisi punto per punto e la tabella finale con i 9 punti (`ok`, `da correggere`, `non applicabile`). Per queste correzioni ti aspetti tutti `ok` o `non applicabile`. Se il revisore propone di aggiungere test JUnit, la sua checklist (punto 8) è stata ignorata: faglielo notare.
 
+**Alternativa:** `copilot --agent revisore-java7` seleziona il ruolo all'avvio; `/agent revisore-java7` lo cambia nella sessione corrente. In entrambi i casi conserva il contesto privato con variabile e `--add-dir` se serve alla richiesta. L'agente è un ruolo; la skill del passo successivo è invece una procedura.
+
 ### 4. Prepara la verifica manuale con la skill
 
 **Perché:** in un progetto legacy come questo non ci sono test automatici: prima del rilascio qualcuno prova a mano, e i passi vanno scritti.
 
-**Dove:** nel prompt di Copilot, in una sessione nuova senza l'agente revisore: `/exit` e riavvia con `avvia-copilot-j7`.
+**Dove:** nel prompt di Copilot, in una sessione nuova senza l'agente revisore: `/exit` e ripeti il comando `copilot --add-dir ...` del passo 2. Non passare `--agent`.
 
 ```text
 > Usa la skill verifica-manuale-j7 per preparare i passi di verifica manuale delle
@@ -133,7 +137,29 @@ HB_FEEDBACK_OPERAZIONE <- contratto 0000000DEMO, distinta 184562, voto 4, tags I
 
 Tra queste righe compaiono anche i messaggi del logger `FeedbackDistinta`.
 
-### 6. Spiega e rivedi un file da RAD (solo Windows)
+### 6. Spiega un file direttamente dal terminale
+
+**Perché:** prima di affidarti a uno strumento esterno di RAD, devi saper leggere ed eseguire il comando che usa.
+
+**Dove:** nel terminale, nella root del repository, su Windows o Codespaces.
+
+```powershell
+PS> copilot -p "Spiega in italiano java7-rad/src/main/java/it/workshop/hb/cache/CacheHb.java in massimo 15 righe. Non modificare file." -s --no-color --available-tools='view,grep,glob' --allow-all-tools
+```
+
+| Opzione | Perché è qui | Alternativa |
+|---|---|---|
+| `-p` / `--prompt` | una richiesta e poi termina | `-i` lascia aperta la conversazione per approfondire |
+| `-s` / `--silent` | stampa solo la risposta | omettila per vedere anche le statistiche |
+| `--no-color` | testo senza colori, utile nella Console RAD | omettila nel tuo terminale |
+| `--available-tools` | limita il modello a lettura e ricerca | senza filtro devi valutare anche i permessi di modifica e shell |
+| `--allow-all-tools` | approva i soli strumenti esposti dal filtro precedente | non usarlo da solo come scorciatoia per tutti i permessi |
+
+**Cosa dovresti vedere:** la spiegazione, poi di nuovo il prompt del terminale. Questo comando non necessita della cartella privata perché legge solo il file del repository.
+
+**Prova tu:** sostituisci `-p` con `-i`, mantieni il filtro e chiedi `Quale metodo gestisce gli errori della cache? Cita il codice`. Esci con `/exit`. Per una review rapida puoi aggiungere `--agent revisore-java7` al comando non interattivo e cambiare il prompt da spiegazione a revisione.
+
+### 7. Ripeti da RAD (facoltativo, solo Windows)
 
 **Perché:** gli strumenti esterni di RAD chiamano `copilot -p` in sola lettura sul file selezionato e mostrano la risposta nella Console, senza lasciare l'IDE.
 
@@ -150,19 +176,7 @@ PS> copilot -p $prompt -s --no-color '--available-tools=view,grep,glob' --allow-
 ```
 
 > [!NOTE]
-> In modalità non interattiva (`-p`) serve `--allow-all-tools`; `--available-tools=view,grep,glob` garantisce che Copilot possa solo leggere. **Run › External Tools › Copilot CLI - terminale nel repository** apre invece una finestra con la sessione interattiva, avviata con `avvia-copilot-j7`.
-
-### 7. Fai lo stesso dal terminale (Codespaces)
-
-**Perché:** in Codespaces non c'è RAD, ma il comando è lo stesso.
-
-**Dove:** nel terminale, nella root del repository.
-
-```bash
-$ copilot -p "Spiega in italiano il file java7-rad/src/main/java/it/workshop/hb/cache/CacheHb.java in massimo 15 righe. Non modificare file." -s --available-tools=view,grep,glob --allow-all-tools
-```
-
-**Cosa dovresti vedere:** solo la risposta (l'opzione `-s` toglie le statistiche), senza richieste di permesso.
+> In modalità `-p` i tool che richiedono approvazione devono essere autorizzati in anticipo: qui `--allow-all-tools` è abbinato al filtro di sola lettura. **Run › External Tools › Copilot CLI - terminale nel repository** usa ancora l'helper `avvia-copilot-j7` come comodità di integrazione. Non è necessario per svolgere il lab dal terminale.
 
 ### 8. Committa agente e skill
 
@@ -182,7 +196,8 @@ $ git commit -m "Agente revisore-java7 e skill verifica-manuale-j7"
 - [ ] `/agent` mostra `revisore-java7` e `/skills` mostra `verifica-manuale-j7`.
 - [ ] Il revisore ha prodotto la tabella dei 9 punti.
 - [ ] La prova in debug locale stampa `operazioniMinimeTraRichieste=5` e i tre esiti di `inserisci`.
-- [ ] Windows: gli strumenti esterni rispondono nella Console di RAD.
+- [ ] Hai eseguito il comando del passo 6 e sai spiegare perché `-p` termina e `-i` resta aperto.
+- [ ] Se hai fatto il passo facoltativo, gli strumenti esterni rispondono nella Console di RAD.
 
 ```text
 > /env
@@ -195,7 +210,7 @@ $ git commit -m "Agente revisore-java7 e skill verifica-manuale-j7"
 | `revisore-java7` non compare in `/agent` | file copiato dopo l'avvio o nome senza `.agent.md` | controlla `.github/agents/revisore-java7.agent.md` e riavvia la sessione |
 | La skill non compare in `/skills` | cartella copiata senza il file `SKILL.md` o in un livello sbagliato | deve essere `.github/skills/verifica-manuale-j7/SKILL.md` |
 | Lo strumento esterno non scrive nulla nella Console | nessun file selezionato, o Copilot non nel PATH di RAD | seleziona un file nell'editor; riavvia RAD dopo aver installato Copilot |
-| `ClassNotFoundException: org.apache.log4j...` lanciando `java -cp` | jar non scaricati | `./scripts/j7/scarica-librerie.sh` |
+| `ClassNotFoundException: org.apache.log4j...` lanciando `java -cp` | jar non scaricati | ripeti il comando `dependency:copy-dependencies` del Lab J7-0 |
 | La prova in debug mostra `operazioniMinimeTraRichieste=0` | VM argument con un ambiente diverso da `local` o correzione BUG-J7-01 mancante | controlla `-Dhb.config.dir=config/local`; per `coll-b` serve il Lab J7-3 |
 
 ## Se sei rimasto indietro
@@ -213,6 +228,8 @@ $ git commit -m "Agente revisore-java7 e skill verifica-manuale-j7"
 - [Learn: GitHub Copilot, percorso avanzato](https://learn.microsoft.com/en-us/training/paths/gh-copilot-2/)
 
 ## Extra per chi finisce prima
+
+Nel [catalogo di esempi](../../docs/esempi-personalizzazione-copilot.md) prova la skill `diagnosi-test` anche sul percorso B, caricandola da sola oppure con il plugin locale `banca-demo`. Il suo agente analizza invece i bonifici del percorso A. Confronta `test` e `verify` per il controllo delle API Java 7.
 
 Usa l'agente in modalità non interattiva, utile per un controllo rapido prima di ogni commit:
 

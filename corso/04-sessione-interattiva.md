@@ -78,17 +78,11 @@ Nel Lab J7-3 correggete due difetti tipici di un progetto legacy:
 
 Verifica:
 
-**Windows (PowerShell)**
-
 ```powershell
-PS> ./scripts/verifica-lab-j7.ps1 3
+PS> mvn -f java7-rad/pom.xml verify
 ```
 
-**Codespaces / Linux / macOS (bash)**
-
-```bash
-$ ./scripts/verifica-lab-j7.sh 3
-```
+Lo stesso comando funziona in bash. `-f` seleziona il modulo e `verify` include il controllo API Java 7. Chiedetelo a Copilot per fargli leggere l'output; eseguitelo con `!` se volete controllarlo voi senza aggiungerlo al contesto.
 
 ## Disponibilità
 

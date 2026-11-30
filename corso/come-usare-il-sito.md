@@ -13,7 +13,7 @@ Questo sito raccoglie la teoria del workshop (un capitolo per modulo del deck) e
 1. Il trainer presenta il modulo con il deck.
 2. Aprite il capitolo del modulo (menu **Il corso**) per ritrovare concetti, comandi e fonti.
 3. Passate al laboratorio del vostro percorso e seguite i passi nell'ordine.
-4. Alla fine del lab controllate la **verifica finale** con lo script indicato.
+4. Alla fine del lab controllate la **verifica finale** con i comandi indicati e spiegate un parametro o un'alternativa: l'obiettivo è imparare a usare la CLI, non solo ottenere codice funzionante.
 
 ## Scegliere il percorso
 
@@ -40,12 +40,14 @@ Entrambi i percorsi si possono fare su Windows o in Codespaces. In Codespaces il
 |---|---|
 | blocco `powershell` con righe `PS> ` | comando da eseguire nel terminale di **Windows** (PowerShell 7) |
 | blocco `bash` con righe `$ ` | comando da eseguire nel terminale di **Codespaces**, Linux o macOS |
-| **Windows (PowerShell)** e **Codespaces / Linux / macOS (bash)** | lo stesso comando nelle due varianti: eseguite solo quella del vostro ambiente. Gli script esistono sempre in coppia, con gli stessi argomenti: `./scripts/verifica-lab.ps1 2` ↔ `./scripts/verifica-lab.sh 2` |
+| **Windows (PowerShell)** e **Codespaces / Linux / macOS (bash)** | eseguite solo la variante del vostro ambiente. Se il comando è identico (per esempio `copilot --help` o `mvn test`), trovate un solo blocco con `PS>`, valido anche in bash |
 | blocco `text` con righe `> ` | prompt o slash command da scrivere **dentro** Copilot CLI (le righe che iniziano con due spazi sono il seguito dello stesso prompt) |
 | blocco `text` senza prefissi | output atteso, da confrontare: non va copiato |
 | `### 1.`, `### 2.`… | i passi del lab, ognuno con **Perché**, **Dove**, il comando e **Cosa dovresti vedere** |
 
 Ogni lab indica anche il **modulo del deck**, la **durata**, la **disponibilità** delle funzioni su GitHub.com e GHE.com, la **verifica finale**, una tabella **Se qualcosa va storto** e come recuperare se restate indietro.
+
+I comandi importanti includono spiegazioni dei parametri e alternative da confrontare. Gli script di avvio e verifica rimangono helper facoltativi del trainer; gli hook, invece, restano esempi mirati di controllo automatico degli strumenti di Copilot.
 
 I lab dei due percorsi non dipendono l'uno dall'altro. All'interno di un percorso ogni lab parte dal risultato del precedente: se restate indietro, ogni lab indica il branch di recupero.
 

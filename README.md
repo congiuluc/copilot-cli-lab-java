@@ -7,9 +7,12 @@ Tutti i laboratori si fanno **dal terminale**, accanto all'IDE che usate ogni gi
 
 1. scegli dove lavorare: Windows (PowerShell) oppure [GitHub Codespaces](corso/codespaces.md);
 2. tieni aperta la [cheatsheet di Copilot CLI](corso/cheatsheet-copilot-cli.md) (tutti i comandi con descrizione nella [cheatsheet completa](docs/cheatsheet-completa-copilot-cli.md));
-3. segui il [Lab 0](labs/00-setup.md) (percorso A) o il [Lab J7-0](labs/java7-rad/00-ambiente-rad.md) (percorso B): ogni passo dice perché, dove scrivere, cosa copiare e cosa dovresti vedere.
+3. segui il [Lab 0](labs/00-setup.md) (percorso A) o il [Lab J7-0](labs/java7-rad/00-ambiente-rad.md) (percorso B): ogni passo dice perché, dove scrivere, cosa copiare e cosa dovresti vedere;
+4. quando arrivi alla personalizzazione, esplora gli [esempi di istruzioni, agenti, skill, hook e plugin](docs/esempi-personalizzazione-copilot.md).
 
 Corso e laboratori sono pubblicati anche come **sito GitHub Pages** (vedi [Sito del corso](#sito-del-corso-github-pages)).
+
+**Metodo dei lab:** prima i comandi di Copilot CLI, con spiegazione dei parametri e confronto fra alternative; poi, solo dove utile, l'automazione. Gli script di avvio e verifica rimangono helper facoltativi per il trainer. I partecipanti usano direttamente `copilot`, gli slash command e Maven, distinguendo le operazioni affidate all'agente da quelle eseguite nella propria shell.
 
 ## I due percorsi
 
@@ -26,7 +29,7 @@ java7-rad/                        percorso B: progetto RAD hb-feedback-j7 (Java 
 corso/                            il corso: un capitolo per modulo del deck, cheatsheet sintetica della CLI, guida Codespaces
 labs/                             laboratori passo passo: 0-6 (percorso A) e java7-rad/ J7-0..J7-6 (percorso B)
 docs/                             cheatsheet completa della CLI, dominio, vincoli Java 7, richieste (FR-001, FR-002, FR-J7-01), segnalazioni (BUG-101..103, BUG-J7-01/02), disponibilità
-lab-assets/                       file di partenza (agenti, skill, istruzioni, hook, MCP, modello di AGENTS.md privato)
+lab-assets/                       file di partenza inattivi (agenti, skill, istruzioni, hook, plugin, MCP, modello di AGENTS.md privato)
 scripts/                          prerequisiti, verifica dei lab (verifica-lab, verifica-lab-j7), script con copilot -p, Codespaces, trainer
 tools/hooks/                      script degli hook: comandi pericolosi (Lab 5), guardia Java 7 e file privati (Lab J7-4)
 sito/                             generatore del sito GitHub Pages (Python)
@@ -35,21 +38,16 @@ sito/                             generatore del sito GitHub Pages (Python)
 
 ## Avvio rapido
 
-**Windows (PowerShell 7)**
+**Percorso A · Windows (PowerShell 7) e Codespaces (bash)**
 
 ```powershell
-PS> ./scripts/verifica-prerequisiti.ps1
-PS> ./scripts/verifica-lab.ps1 0        # 5 test falliscono: sono i bug del Lab 3
+PS> copilot --version
+PS> copilot --help
+PS> mvn test
 PS> copilot
 ```
 
-**Codespaces / Linux / macOS (bash)**
-
-```bash
-$ ./scripts/verifica-prerequisiti.sh
-$ ./scripts/verifica-lab.sh 0
-$ copilot
-```
+La prima build termina con `BUILD FAILURE`: sono attesi **solo i 5 test falliti** elencati nel [Lab 0](labs/00-setup.md), non errori di compilazione. `--help` mostra le opzioni di avvio; `/help`, dentro la sessione, mostra i comandi interattivi. Il [Lab J7-0](labs/java7-rad/00-ambiente-rad.md) mostra invece l'avvio diretto del percorso B con contesto privato e `--add-dir`.
 
 In Codespaces l'accesso si fa con `/login` e un codice da inserire su https://github.com/login/device ([guida](corso/codespaces.md)).
 
@@ -71,7 +69,7 @@ In Codespaces l'accesso si fa con `/login` e un codice da inserire su https://gi
 | [5 · Automazione e personalizzazione](labs/05-automazione-e-personalizzazione.md) | 6 · Automazione e personalizzazione | 20' | `copilot -p`, JSONL, agente, skill, hook, MCP |
 | [6 · Lab integrato](labs/06-lab-integrato.md) | 7 · Lab integrato e chiusura | 25' | FR-002 dal piano alla pull request |
 
-Verifica: `./scripts/verifica-lab.ps1 <numero>` (oppure `.sh`).
+Verifica con i comandi Maven riportati nei lab: `mvn test`, oppure selezione mirata con `"-Dlab2=true"` / `"-Dlab6=true"` e `"-Dtest=NomeClasse"`. Controllare anche test eseguiti e saltati, non solo il codice di uscita.
 
 ## Percorso B · Java 7 legacy con RAD: il caso Feedback distinta
 
@@ -85,7 +83,7 @@ Verifica: `./scripts/verifica-lab.ps1 <numero>` (oppure `.sh`).
 | [J7-5 · Agente revisore, skill e Copilot dentro RAD](labs/java7-rad/05-agenti-skill-e-rad.md) | 6 · Automazione e personalizzazione | 20' | agente di revisione, skill di verifica manuale, strumenti esterni RAD |
 | [J7-6 · Lab integrato: campagne di rilevazione](labs/java7-rad/06-lab-integrato-campagne.md) | 7 · Lab integrato e chiusura | 40' | DDL, DAO, cache, BO, REST, config in tutti gli ambienti, review e commit |
 
-Verifica: `./scripts/verifica-lab-j7.ps1 <0|3|6|tutti>` (oppure `.sh`). Il modulo si compila con un JDK **8, 11 o 17** (dal JDK 20 `javac` non supporta più la release 7) e la build controlla con Animal Sniffer che si usino solo API di Java 7.
+Verifica: `mvn -f java7-rad/pom.xml verify`; dopo l'implementazione di FR-J7-01, `mvn -f java7-rad/pom.xml clean verify "-Dj7lab6=true"`. La baseline del Lab J7-0 usa `test` e ha due fallimenti attesi. Il modulo si compila con un JDK **8, 11 o 17** (dal JDK 20 `javac` non supporta più la release 7); la fase `verify` controlla con Animal Sniffer che si usino solo API di Java 7.
 
 ## GitHub Codespaces
 

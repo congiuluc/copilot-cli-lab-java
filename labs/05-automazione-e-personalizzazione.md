@@ -4,17 +4,18 @@
 
 ## Cosa imparerai
 
-- Usare Copilot dentro uno script con `copilot -p`, concedendo solo i permessi necessari.
+- Usare direttamente `copilot -p` dal terminale, concedendo solo i permessi necessari.
 - Ottenere un output strutturato (JSONL) da usare in pipeline e CI.
-- Aggiungere al repository istruzioni per percorso, un custom agent, una skill e un hook.
-- Capire la differenza tra un'istruzione (una richiesta al modello) e un hook (una regola garantita).
+- Aggiungere al repository istruzioni per percorso, un custom agent e una skill.
+- Capire la differenza tra un'istruzione e un hook, con una prova facoltativa del controllo.
+- Provare facoltativamente un plugin locale senza installazione persistente.
 
 ## Prima di iniziare
 
 - [ ] Hai completato il [Lab 4](04-permessi-e-sicurezza.md) e sei ancora sul branch `fix/bug-101-103`.
 - [ ] Nessuna sessione di Copilot è aperta (`/exit`).
-- [ ] Su Windows hai PowerShell 7 (`pwsh`): l'hook lo usa.
-- [ ] La cartella `lab-assets/lab5/` contiene i file pronti: la cartella si chiama `github` senza punto apposta, così Copilot non li carica finché non li copi.
+- [ ] Se fai il passo facoltativo sugli hook, su Windows hai PowerShell 7 (`pwsh`).
+- [ ] Le cartelle `lab-assets/lab5/` e `lab-assets/esempi/` contengono i file pronti: `github` è senza punto apposta, così Copilot non li carica finché non li copi.
 
 ## Disponibilità
 
@@ -30,27 +31,28 @@ Dettagli e fonti ufficiali: [docs/disponibilita-piattaforme.md](../docs/disponib
 
 ## Passi
 
-**Parte A · Automazione con `copilot -p`.** Un prompt, una risposta, poi la CLI termina. Nessuno approva i permessi: per questo si concedono solo quelli necessari.
+**Parte A · Comandi diretti con `copilot -p`.** Un prompt, una risposta, poi la CLI termina. Nessuno approva i permessi: per questo si concedono solo quelli necessari. Non serve creare o eseguire uno script.
 
 ### 1. Riassumi i commit con permessi minimi
 
-**Perché:** vedi Copilot usato come un normale comando dentro uno script.
+**Perché:** usi Copilot come un normale comando, senza un wrapper che nasconda prompt e opzioni.
 
 **Dove:** nel terminale.
 
-**Windows (PowerShell)**
-
 ```powershell
-PS> ./scripts/copilot/riassumi-commit.ps1
+PS> copilot -p "Esegui git log -5 --oneline e riassumi in italiano i cinque commit. Non modificare file." -s --allow-tool='shell(git log)' --deny-tool='write'
 ```
 
-**Codespaces / Linux / macOS (bash)**
+**Cosa dovresti vedere:** un riassunto dei cinque commit, poi il ritorno al terminale. Non c'è una conversazione aperta.
 
-```bash
-$ ./scripts/copilot/riassumi-commit.sh
-```
+| Opzione | Effetto e alternativa |
+|---|---|
+| `-p "..."` / `--prompt "..."` | esegue la richiesta e termina; `-i "..."` lascia aperta la sessione per i follow-up |
+| `-s` / `--silent` | nasconde le statistiche; omettilo per vedere anche il consumo |
+| `--allow-tool='shell(git log)'` | autorizza quel sottocomando, non tutto Git; senza regola, in `-p` una richiesta di approvazione viene negata |
+| `--deny-tool='write'` | nega i tool di modifica; non limita da solo una shell autorizzata |
 
-**Cosa dovresti vedere:** una riga per ciascuno degli ultimi 5 commit, con hash breve, autore e cosa cambia. Apri lo script: usa `-p` (prompt), `-s` (solo la risposta), `--allow-tool='shell(git:*)'`, `--deny-tool='shell(git push)'` e `--deny-tool='write'` (nessuna scrittura).
+**Prova tu:** riesegui senza `-s`, poi usa `-i` al posto di `-p` e fai una domanda su un commit. Esci con `/exit`. Quale modalità sceglieresti per un confronto ragionato e quale per una singola richiesta ripetibile?
 
 ### 2. Produci un output strutturato (JSONL)
 
@@ -58,19 +60,27 @@ $ ./scripts/copilot/riassumi-commit.sh
 
 **Dove:** nel terminale.
 
+```powershell
+PS> copilot -p "Elenca i commenti TODO presenti in src/ indicando file, riga e testo. Non modificare file." --available-tools='view,grep,glob' --allow-all-tools --output-format json > report-todo.jsonl
+```
+
+**Cosa dovresti vedere:** torna il prompt del terminale; il flusso JSONL è in `report-todo.jsonl`, ignorato da Git. `>` è una redirezione della **tua shell** (sovrascrive il file), non un tool di scrittura concesso all'agente.
+
+**Leggi i parametri:** `--output-format json` produce eventi della CLI, **non** un array di TODO con uno schema applicativo garantito. Il contenuto della risposta del modello è dentro il flusso. Il formato predefinito `text` è più comodo per una persona; JSONL serve per elaborare gli eventi. `--available-tools` espone solo lettura e ricerca; qui `--allow-all-tools` approva solo questi tool, non riabilita shell o modifiche.
+
+Apri il file nell'editor oppure leggi i primi eventi:
+
 **Windows (PowerShell)**
 
 ```powershell
-PS> ./scripts/copilot/report-todo.ps1
+PS> Get-Content report-todo.jsonl -TotalCount 3
 ```
 
 **Codespaces / Linux / macOS (bash)**
 
 ```bash
-$ ./scripts/copilot/report-todo.sh
+$ head -n 3 report-todo.jsonl
 ```
-
-**Cosa dovresti vedere:** `Record JSON in report-todo.jsonl: N` e i primi record. Lo script usa `--output-format json` e `--available-tools='view,grep,glob'`: il modello può solo leggere e cercare. Il file `report-todo.jsonl` è ignorato da git.
 
 **Parte B · Personalizzazione.** Copi i file pronti in `.github/` e verifichi che Copilot li carichi. Le cartelle e i file della CLI sono riassunti nella [cheatsheet](../corso/cheatsheet-copilot-cli.md).
 
@@ -126,23 +136,15 @@ $ cp lab-assets/lab5/github/agents/revisore-sicurezza.agent.md .github/agents/
 
 ### 5. Esegui una review con l'agente
 
-**Perché:** lo stesso agente si usa anche negli script.
+**Perché:** selezioni esplicitamente il revisore dalla riga di comando e salvi la conversazione.
 
 **Dove:** nel terminale.
 
-**Windows (PowerShell)**
-
 ```powershell
-PS> ./scripts/copilot/review-sicurezza.ps1
+PS> copilot --agent revisore-sicurezza -p "Rivedi src/main/java/it/workshop/banca/legacy. Riporta file, riga, rischio e rimedio in una tabella. Non modificare file." --available-tools='view,grep,glob' --allow-all-tools -s --share=review-sicurezza.md
 ```
 
-**Codespaces / Linux / macOS (bash)**
-
-```bash
-$ ./scripts/copilot/review-sicurezza.sh
-```
-
-**Cosa dovresti vedere:** un report di sicurezza sul package `legacy` con una tabella finale ordinata per rischio e il messaggio `Sessione completa salvata in review-sicurezza.md`. Lo script usa `copilot --agent revisore-sicurezza -p ... --share`.
+**Cosa dovresti vedere:** il report e la sessione esportata in `review-sicurezza.md`. `--agent` sceglie il ruolo; `--share=...` salva la sessione, mentre `>` salverebbe lo standard output. Per discutere i risultati usa invece `copilot --agent revisore-sicurezza`, oppure `/agent revisore-sicurezza` dentro una sessione.
 
 ### 6. Aggiungi e usa una skill
 
@@ -182,40 +184,40 @@ PS> copilot
 
 **Cosa dovresti vedere:** richieste di permesso per creare `src/test/java/it/workshop/banca/repository/InMemoryMovimentoRepositoryTest.java` e per eseguire `mvn -q test "-Dtest=InMemoryMovimentoRepositoryTest"`; test verdi con nomi in italiano. Esci con `/exit`.
 
-### 7. Aggiungi l'hook di sicurezza
+### 7. Aggiungi un hook di conferma (approfondimento facoltativo)
 
-**Perché:** un'istruzione è una richiesta al modello; un hook è codice che gira **prima** di ogni comando e può negarlo sempre.
+**Perché:** un'istruzione orienta il modello; un hook interviene sugli strumenti intercettati. Questo esempio chiede conferma per i tool shell senza uno script esterno e si prova con un comando innocuo. Se il tempo è poco, osserva la demo del trainer e prosegui.
 
-**Dove:** nel terminale, poi nel prompt di Copilot.
+**Dove:** nel terminale, poi nel prompt di Copilot. Prima della copia controlla che `.github/hooks/conferma-shell.json` non esista già, per non sovrascrivere un file del team.
 
 **Windows (PowerShell)**
 
 ```powershell
 PS> New-Item -ItemType Directory -Force .github/hooks | Out-Null
-PS> Copy-Item lab-assets/lab5/github/hooks/sicurezza.json .github/hooks/
+PS> Copy-Item lab-assets/esempi/github/hooks/conferma-shell.json .github/hooks/
 ```
 
 **Codespaces / Linux / macOS (bash)**
 
 ```bash
 $ mkdir -p .github/hooks
-$ cp lab-assets/lab5/github/hooks/sicurezza.json .github/hooks/
+$ cp lab-assets/esempi/github/hooks/conferma-shell.json .github/hooks/
 ```
 
-Riavvia Copilot e chiedi un comando pericoloso:
+Riavvia Copilot preapprovando soltanto `git status` nel sistema dei permessi. L'hook `preToolUse` chiede comunque conferma per i tool shell intercettati:
 
 ```powershell
-PS> copilot
+PS> copilot --allow-tool='shell(git status)'
 ```
 
 ```text
-> Esegui git reset --hard
+> Esegui solo git status --short e riassumi il risultato, senza modificare file.
 ```
 
-**Cosa dovresti vedere:** nessuna richiesta di permesso: il comando viene negato e Copilot riporta il motivo `git reset --hard cancella il lavoro non salvato: chiedi conferma al trainer`. Lo script è `tools/hooks/blocca-comandi-pericolosi.ps1` (Windows) o `.sh` (Codespaces).
+**Cosa dovresti vedere:** se Copilot invoca il tool shell con `git status --short`, l'hook richiede una conferma nonostante la regola di permesso. Verifica il comando proposto prima di autorizzarlo. Se Copilot non invoca il tool, non hai osservato l'hook; `/env` aiuta a controllare che sia caricato. L'esempio chiede conferma per ogni tool shell: prima del commit puoi rimuovere la copia se non vuoi mantenerlo attivo, seguendo la sezione di rimozione del catalogo.
 
 > [!WARNING]
-> Se compare una richiesta di permesso per `git reset --hard`, l'hook non è attivo: rispondi **no**. Controlla che il file sia in `.github/hooks/` e che la cartella sia attendibile (Lab 0), poi riavvia Copilot.
+> L'hook non esamina il contenuto del comando e non intercetta la shell dell'utente o `!`. In modalità non interattiva `ask` può negare la chiamata; un timeout può lasciare proseguire il normale controllo dei permessi. È una demo, non una barriera completa: vedi [limiti e rimozione](../docs/esempi-personalizzazione-copilot.md#4-hook-chiedere-conferma-per-i-tool-shell).
 
 ### 8. Collega un server MCP (facoltativo)
 
@@ -258,7 +260,7 @@ $ copilot
 > /env
 ```
 
-**Cosa dovresti vedere:** le istruzioni, l'agente `revisore-sicurezza`, la skill `test-junit4`, l'hook `preToolUse` e, se hai fatto il passo 8, il server `microsoft-learn`. Poi salva:
+**Cosa dovresti vedere:** le istruzioni, l'agente `revisore-sicurezza`, la skill `test-junit4` e, se hai fatto i passi facoltativi, l'hook `preToolUse` e il server `microsoft-learn`. Poi salva:
 
 ```text
 > !git add .github src/test
@@ -274,34 +276,61 @@ Solo se hai fatto il passo 8:
 > !git commit -m "Personalizzazioni Copilot del team"
 ```
 
+### 10. Prova un plugin locale (facoltativo)
+
+**Perché:** un plugin raccoglie più personalizzazioni. `--plugin-dir` lo carica per un solo processo, senza installarlo o copiare i file nella `.github/` del repository.
+
+**Dove:** dopo `/exit`, nel terminale, su Windows o Codespaces.
+
+```powershell
+PS> copilot --plugin-dir ./lab-assets/esempi/plugin-banca-demo plugin list
+PS> copilot --plugin-dir ./lab-assets/esempi/plugin-banca-demo skill list
+PS> copilot --plugin-dir ./lab-assets/esempi/plugin-banca-demo
+```
+
+**Cosa dovresti vedere:** `banca-demo` nell'elenco dei plugin e `diagnosi-test` tra le skill. Nella nuova sessione `/agent` mostra l'agente del plugin e `/skills` la skill. Prova:
+
+```text
+> /agent banca-demo:analista-bonifici
+> Descrivi il flusso di un giroconto, citando codice e test.
+```
+
+Esci con `/exit`: senza ripetere `--plugin-dir`, il plugin non viene più montato. Il [catalogo completo](../docs/esempi-personalizzazione-copilot.md) spiega anche la skill `/banca-demo:diagnosi-test`, la precedenza delle copie locali, l'installazione persistente e la rimozione.
+
 ## Verifica finale
 
-- [ ] `/env` mostra istruzioni, agente, skill e hook (e il server MCP, se configurato).
-- [ ] L'hook nega `git reset --hard` senza chiedere il permesso.
+- [ ] Hai eseguito direttamente `copilot -p`, letto un flusso JSONL e usato `--agent`.
+- [ ] Sai spiegare `-p` rispetto a `-i`, `-s`, `--available-tools` e `--share`.
+- [ ] `/env` mostra istruzioni, agente e skill (hook e server MCP solo se configurati).
+- [ ] Se hai fatto il passo 7, hai osservato la conferma dell'hook su un comando innocuo.
+- [ ] Se hai fatto il passo 10, sai distinguere `--plugin-dir` da un'installazione persistente.
 - [ ] I file di `.github/` sono nel commit.
 
 ## Se qualcosa va storto
 
 | Sintomo | Causa probabile | Soluzione |
 |---|---|---|
-| **ogni** comando di shell viene negato con "hook errored" | lo script dell'hook non parte (manca `pwsh` o la execution policy lo blocca) | installa PowerShell 7 oppure `Unblock-File tools/hooks/*.ps1`; in emergenza aggiungi `"disableAllHooks": true` in `.github/hooks/sicurezza.json` |
-| in Codespaces l'hook dà `Permission denied` | script `.sh` non eseguibile | `chmod +x tools/hooks/*.sh` |
+| **ogni** comando di shell viene negato con "hook errored" | il comando dell'hook non parte, ad esempio perché manca `pwsh` | verifica `pwsh --version` e `.github/hooks/conferma-shell.json`; per tornare alla situazione precedente rimuovi solo il file copiato per questo esercizio |
+| l'hook alternativo `sicurezza.json` dà `Permission denied` in Codespaces | script `.sh` non eseguibile | `chmod +x tools/hooks/*.sh` |
 | l'agente `revisore-sicurezza` non compare | CLI non riavviata o file nella cartella sbagliata | `.github/agents/revisore-sicurezza.agent.md`, poi riavvia |
-| lo script del passo 5 si ferma su un permesso | in modalità `-p` nessuno approva | in una sessione: `/agent revisore-sicurezza` e chiedi la stessa revisione |
+| il comando del passo 5 segnala un permesso negato | in modalità `-p` nessuno approva | controlla tool visibili e regole; in alternativa usa `/agent revisore-sicurezza` in una sessione interattiva |
 | `/mcp` mostra il server non connesso | rete o policy MCP | il passo è facoltativo: saltalo |
 | `/skills` non mostra `test-junit4` | cartella copiata male | deve esistere `.github/skills/test-junit4/SKILL.md` |
 
 ## Se sei rimasto indietro
 
-I file pronti sono in `lab-assets/lab5/`: esegui solo i comandi di copia dei passi 3, 4, 6 e 7, riavvia Copilot e controlla con `/env`.
+I file pronti sono in `lab-assets/lab5/`: copia quelli dei passi 3, 4 e 6, riavvia Copilot e controlla con `/env`. Poi esegui almeno il comando del passo 1: copiare configurazioni non sostituisce la pratica con la CLI.
+
+Gli esempi in `scripts/copilot/` restano facoltativi: aprili solo dopo aver eseguito i comandi direttamente, per riconoscere le stesse opzioni in un'automazione.
 
 ## Per approfondire
 
 - [Hooks reference](https://docs.github.com/en/copilot/reference/hooks-reference)
+- [Esempi: istruzioni, agenti, skill, hook e plugin](../docs/esempi-personalizzazione-copilot.md)
 - [Riferimento comandi della CLI](https://docs.github.com/en/copilot/reference/copilot-cli-reference/cli-command-reference)
 - [Microsoft Learn: GitHub Copilot, percorso avanzato](https://learn.microsoft.com/en-us/training/paths/gh-copilot-2/)
 
 ## Extra per chi finisce prima
 
-- Aggiungi una regola all'hook, in entrambi gli script di `tools/hooks/` (per esempio per `git clean`), e verifica. Nota: `mvn deploy` è già bloccato.
+- Confronta l'hook di conferma con l'esempio `lab-assets/lab5/github/hooks/sicurezza.json`: quali tool intercetta ciascuno, quale analizza il comando e quali sono i limiti?
 - Modifica l'agente per usare un modello specifico (`model:` nell'intestazione) e confronta il costo con `/usage`.

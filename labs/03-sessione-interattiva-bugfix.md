@@ -162,6 +162,8 @@ PS> copilot --resume=bugfix
 
 **Cosa dovresti vedere:** Copilot ricorda BUG-101 e BUG-102 e indica che manca BUG-103.
 
+**Parametri e alternative:** `--resume=bugfix` sceglie la sessione per nome; `--resume` senza valore apre il selettore; `--continue` riprende la più recente, che potrebbe essere un'altra. Riprendere la conversazione non annulla modifiche Git e non equivale a cambiare branch: controlla sempre `!git status`.
+
 ### 9. Pianifica BUG-103 su più file
 
 **Perché:** BUG-103 tocca due classi. Correggere solo la validazione lascia un test rosso: il piano serve a non dimenticare nulla.
@@ -194,19 +196,11 @@ PS> copilot --resume=bugfix
 
 **Dove:** nel terminale, poi nel prompt di Copilot.
 
-**Windows (PowerShell)**
-
 ```powershell
-PS> ./scripts/verifica-lab.ps1 3
+PS> mvn test
 ```
 
-**Codespaces / Linux / macOS (bash)**
-
-```bash
-$ ./scripts/verifica-lab.sh 3
-```
-
-**Cosa dovresti vedere:** nessun test fallito e il messaggio `Lab 3 OK`. Poi:
+**Cosa dovresti vedere:** `BUILD SUCCESS` e nessun fallimento; i test dei requisiti FR-001/FR-002 restano saltati senza i rispettivi flag. Per far leggere l'esito anche a Copilot, chiedi `Esegui mvn test e distingui test eseguiti, falliti e saltati` invece di usare `!`. Poi:
 
 ```text
 > !git add -A && git commit -m "Fix BUG-101, BUG-102, BUG-103"
@@ -214,9 +208,10 @@ $ ./scripts/verifica-lab.sh 3
 
 ## Verifica finale
 
-- [ ] `verifica-lab 3` mostra `Lab 3 OK`: nessun test fallito.
+- [ ] `mvn test` non ha test falliti e sai spiegare quelli ancora saltati.
 - [ ] Il diff tocca solo `CalcolatoreCommissioni`, `IbanValidator` e `BonificoService`.
 - [ ] Il commit è sul branch `fix/bug-101-103`:
+- [ ] Sai riprendere la sessione per nome e distinguere `/rewind` da un ripristino Git.
 
 ```text
 > !git log --oneline -1 --stat

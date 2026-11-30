@@ -27,6 +27,7 @@
         "vscjava.vscode-java-pack"
       ],
       "settings": {
+        "workbench.colorTheme": "Dark Modern",
         "terminal.integrated.defaultProfile.linux": "bash",
         "java.configuration.updateBuildConfiguration": "automatic"
       }

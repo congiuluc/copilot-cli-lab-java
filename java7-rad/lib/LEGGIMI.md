@@ -2,23 +2,13 @@
 
 Questa cartella contiene i jar che RAD (o Eclipse) usa per compilare il progetto e per eseguire i test JUnit. I jar **non sono nel repository** (vedi `java7-rad/.gitignore`): si scaricano con Maven, una volta sola, dalla root del repository.
 
-**Windows (PowerShell)**
+**PowerShell e bash**
 
 ```powershell
-PS> ./scripts/j7/scarica-librerie.ps1
+PS> mvn -f java7-rad/pom.xml dependency:copy-dependencies "-DoutputDirectory=lib" "-DincludeScope=test"
 ```
 
-**Codespaces / Linux / macOS (bash)**
-
-```bash
-$ ./scripts/j7/scarica-librerie.sh
-```
-
-Lo script esegue:
-
-```bash
-$ mvn -q -f java7-rad/pom.xml dependency:copy-dependencies -DoutputDirectory=lib -DincludeScope=test
-```
+`-f` seleziona il POM del modulo; `outputDirectory=lib` indica la cartella di destinazione relativa al modulo; `includeScope=test` include le librerie della prova locale. Gli helper `scripts/j7/scarica-librerie.ps1` e `.sh` eseguono lo stesso comando e restano facoltativi.
 
 Dopo lo scaricamento la cartella contiene (sono i jar indicati in `java7-rad/.classpath`):
 

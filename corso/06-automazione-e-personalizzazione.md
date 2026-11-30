@@ -4,8 +4,8 @@
 
 ## Obiettivi
 
-- Usare Copilot in script, CI e strumenti dell'IDE con `copilot -p`.
-- Conoscere le leve di personalizzazione (istruzioni, agenti, skill, hook, MCP) e quando usarle.
+- Usare direttamente `copilot -p` e confrontarlo con `-i`, prima di integrarlo in script, CI o strumenti dell'IDE.
+- Conoscere le leve di personalizzazione (istruzioni, agenti, skill, hook, plugin, MCP) e quando usarle.
 - Creare un agente revisore in sola lettura e una skill con una procedura del team.
 
 ## Parole nuove
@@ -16,6 +16,7 @@
 | JSONL | output con un oggetto JSON per riga, facile da elaborare in uno script |
 | agente personalizzato | un ruolo con istruzioni e tool propri, in un file `.agent.md` |
 | skill | una procedura (passi, script, risorse) in una cartella con `SKILL.md`, che Copilot carica quando serve |
+| plugin | un pacchetto di personalizzazioni, caricabile o installabile come insieme |
 | server MCP | un programma che espone a Copilot strumenti e dati esterni (documentazione, ticket, database) |
 
 ## Modalità non interattiva: `copilot -p`
@@ -47,7 +48,9 @@ $ copilot -p 'Elenca i TODO del progetto con file e riga' -s --available-tools='
 $ copilot -p 'Rivedi le modifiche non committate' --allow-tool='shell(git:*)' --deny-tool='shell(git push)' --share=./revisione.md
 ```
 
-Altri esempi pronti in `scripts/copilot/` e nella [cheatsheet](cheatsheet-copilot-cli.md#8-modalità-non-interattiva-per-script).
+**Prima la pratica, poi gli script:** eseguite il primo comando senza `-s` per vedere anche le statistiche, poi sostituite `-p` con `-i` e fate una domanda di approfondimento. `-p` termina dopo la risposta, `-i` mantiene la conversazione aperta. Solo dopo confrontate le opzioni con gli esempi facoltativi in `scripts/copilot/` e nella [cheatsheet](cheatsheet-copilot-cli.md#8-modalità-non-interattiva-per-script).
+
+`--output-format json` produce il flusso JSONL degli **eventi della CLI**, non uno schema applicativo garantito per i dati richiesti al modello. `>` redirige l'output dalla vostra shell; `--share=FILE.md` esporta invece la sessione. Non sono due nomi per la stessa funzione.
 
 > [!NOTE]
 > In modalità `-p` gli hook del repository vengono caricati se la cartella è già stata dichiarata attendibile (in una sessione interattiva); i server MCP del repository invece no, a meno di impostare `GITHUB_COPILOT_PROMPT_MODE_WORKSPACE_MCP=true`.
@@ -59,11 +62,13 @@ Altri esempi pronti in `scripts/copilot/` e nella [cheatsheet](cheatsheet-copilo
 | Istruzioni | `.github/copilot-instructions.md`, `.github/instructions/*.instructions.md`, `AGENTS.md` | automatico | standard e convenzioni sempre valide |
 | Agente personalizzato | `.github/agents/NOME.agent.md` (personali: `~/.copilot/agents/`) | `/agent`, `--agent NOME`, oppure Copilot lo sceglie dalla descrizione | ruoli con istruzioni e tool propri (revisione in sola lettura) |
 | Skill | `.github/skills/NOME/SKILL.md` (personali: `~/.copilot/skills/`) | automatico se pertinente, o `/NOME` | procedure a più passi con script e risorse |
-| Hook | `.github/hooks/*.json` | eventi del ciclo di vita (`preToolUse`…) | controlli deterministici garantiti |
+| Hook | `.github/hooks/*.json` | eventi del ciclo di vita (`preToolUse`…) | controlli sugli eventi intercettati, soggetti a permessi e limiti |
 | Server MCP | `.mcp.json` nel repository, `~/.copilot/mcp-config.json` | automatico o per nome del tool; `/mcp` | sistemi esterni, documentazione, dati live |
-| Plugin | `/plugin` | installazione | insiemi di personalizzazioni pronti |
+| Plugin | cartella con `plugin.json`; gestione con `copilot plugin` o `/plugin` | `--plugin-dir` per una prova temporanea oppure installazione persistente | insiemi di personalizzazioni pronti |
 
 `/env` mostra che cosa è caricato nella sessione; `copilot instruction list`, `copilot skill list` e `copilot mcp list` lo mostrano da terminale. Un agente nuovo si vede dopo aver riavviato la CLI; le skill si ricaricano con `/skills reload`.
+
+Il [catalogo di esempi](../docs/esempi-personalizzazione-copilot.md) mostra i file completi, i comandi PowerShell e bash, la verifica e la rimozione. Il plugin locale raggruppa un agente e una skill: provalo con `copilot --plugin-dir ./lab-assets/esempi/plugin-banca-demo` senza installarlo.
 
 Un agente personalizzato è un file Markdown con un'intestazione: `description` è obbligatoria, `tools` limita gli strumenti.
 
@@ -100,7 +105,7 @@ configurazione aggiornata in tutti gli ambienti, script SQL per i DBA presente. 
 <details>
 <summary>Istruzione o hook: quale uso per "mai Java 8 nel modulo java7-rad"?</summary>
 
-Entrambi. L'istruzione orienta il modello fin dal piano (meno tentativi sbagliati); l'hook garantisce che una modifica con costrutti Java 8 venga negata.
+Entrambi possono aiutare: l'istruzione orienta il modello fin dal piano; un hook può controllare e negare le operazioni intercettate. Nessuno dei due sostituisce la verifica: i comandi eseguiti direttamente dall'utente non passano dall'hook e un timeout può far proseguire il normale controllo dei permessi. Usa anche `mvn -f java7-rad/pom.xml verify` per compilazione e controllo delle API.
 
 </details>
 

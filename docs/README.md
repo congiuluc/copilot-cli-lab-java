@@ -5,6 +5,7 @@ Tutti questi documenti sono pubblicati anche sul sito del corso (GitHub Pages), 
 | Documento | Contenuto |
 |---|---|
 | [Cheatsheet completa di Copilot CLI](cheatsheet-completa-copilot-cli.md) | tutti i comandi da terminale, le opzioni di avvio, gli slash command, le scorciatoie, i pattern dei permessi e le variabili d'ambiente, con descrizione |
+| [Esempi di personalizzazione per Copilot CLI](esempi-personalizzazione-copilot.md) | istruzioni, agente, skill, hook e plugin locali da leggere e provare |
 | [Disponibilità GitHub.com / GHE.com](disponibilita-piattaforme.md) | per ogni funzione usata nei lab: disponibilità su GitHub.com e GHE.com, con le fonti ufficiali |
 | [Java 7: cosa si può usare](java7-vincoli.md) | vincoli del percorso B e alternative Java 7 ai costrutti moderni |
 | [Dominio Banca Demo](dominio.md) | regole di fantasia del progetto del percorso A |

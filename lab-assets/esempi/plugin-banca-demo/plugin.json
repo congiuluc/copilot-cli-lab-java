@@ -1,0 +1,7 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "banca-demo",
+  "description": "Esempi didattici di analisi dei bonifici e diagnosi dei test.",
+  "version": "1.0.0",
+  "keywords": ["java", "test", "workshop"]
+}

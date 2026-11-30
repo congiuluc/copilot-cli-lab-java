@@ -1,0 +1,14 @@
+{
+  "version": 1,
+  "hooks": {
+    "preToolUse": [
+      {
+        "type": "command",
+        "matcher": "bash|powershell",
+        "bash": "printf '%s\\n' '{\"permissionDecision\":\"ask\",\"permissionDecisionReason\":\"Controlla il comando shell prima di autorizzarlo.\"}'",
+        "powershell": "Write-Output '{\"permissionDecision\":\"ask\",\"permissionDecisionReason\":\"Controlla il comando shell prima di autorizzarlo.\"}'",
+        "timeoutSec": 5
+      }
+    ]
+  }
+}

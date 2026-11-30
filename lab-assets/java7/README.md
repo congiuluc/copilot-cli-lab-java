@@ -9,10 +9,10 @@ Questi file sono **modelli**: non sono attivi finché non li copiate dove indica
 | `privato/AGENTS.md` | `<cartella privata>/AGENTS.md` | contesto di progetto per Copilot: stack, pattern, ambienti, regole; indice dei documenti di sviluppo | J7-0, J7-1 |
 | `privato/docs/_TEMPLATE.md` | `<cartella privata>/docs/_TEMPLATE.md` | modello del documento di sviluppo `docs/AAAAMMGG_<nome>.md` | J7-0, J7-2 |
 
-La cartella privata è `C:\progetti\hb-privato` su Windows e `~/hb-privato` in Codespaces (oppure la cartella indicata dalla variabile `HB_PRIVATO`). Si crea con `./scripts/j7/prepara-cartella-privata.ps1` / `.sh`, che copia i due modelli senza sovrascrivere file esistenti.
+La cartella privata è `C:\progetti\hb-privato` su Windows e `~/hb-privato` in Codespaces, oppure un percorso esterno a Git scelto dal team. Il [Lab J7-0](../../labs/java7-rad/00-ambiente-rad.md) mostra come crearla, controllare che sia fuori da un repository e copiare i modelli. L'helper `scripts/j7/prepara-cartella-privata.ps1` / `.sh` resta un'alternativa facoltativa che non sovrascrive i file esistenti; per gli helper un percorso diverso si indica con `HB_PRIVATO`.
 
 > [!IMPORTANT]
-> L'AGENTS.md e i documenti in `docs/` sono **privati**: non si copiano nel repository e non si committano. Copilot li carica perché `./scripts/j7/avvia-copilot-j7.ps1` / `.sh` imposta `COPILOT_CUSTOM_INSTRUCTIONS_DIRS` sulla cartella privata e la aggiunge con `--add-dir`.
+> L'AGENTS.md e i documenti in `docs/` sono **privati**: non si copiano nel repository e non si committano. Prima di avviare direttamente `copilot`, imposta `COPILOT_CUSTOM_INSTRUCTIONS_DIRS` sulla cartella privata; aggiungi `--add-dir` per renderla accessibile e controlla con `copilot instruction list` che l'AGENTS.md sia caricato.
 
 ## Configurazione del repository (`.github/`)
 

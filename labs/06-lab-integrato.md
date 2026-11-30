@@ -54,10 +54,12 @@ PS> git switch -c feature/fr-002-export-csv
 **Dove:** nel terminale.
 
 ```powershell
-PS> copilot -n fr-002
+PS> copilot -n fr-002 --allow-tool='shell(mvn:*)' --max-ai-credits 20
 ```
 
 **Cosa dovresti vedere:** il prompt di Copilot. Comandi e scorciatoie: [cheatsheet](../corso/cheatsheet-copilot-cli.md).
+
+**Leggi i parametri:** `-n` dà un nome alla sessione; `--allow-tool='shell(mvn:*)'` autorizza Maven (compresa l'esecuzione di plugin del progetto, quindi solo su un repository fidato); `--max-ai-credits 20` imposta un limite morbido, non un budget economico rigido. Concorda il valore con il trainer. Se preferisci approvare ogni azione, ometti la regola allow e resta in modalità guidata al passo 4.
 
 ### 3. Chiedi un piano con il criterio di verifica
 
@@ -90,7 +92,9 @@ Non accettare ancora il piano: passa al passo 4.
 > /autopilot Implementa il piano e fai passare i test di FR-002 --max-ai-credits 20
 ```
 
-**Cosa dovresti vedere:** Copilot modifica `EsportatoreCsvEstratto.java`, esegue i test e corregge finché passano. Se chiede permessi, rispondi come nei lab precedenti (per `mvn` va bene sì per la sessione). Il valore 20 è indicativo: concordalo con il trainer. Il tetto è un limite morbido: Copilot si ferma quando lo raggiunge.
+**Cosa dovresti vedere:** Copilot modifica `EsportatoreCsvEstratto.java`, esegue i test autorizzati e prova a correggere i fallimenti. In autopilot le richieste di tool che richiederebbero approvazione possono essere negate: se manca un permesso, torna in standard e approva solo l'azione necessaria. Non aggiungere `--allow-all` per sbloccare tutto.
+
+**Alternativa guidata:** accetta il piano scegliendo l'implementazione in modalità standard, oppure torna in standard con `Shift+Tab` e scrivi `Implementa il piano, fermati dopo i test e mostrami il diff`. L'obiettivo e i criteri di verifica restano gli stessi; cambia il controllo sui turni, non la responsabilità della review.
 
 > [!TIP]
 > Vuoi fermarlo? Premi `Esc` (due volte interrompe il turno). Per tornare alla modalità guidata premi `Shift+Tab` fino alla modalità standard. Se il risultato non ti piace, `/rewind` annulla l'ultimo turno e ripristina i file.
@@ -101,21 +105,12 @@ Non accettare ancora il piano: passa al passo 4.
 
 **Dove:** nel terminale (apri un secondo terminale nella stessa cartella).
 
-**Windows (PowerShell)**
-
 ```powershell
-PS> ./scripts/verifica-lab.ps1 6
+PS> mvn test "-Dlab6=true" "-Dtest=EsportatoreCsvEstrattoTest"
 PS> mvn -q test
 ```
 
-**Codespaces / Linux / macOS (bash)**
-
-```bash
-$ ./scripts/verifica-lab.sh 6
-$ mvn -q test
-```
-
-**Cosa dovresti vedere:** i **4 test** di `EsportatoreCsvEstrattoTest` verdi e `Lab 6 OK`; poi `mvn -q test` senza test falliti.
+**Cosa dovresti vedere:** i **4 test** di `EsportatoreCsvEstrattoTest` eseguiti e verdi; poi `mvn -q test` senza test falliti. `-Dlab6=true` abilita l'accettazione di FR-002, `-Dtest=...` seleziona la classe; il secondo comando controlla le regressioni nella suite base.
 
 Se un test fallisce, dai a Copilot il nome:
 
@@ -182,22 +177,16 @@ PS> copilot --agent revisore-sicurezza -p "Rivedi src/main/java/it/workshop/banc
 
 ## Verifica finale
 
-- [ ] `verifica-lab 6` mostra 4 test verdi e `Lab 6 OK`.
+- [ ] Il comando mirato mostra 4 test verdi, non saltati.
 - [ ] `mvn -q test` non ha test falliti.
 - [ ] Hai fatto `/review` e la review con `revisore-sicurezza`.
 - [ ] Hai una pull request oppure un commit su `feature/fr-002-export-csv`.
 
-**Windows (PowerShell)**
-
 ```powershell
-PS> ./scripts/verifica-lab.ps1 6
+PS> mvn test "-Dlab6=true" "-Dtest=EsportatoreCsvEstrattoTest"
 ```
 
-**Codespaces / Linux / macOS (bash)**
-
-```bash
-$ ./scripts/verifica-lab.sh 6
-```
+**Prova tu:** spiega quando preferiresti il flusso guidato all'autopilot e confronta `/usage` con un collega. Non avviare una seconda implementazione sullo stesso file solo per misurare il consumo.
 
 ## Se qualcosa va storto
 
@@ -220,7 +209,7 @@ PS> git checkout origin/soluzioni -- src/main/java/it/workshop/banca/export/Espo
 PS> git commit -m "FR-002 (da soluzioni)"
 ```
 
-Poi esegui `verifica-lab 6` come al passo 5.
+Poi esegui il comando Maven mirato del passo 5.
 
 ## Per approfondire
 
