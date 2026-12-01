@@ -33,8 +33,8 @@ export function TabellaMovimenti({ movimenti }: Props) {
         </tr>
       </thead>
       <tbody>
-        {ordinati.map((movimento, indice) => (
-          <RigaMovimento key={indice} movimento={movimento} />
+        {ordinati.map((movimento) => (
+          <RigaMovimento key={movimento.id} movimento={movimento} />
         ))}
       </tbody>
     </table>

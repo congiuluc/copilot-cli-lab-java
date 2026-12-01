@@ -27,9 +27,7 @@ export function useMovimenti(iban: string) {
     return () => {
       annullato = true;
     };
-    // I movimenti si caricano una volta sola all'apertura della pagina.
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, []);
+  }, [iban]);
 
   return { movimenti, caricamento, errore };
 }

@@ -9,7 +9,7 @@ export function ScadenzaSessione({ durataSecondi = 300 }: Props) {
 
   useEffect(() => {
     const timer = setInterval(() => {
-      setSecondi(secondi - 1);
+      setSecondi((precedenti) => precedenti - 1);
     }, 1000);
     return () => clearInterval(timer);
   }, []);
