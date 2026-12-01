@@ -15,7 +15,7 @@ export function RigaMovimento({ movimento }: Props) {
     <>
       <tr>
         <td>{formattaData(movimento.data)}</td>
-        <td dangerouslySetInnerHTML={{ __html: movimento.descrizione }} />
+        <td>{movimento.descrizione}</td>
         <td className={classe}>{formattaImporto(Math.abs(movimento.importoCentesimi))}</td>
         <td>
           <button type="button" onClick={() => setEspansa(!espansa)}>
