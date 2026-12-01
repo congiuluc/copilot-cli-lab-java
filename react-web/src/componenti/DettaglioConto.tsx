@@ -1,8 +1,10 @@
 import { useConti } from '../hook/useConti';
 import { useConto } from '../hook/useConto';
+import { useFiltroMovimenti } from '../hook/useFiltroMovimenti';
 import { useMovimenti } from '../hook/useMovimenti';
 import { formattaIban } from '../utilita/iban';
 import { formattaImporto } from '../utilita/importi';
+import { FiltroMovimenti } from './FiltroMovimenti';
 import { TabellaMovimenti } from './TabellaMovimenti';
 
 interface Props {
@@ -16,6 +18,7 @@ export function DettaglioConto({ iban, onCambiaConto, onNuovoBonifico, onIndietr
   const { conti } = useConti();
   const { conto, errore: erroreConto } = useConto(iban);
   const { movimenti, caricamento, errore } = useMovimenti(iban);
+  const filtro = useFiltroMovimenti(movimenti);
 
   if (erroreConto) return <p role="alert">Impossibile caricare il conto: {erroreConto}</p>;
   if (!conto) return <p>Caricamento del conto…</p>;
@@ -52,7 +55,12 @@ export function DettaglioConto({ iban, onCambiaConto, onNuovoBonifico, onIndietr
       <h3>Movimenti</h3>
       {caricamento && <p>Caricamento dei movimenti…</p>}
       {errore && <p role="alert">Impossibile caricare i movimenti: {errore}</p>}
-      {!caricamento && !errore && <TabellaMovimenti movimenti={movimenti} />}
+      {!caricamento && !errore && (
+        <>
+          <FiltroMovimenti {...filtro} />
+          <TabellaMovimenti movimenti={filtro.risultato} />
+        </>
+      )}
     </section>
   );
 }
