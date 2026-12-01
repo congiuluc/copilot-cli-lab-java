@@ -1,0 +1,43 @@
+{
+  // Codespace del percorso C (React, Banca Demo Web): Node 22 LTS e dipendenze npm di react-web.
+  // Il server di sviluppo Vite usa la porta 5173 (inoltrata automaticamente).
+  "name": "Percorso C · React dal terminale (Banca Demo Web)",
+  "image": "mcr.microsoft.com/devcontainers/typescript-node:22",
+  "features": {
+    "ghcr.io/devcontainers/features/copilot-cli:1": {},
+    "ghcr.io/devcontainers/features/github-cli:1": {},
+    "ghcr.io/devcontainers/features/python:1": {
+      "version": "3.12"
+    }
+  },
+  "hostRequirements": {
+    "cpus": 2
+  },
+  "containerEnv": {
+    "TZ": "Europe/Rome"
+  },
+  "forwardPorts": [5173],
+  "portsAttributes": {
+    "5173": {
+      "label": "Banca Demo Web (Vite)",
+      "onAutoForward": "notify"
+    }
+  },
+  "postCreateCommand": "bash scripts/codespaces/post-create.sh c",
+  "customizations": {
+    "vscode": {
+      "extensions": [
+        "dbaeumer.vscode-eslint"
+      ],
+      "settings": {
+        "workbench.colorTheme": "Dark Modern",
+        "terminal.integrated.defaultProfile.linux": "bash"
+      }
+    },
+    "codespaces": {
+      "openFiles": [
+        "labs/react/00-setup.md"
+      ]
+    }
+  }
+}

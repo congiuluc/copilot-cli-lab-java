@@ -28,6 +28,19 @@ Test-Strumento 'Java (compilatore javac)' 'javac' @('-version')
 Test-Strumento 'Maven' 'mvn' @('-v')
 Test-Strumento 'GitHub Copilot CLI' 'copilot' @('version')
 
+# Percorso C (React): Node 22 LTS o successivo. Facoltativo per i percorsi A e B.
+if (Get-Command node -ErrorAction SilentlyContinue) {
+    $nodeVer = (& node --version) -as [string]
+    $nodeMajor = [int](($nodeVer -replace '^v', '').Split('.')[0])
+    if ($nodeMajor -ge 22) {
+        Write-Host "[OK]    Node.js (percorso C): $nodeVer, npm $(& npm --version)" -ForegroundColor Green
+    } else {
+        Write-Host "[ATTENZIONE] Node.js ${nodeVer}: il percorso C richiede Node 22 LTS o successivo" -ForegroundColor Yellow
+    }
+} else {
+    Write-Host "[FACOLTATIVO] Node.js non trovato: serve solo per il percorso C (React), vedi labs/react/00-setup.md" -ForegroundColor Yellow
+}
+
 if (-not $env:JAVA_HOME) {
     Write-Host "[ATTENZIONE] JAVA_HOME non impostata (Maven la usa per trovare il JDK)" -ForegroundColor Yellow
 }

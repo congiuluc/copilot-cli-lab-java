@@ -45,3 +45,12 @@ Tutti gli importi sono `BigDecimal` con 2 decimali. Gli arrotondamenti si fanno 
 - GIOVANI: come STANDARD.
 
 Esempi: 1.234,56 € → 2,47 € · 1.002,50 € → 2,01 € · 100,00 € → 0,50 € (minimo) · 10.000,00 € → 5,00 € (massimo), PREMIUM 2,50 €.
+
+## Banca Demo Web (percorso C)
+
+Il front-end React in `react-web/` usa le stesse regole e gli stessi dati di fantasia, con alcune differenze tecniche:
+
+- gli importi sono **interi in centesimi** (`saldoCentesimi`, `importoCentesimi`): mai numeri decimali per i calcoli; `formattaImporto` produce `1.234,56 €`;
+- non c'è un back-end: le API (`GET /api/conti`, `GET /api/conti/:iban`, `GET /api/conti/:iban/movimenti`, `POST /api/bonifici`) sono simulate con **MSW** in `src/mocks/`, sia nel browser (`npm run dev`) sia nei test;
+- `POST /api/bonifici` calcola la commissione con le regole sopra (giroconto gratuito), risponde `201` con `{ id, commissioneCentesimi, giroconto }`, `422` con `Saldo insufficiente` se il saldo non copre importo + commissione; non registra movimenti;
+- i movimenti dimostrativi sono quelli di `movimenti.csv` più il movimento 12 di Giulia Bianchi, un bonifico in entrata la cui causale arriva da una banca esterna e **non è controllata** (serve al Lab R-4).

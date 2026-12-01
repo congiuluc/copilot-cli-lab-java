@@ -1,6 +1,6 @@
 # Modulo 7 · Lab integrato, best practice e chiusura
 
-**Orario:** 3:25 – 4:00 · **Formato:** pratica · **Laboratori:** [Lab 6 · Lab integrato: FR-002 dal piano alla pull request](../labs/06-lab-integrato.md) (percorso A) · [Lab J7-6 · Lab integrato: campagne di rilevazione](../labs/java7-rad/06-lab-integrato-campagne.md) (percorso B)
+**Orario:** 3:25 – 4:00 · **Formato:** pratica · **Laboratori:** [Lab 6 · Lab integrato: FR-002 dal piano alla pull request](../labs/06-lab-integrato.md) (percorso A) · [Lab J7-6 · Lab integrato: campagne di rilevazione](../labs/java7-rad/06-lab-integrato-campagne.md) (percorso B) · [Lab R-6 · Lab integrato: FR-R-02 dal piano alla pull request](../labs/react/06-lab-integrato.md) (percorso C)
 
 ## Obiettivi
 

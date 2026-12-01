@@ -23,6 +23,16 @@ __pycache__/
 /report-todo.jsonl
 /review-sicurezza.md
 /review-java7.md
+/review-react.md
+/audit-a11y.jsonl
+# Percorso C · React (react-web/.env con valori finti è versionato apposta)
+/react-web/node_modules/
+/react-web/dist/
+/react-web/.env.local
+/react-web/.env.*.local
+/react-web/coverage/
+playwright-report/
+test-results/
 # Documenti di sviluppo privati: devono restare FUORI dal repository (percorso B).
 # Queste regole sono solo una rete di sicurezza se qualcuno li copia qui per errore.
 /java7-rad/AGENTS.md

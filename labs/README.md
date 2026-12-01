@@ -2,7 +2,7 @@
 
 Lavori sul progetto Maven "Banca Demo", nella root del repository: un piccolo sistema bancario in Java 8 con test JUnit 4. In sette laboratori impari a usare GitHub Copilot CLI per capire il codice, implementare richieste, correggere bug, controllare i permessi e automatizzare il lavoro.
 
-Il tuo codice deve girare su **Java 7** con IBM RAD? Segui il [percorso B](java7-rad/README.md): stesso metodo, progetto diverso.
+Il tuo codice deve girare su **Java 7** con IBM RAD? Segui il [percorso B](java7-rad/README.md): stesso metodo, progetto diverso. Lavori sul front-end con **React** e TypeScript? Segui il [percorso C](react/README.md).
 
 ## Prima volta con Copilot? Parti da qui
 

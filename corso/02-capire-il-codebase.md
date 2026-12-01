@@ -1,6 +1,6 @@
 # Modulo 2 · Capire il codebase
 
-**Orario:** 0:20 – 0:45 · **Formato:** demo · **Laboratori:** [Lab 1 · Capire il codebase](../labs/01-capire-il-codebase.md) (percorso A) · [Lab J7-1 · Capire il codice legacy e dare il contesto](../labs/java7-rad/01-capire-e-dare-contesto.md) (percorso B)
+**Orario:** 0:20 – 0:45 · **Formato:** demo · **Laboratori:** [Lab 1 · Capire il codebase](../labs/01-capire-il-codebase.md) (percorso A) · [Lab J7-1 · Capire il codice legacy e dare il contesto](../labs/java7-rad/01-capire-e-dare-contesto.md) (percorso B) · [Lab R-1 · Capire il codebase React](../labs/react/01-capire-il-codebase.md) (percorso C)
 
 ## Obiettivi
 

@@ -4,9 +4,9 @@ Questo sito raccoglie la teoria del workshop (un capitolo per modulo del deck) e
 
 ## Inizia in 3 passi
 
-1. **Scegli l'ambiente**: il tuo PC Windows (PowerShell, e IBM RAD per il percorso B) oppure [GitHub Codespaces](codespaces.md), che non richiede installazioni.
+1. **Scegli l'ambiente**: il tuo PC Windows (PowerShell, e IBM RAD per il percorso B o Node 22 per il percorso C) oppure [GitHub Codespaces](codespaces.md), che non richiede installazioni.
 2. **Apri la [cheatsheet di Copilot CLI](cheatsheet-copilot-cli.md)** in una scheda a parte: la userai in tutti i lab. Per l'elenco di **tutti** i comandi con descrizione c'è la [cheatsheet completa](../docs/cheatsheet-completa-copilot-cli.md) (menu *Riferimenti*).
-3. **Parti dal primo lab del tuo percorso**: [Lab 0](../labs/00-setup.md) (percorso A) oppure [Lab J7-0](../labs/java7-rad/00-ambiente-rad.md) (percorso B).
+3. **Parti dal primo lab del tuo percorso**: [Lab 0](../labs/00-setup.md) (percorso A) oppure [Lab J7-0](../labs/java7-rad/00-ambiente-rad.md) (percorso B) oppure [Lab R-0](../labs/react/00-setup.md) (percorso C).
 
 ## In aula
 
@@ -21,8 +21,9 @@ Questo sito raccoglie la teoria del workshop (un capitolo per modulo del deck) e
 |---|---|---|
 | con Java 8 o successivo, build Maven da terminale | [A · Java 8 dal terminale](../labs/README.md) | root del repository (`pom.xml`) |
 | su applicazioni Java 7 / Java EE con IBM RAD o Eclipse | [B · Java 7 legacy con RAD: il caso Feedback distinta](../labs/java7-rad/README.md) | cartella `java7-rad/` |
+| su front-end React o TypeScript | [C · React dal terminale: Banca Demo Web](../labs/react/README.md) | cartella `react-web/` (`package.json`) |
 
-Entrambi i percorsi si possono fare su Windows o in Codespaces. In Codespaces il percorso B si fa da terminale, con VS Code nel browser come editor: RAD non è disponibile.
+Tutti i percorsi si possono fare su Windows o in Codespaces. In Codespaces il percorso B si fa da terminale, con VS Code nel browser come editor: RAD non è disponibile.
 
 ## Strumenti del sito
 
@@ -49,7 +50,7 @@ Ogni lab indica anche il **modulo del deck**, la **durata**, la **disponibilità
 
 I comandi importanti includono spiegazioni dei parametri e alternative da confrontare. Gli script di avvio e verifica rimangono helper facoltativi del trainer; gli hook, invece, restano esempi mirati di controllo automatico degli strumenti di Copilot.
 
-I lab dei due percorsi non dipendono l'uno dall'altro. All'interno di un percorso ogni lab parte dal risultato del precedente: se restate indietro, ogni lab indica il branch di recupero.
+I lab dei tre percorsi non dipendono l'uno dall'altro. All'interno di un percorso ogni lab parte dal risultato del precedente: se restate indietro, ogni lab indica il branch di recupero.
 
 ## Disponibilità su GitHub.com e GHE.com
 

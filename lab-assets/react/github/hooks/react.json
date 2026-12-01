@@ -1,0 +1,15 @@
+{
+  "version": 1,
+  "hooks": {
+    "preToolUse": [
+      {
+        "type": "command",
+        "matcher": "edit|create|apply_patch|str_replace_editor|bash|powershell",
+        "bash": "./tools/hooks/guardia-react.sh",
+        "powershell": "pwsh -NoProfile -File ./tools/hooks/guardia-react.ps1",
+        "cwd": ".",
+        "timeoutSec": 15
+      }
+    ]
+  }
+}

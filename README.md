@@ -1,4 +1,4 @@
-# Laboratori GitHub Copilot CLI · progetti Java "Banca Demo"
+# Laboratori GitHub Copilot CLI · progetti Java e React "Banca Demo"
 
 Repository di esercizio per il workshop **GitHub Copilot CLI – workshop pratico per developer (4 ore)**.
 Tutti i laboratori si fanno **dal terminale**, accanto all'IDE che usate ogni giorno (ad esempio IBM RAD 9.6), oppure in **GitHub Codespaces** senza installare nulla.
@@ -7,17 +7,18 @@ Tutti i laboratori si fanno **dal terminale**, accanto all'IDE che usate ogni gi
 
 1. scegli dove lavorare: Windows (PowerShell) oppure [GitHub Codespaces](corso/codespaces.md);
 2. tieni aperta la [cheatsheet di Copilot CLI](corso/cheatsheet-copilot-cli.md) (tutti i comandi con descrizione nella [cheatsheet completa](docs/cheatsheet-completa-copilot-cli.md));
-3. segui il [Lab 0](labs/00-setup.md) (percorso A) o il [Lab J7-0](labs/java7-rad/00-ambiente-rad.md) (percorso B): ogni passo dice perché, dove scrivere, cosa copiare e cosa dovresti vedere;
+3. segui il [Lab 0](labs/00-setup.md) (percorso A), il [Lab J7-0](labs/java7-rad/00-ambiente-rad.md) (percorso B) o il [Lab R-0](labs/react/00-setup.md) (percorso C): ogni passo dice perché, dove scrivere, cosa copiare e cosa dovresti vedere;
 4. quando arrivi alla personalizzazione, esplora gli [esempi di istruzioni, agenti, skill, hook e plugin](docs/esempi-personalizzazione-copilot.md).
 
 Corso e laboratori sono pubblicati anche come **sito GitHub Pages** (vedi [Sito del corso](#sito-del-corso-github-pages)).
 
-**Metodo dei lab:** prima i comandi di Copilot CLI, con spiegazione dei parametri e confronto fra alternative; poi, solo dove utile, l'automazione. Gli script di avvio e verifica rimangono helper facoltativi per il trainer. I partecipanti usano direttamente `copilot`, gli slash command e Maven, distinguendo le operazioni affidate all'agente da quelle eseguite nella propria shell.
+**Metodo dei lab:** prima i comandi di Copilot CLI, con spiegazione dei parametri e confronto fra alternative; poi, solo dove utile, l'automazione. Gli script di avvio e verifica rimangono helper facoltativi per il trainer. I partecipanti usano direttamente `copilot`, gli slash command e Maven (o npm nel percorso C), distinguendo le operazioni affidate all'agente da quelle eseguite nella propria shell.
 
-## I due percorsi
+## I tre percorsi
 
 - **Percorso A · Java 8 dal terminale**: una piccola applicazione bancaria fittizia (conti, bonifici, commissioni, estratto conto) in **Java 8 + Maven + JUnit 4**, nella root del repository ([labs/](labs/README.md)).
 - **Percorso B · Java 7 legacy con RAD, il caso Feedback distinta**: il modulo [`java7-rad/`](java7-rad/README.md) riproduce in piccolo un home banking Java 7 / Java EE 6 su WebSphere (EJB Interfaccia → Bean → BO → DAO, JDBC con SQL scritto a mano, log4j, ehcache, configurazione per ambiente, script SQL per i DBA, nessun test automatico in un progetto legacy come questo). Si parte dalla funzione "feedback sulle distinte" già in produzione e si aggiungono le **campagne di rilevazione a tempo**, con Copilot vincolato a Java 7 e con il contesto di progetto (`AGENTS.md` e documenti di sviluppo) tenuto **privato, fuori dal repository** ([labs/java7-rad/](labs/java7-rad/README.md)).
+- **Percorso C · React dal terminale, Banca Demo Web**: il front-end [`react-web/`](react-web/README.md) della stessa banca fittizia (conti, movimenti, bonifico) in **React 18 + TypeScript + Vite**, con test **Vitest + Testing Library** e API simulate da **MSW**, senza back-end. Bug tipici di React, accessibilità, sicurezza del front-end, agente e skill React, server MCP Playwright per vedere la UI nel browser ([labs/react/](labs/react/README.md)).
 
 > I dati, gli IBAN (ABI 99999), i codici, le password e le regole economiche sono **inventati** per il workshop. Anche lo scenario del percorso B è **di fantasia**: azienda, prodotto, persone, package, tabelle, ambienti e server sono inventati e ogni somiglianza con sistemi esistenti è casuale. Il repository è pubblico: non aggiungere dati, nomi o documenti di progetti reali (vedi [Contribuire](#contribuire)).
 
@@ -26,14 +27,15 @@ Corso e laboratori sono pubblicati anche come **sito GitHub Pages** (vedi [Sito 
 ```
 src/main/java/it/workshop/banca   percorso A: model, servizi, repository, export, legacy, BancaDemoApp
 java7-rad/                        percorso B: progetto RAD hb-feedback-j7 (Java 7), config per ambiente, sql, strumenti esterni in rad/
+react-web/                        percorso C: front-end React + TypeScript (Vite, Vitest, Testing Library, MSW)
 corso/                            il corso: un capitolo per modulo del deck, cheatsheet sintetica della CLI, guida Codespaces
-labs/                             laboratori passo passo: 0-6 (percorso A) e java7-rad/ J7-0..J7-6 (percorso B)
-docs/                             cheatsheet completa della CLI, dominio, vincoli Java 7, richieste (FR-001, FR-002, FR-J7-01), segnalazioni (BUG-101..103, BUG-J7-01/02), disponibilità
+labs/                             laboratori passo passo: 0-6 (percorso A), java7-rad/ J7-0..J7-6 (percorso B), react/ R-0..R-6 (percorso C)
+docs/                             cheatsheet completa della CLI, dominio, vincoli Java 7, richieste (FR-001, FR-002, FR-J7-01, FR-R-01/02), segnalazioni (BUG-101..103, BUG-J7-01/02, BUG-R-01..03), disponibilità
 lab-assets/                       file di partenza inattivi (agenti, skill, istruzioni, hook, plugin, MCP, modello di AGENTS.md privato)
-scripts/                          prerequisiti, verifica dei lab (verifica-lab, verifica-lab-j7), script con copilot -p, Codespaces, trainer
-tools/hooks/                      script degli hook: comandi pericolosi (Lab 5), guardia Java 7 e file privati (Lab J7-4)
+scripts/                          prerequisiti, verifica dei lab (verifica-lab, verifica-lab-j7, verifica-lab-react), script con copilot -p, Codespaces, trainer
+tools/hooks/                      script degli hook: comandi pericolosi (Lab 5), guardia Java 7 e file privati (Lab J7-4), guardia React (Lab R-4)
 sito/                             generatore del sito GitHub Pages (Python)
-.devcontainer/                    ambiente Codespaces: JDK 17, Maven, Copilot CLI, GitHub CLI, Python
+.devcontainer/                    ambiente Codespaces: JDK 17, Maven, Node 22, Copilot CLI, GitHub CLI, Python
 ```
 
 ## Avvio rapido
@@ -49,13 +51,24 @@ PS> copilot
 
 La prima build termina con `BUILD FAILURE`: sono attesi **solo i 5 test falliti** elencati nel [Lab 0](labs/00-setup.md), non errori di compilazione. `--help` mostra le opzioni di avvio; `/help`, dentro la sessione, mostra i comandi interattivi. Il [Lab J7-0](labs/java7-rad/00-ambiente-rad.md) mostra invece l'avvio diretto del percorso B con contesto privato e `--add-dir`.
 
+**Percorso C · Windows (PowerShell 7) e Codespaces (bash)**
+
+```powershell
+PS> npm ci --prefix react-web
+PS> npm --prefix react-web test
+PS> npm --prefix react-web run dev
+PS> copilot
+```
+
+Sono attesi **3 test falliti** (i bug del Lab R-3); `run dev` apre l'app su http://localhost:5173 (lascialo acceso in un secondo terminale). Dettagli nel [Lab R-0](labs/react/00-setup.md).
+
 In Codespaces l'accesso si fa con `/login` e un codice da inserire su https://github.com/login/device ([guida](corso/codespaces.md)).
 
 **Apri direttamente il codespace del tuo percorso**
 
-| Percorso A · Java 8 dal terminale | Percorso B · Java 7 legacy |
-|---|---|
-| [![Open in GitHub Codespaces · percorso A](https://github.com/codespaces/badge.svg)](https://codespaces.new/congiuluc/copilot-cli-lab-java?quickstart=1&devcontainer_path=.devcontainer%2Fpercorso-a%2Fdevcontainer.json) | [![Open in GitHub Codespaces · percorso B](https://github.com/codespaces/badge.svg)](https://codespaces.new/congiuluc/copilot-cli-lab-java?quickstart=1&devcontainer_path=.devcontainer%2Fpercorso-b%2Fdevcontainer.json) |
+| Percorso A · Java 8 dal terminale | Percorso B · Java 7 legacy | Percorso C · React dal terminale |
+|---|---|---|
+| [![Open in GitHub Codespaces · percorso A](https://github.com/codespaces/badge.svg)](https://codespaces.new/congiuluc/copilot-cli-lab-java?quickstart=1&devcontainer_path=.devcontainer%2Fpercorso-a%2Fdevcontainer.json) | [![Open in GitHub Codespaces · percorso B](https://github.com/codespaces/badge.svg)](https://codespaces.new/congiuluc/copilot-cli-lab-java?quickstart=1&devcontainer_path=.devcontainer%2Fpercorso-b%2Fdevcontainer.json) | [![Open in GitHub Codespaces · percorso C](https://github.com/codespaces/badge.svg)](https://codespaces.new/congiuluc/copilot-cli-lab-java?quickstart=1&devcontainer_path=.devcontainer%2Fpercorso-c%2Fdevcontainer.json) |
 
 ## Percorso A · Java 8 dal terminale
 
@@ -85,15 +98,30 @@ Verifica con i comandi Maven riportati nei lab: `mvn test`, oppure selezione mir
 
 Verifica: `mvn -f java7-rad/pom.xml verify`; dopo l'implementazione di FR-J7-01, `mvn -f java7-rad/pom.xml clean verify "-Dj7lab6=true"`. La baseline del Lab J7-0 usa `test` e ha due fallimenti attesi. Il modulo si compila con un JDK **8, 11 o 17** (dal JDK 20 `javac` non supporta più la release 7); la fase `verify` controlla con Animal Sniffer che si usino solo API di Java 7.
 
+## Percorso C · React dal terminale: Banca Demo Web
+
+| Lab | Modulo del deck | Durata | Cosa fate |
+|---|---|---|---|
+| [R-0 · Setup e primo avvio](labs/react/00-setup.md) | 1 · Fondamenti e setup | 15' | Node o Codespaces, `npm ci`, test e app nel browser, prima sessione |
+| [R-1 · Capire il codebase React](labs/react/01-capire-il-codebase.md) | 2 · Capire il codebase | 20' | sola lettura, mappa di componenti e hook, istruzioni `applyTo` |
+| [R-2 · Plan → Implement → Verify → Review](labs/react/02-plan-implement-verify-review.md) | 3 · Metodo di lavoro | 20' | FR-R-01 filtro movimenti con un custom hook e test Testing Library |
+| [R-3 · Sessione interattiva: tre bug di React](labs/react/03-sessione-interattiva-bugfix.md) | 4 · Sessione interattiva | 25' | `key`, dipendenze di `useEffect`, stale closure; `/rewind`, `--resume` |
+| [R-4 · Permessi e sicurezza nel front-end](labs/react/04-permessi-e-sicurezza.md) | 5 · Permessi e sicurezza | 20' | allow/deny, XSS, segreti `VITE_*` nel bundle, hook `guardia-react` |
+| [R-5 · Automazione e personalizzazione per React](labs/react/05-automazione-e-personalizzazione.md) | 6 · Automazione e personalizzazione | 20' | audit a11y con `-p`, agente, skill di test, MCP Playwright |
+| [R-6 · Lab integrato](labs/react/06-lab-integrato.md) | 7 · Lab integrato e chiusura | 30' | FR-R-02 form del bonifico dal piano alla pull request |
+
+Verifica: `npm --prefix react-web test`, `run lint` e `run build`; i test di accettazione si abilitano con `LAB_R2=true` / `LAB_R6=true` (helper facoltativo `scripts/verifica-lab-react.ps1` / `.sh`). Serve **Node 22 LTS** o successivo.
+
 ## GitHub Codespaces
 
-Il repository contiene tre dev container con JDK 17, Maven, Copilot CLI, GitHub CLI e Python, che differiscono per le dipendenze Maven scaricate alla creazione e per il primo lab aperto:
+Il repository contiene quattro dev container con Copilot CLI, GitHub CLI e Python, che differiscono per gli strumenti (JDK 17 e Maven per i percorsi A e B, Node 22 per il percorso C), per le dipendenze scaricate alla creazione e per il primo lab aperto:
 
 | Configurazione | Prepara | Apre | Pulsante |
 |---|---|---|---|
 | [`percorso-a`](.devcontainer/percorso-a/devcontainer.json) | progetto nella root (Java 8) | Lab 0 | [![Open in GitHub Codespaces · percorso A](https://github.com/codespaces/badge.svg)](https://codespaces.new/congiuluc/copilot-cli-lab-java?quickstart=1&devcontainer_path=.devcontainer%2Fpercorso-a%2Fdevcontainer.json) |
 | [`percorso-b`](.devcontainer/percorso-b/devcontainer.json) | modulo `java7-rad` (release 7) | Lab J7-0 | [![Open in GitHub Codespaces · percorso B](https://github.com/codespaces/badge.svg)](https://codespaces.new/congiuluc/copilot-cli-lab-java?quickstart=1&devcontainer_path=.devcontainer%2Fpercorso-b%2Fdevcontainer.json) |
-| [predefinita](.devcontainer/devcontainer.json) | entrambi i percorsi | `labs/README.md` | **Code › Codespaces › Create codespace on main** |
+| [`percorso-c`](.devcontainer/percorso-c/devcontainer.json) | progetto `react-web` (Node 22, porta 5173) | Lab R-0 | [![Open in GitHub Codespaces · percorso C](https://github.com/codespaces/badge.svg)](https://codespaces.new/congiuluc/copilot-cli-lab-java?quickstart=1&devcontainer_path=.devcontainer%2Fpercorso-c%2Fdevcontainer.json) |
+| [predefinita](.devcontainer/devcontainer.json) | tutti e tre i percorsi | `labs/README.md` | **Code › Codespaces › Create codespace on main** |
 
 I pulsanti puntano a `congiuluc/copilot-cli-lab-java`: nella copia della tua organizzazione usa **Code › Codespaces › … › New with options** e scegli la configurazione in **Dev container configuration**. Guida passo passo, costi e differenze rispetto a Windows: [corso/codespaces.md](corso/codespaces.md). Codespaces è disponibile su GitHub.com e su GHE.com (tutte le regioni di data residency), sui repository di organizzazione ([Feature overview GHE.com](https://docs.github.com/en/enterprise-cloud@latest/admin/data-residency/feature-overview-for-github-enterprise-cloud-with-data-residency)).
 
@@ -111,7 +139,7 @@ Il workflow [`.github/workflows/pages.yml`](.github/workflows/pages.yml) genera 
 |---|---|
 | `main` | punto di partenza dei partecipanti |
 | `checkpoint/lab2` | `main` + FR-001 già implementata (per chi vuole ripartire dal Lab 3 o dal Lab 6) |
-| `soluzioni` | tutte le soluzioni di riferimento (percorsi A e B), le personalizzazioni `.github/` e `SOLUZIONI.md` (un commit per lab) |
+| `soluzioni` | tutte le soluzioni di riferimento (percorsi A, B e C), le personalizzazioni `.github/` e `SOLUZIONI.md` (un commit per lab) |
 
 ## Disponibilità su GitHub.com e GHE.com
 

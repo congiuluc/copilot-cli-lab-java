@@ -10,11 +10,11 @@ Un **codespace** è un ambiente di sviluppo che GitHub crea per te su una macchi
 
 | Scegli Codespaces se… | Resta su Windows se… |
 |---|---|
-| non puoi installare JDK, Maven o Copilot CLI sul tuo PC | hai già l'ambiente pronto (Lab 0 / Lab J7-0 superati) |
-| il proxy aziendale blocca Maven Central dal tuo PC | vuoi usare IBM RAD per il percorso B (in Codespaces RAD non c'è) |
+| non puoi installare JDK, Maven, Node o Copilot CLI sul tuo PC | hai già l'ambiente pronto (Lab 0 / J7-0 / R-0 superati) |
+| il proxy aziendale blocca Maven Central o il registry npm dal tuo PC | vuoi usare IBM RAD per il percorso B (in Codespaces RAD non c'è) |
 | vuoi partire in pochi minuti con un ambiente identico per tutti | la tua organizzazione non consente Codespaces |
 
-Il dev container del repository prepara tutto:
+Il dev container del repository prepara tutto (percorsi A e B; per il percorso C vedi sotto):
 
 | Componente | Da dove arriva |
 |---|---|
@@ -23,16 +23,18 @@ Il dev container del repository prepara tutto:
 | GitHub Copilot CLI | feature `ghcr.io/devcontainers/features/copilot-cli:1` |
 | GitHub CLI (`gh`) | feature `ghcr.io/devcontainers/features/github-cli:1` |
 | Python | feature `ghcr.io/devcontainers/features/python:1` (serve solo per generare il sito del corso in locale) |
-| Dipendenze Maven del percorso | `postCreateCommand`: `bash scripts/codespaces/post-create.sh a` (o `b`; senza argomento entrambi), eseguito una volta alla creazione |
+| Node.js 22 (solo configurazione predefinita) | feature `ghcr.io/devcontainers/features/node:1` |
+| Dipendenze del percorso | `postCreateCommand`: `bash scripts/codespaces/post-create.sh a` (o `b`, `c`; senza argomento tutti), eseguito una volta alla creazione: Maven scarica le dipendenze, nel percorso C `npm ci` installa quelle di `react-web` |
 | Macchina consigliata | 2 core (minimo del dev container); 4 core se paga l'organizzazione |
 
-Ci sono tre configurazioni, tutte con gli stessi strumenti:
+Ci sono quattro configurazioni. Quella del percorso C usa l'immagine `mcr.microsoft.com/devcontainers/typescript-node:22` (Node 22 e npm, senza JDK né Maven) e inoltra la porta 5173 di `npm run dev`:
 
 | Configurazione | Nome in GitHub | Prepara | File aperto all'avvio |
 |---|---|---|---|
 | `.devcontainer/percorso-a/devcontainer.json` | Percorso A · Java 8 dal terminale | progetto nella root (Java 8) | `labs/00-setup.md` |
 | `.devcontainer/percorso-b/devcontainer.json` | Percorso B · Java 7 legacy (Feedback distinta) | modulo `java7-rad` (release 7) | `labs/java7-rad/00-ambiente-rad.md` |
-| `.devcontainer/devcontainer.json` (predefinita) | Workshop GitHub Copilot CLI (Java) | entrambi i percorsi | `labs/README.md` |
+| `.devcontainer/percorso-c/devcontainer.json` | Percorso C · React dal terminale (Banca Demo Web) | progetto `react-web` (`npm ci`) | `labs/react/00-setup.md` |
+| `.devcontainer/devcontainer.json` (predefinita) | Workshop GitHub Copilot CLI (Java e React) | tutti e tre i percorsi | `labs/README.md` |
 
 > [!NOTE]
 > Il JDK 17 va bene anche per il percorso B: il modulo `java7-rad` viene compilato a livello Java 7 (opzione `release 7` di Maven). Dal JDK 20 in poi non sarebbe più possibile.
@@ -65,13 +67,13 @@ Apri l'indirizzo del repository del workshop (o del tuo repository creato dal te
 
 Il modo più rapido è il pulsante del tuo percorso (sul repository pubblico del workshop):
 
-| Percorso A · Java 8 dal terminale | Percorso B · Java 7 legacy |
-|---|---|
-| [![Open in GitHub Codespaces · percorso A](https://github.com/codespaces/badge.svg)](https://codespaces.new/congiuluc/copilot-cli-lab-java?quickstart=1&devcontainer_path=.devcontainer%2Fpercorso-a%2Fdevcontainer.json) | [![Open in GitHub Codespaces · percorso B](https://github.com/codespaces/badge.svg)](https://codespaces.new/congiuluc/copilot-cli-lab-java?quickstart=1&devcontainer_path=.devcontainer%2Fpercorso-b%2Fdevcontainer.json) |
+| Percorso A · Java 8 dal terminale | Percorso B · Java 7 legacy | Percorso C · React dal terminale |
+|---|---|---|
+| [![Open in GitHub Codespaces · percorso A](https://github.com/codespaces/badge.svg)](https://codespaces.new/congiuluc/copilot-cli-lab-java?quickstart=1&devcontainer_path=.devcontainer%2Fpercorso-a%2Fdevcontainer.json) | [![Open in GitHub Codespaces · percorso B](https://github.com/codespaces/badge.svg)](https://codespaces.new/congiuluc/copilot-cli-lab-java?quickstart=1&devcontainer_path=.devcontainer%2Fpercorso-b%2Fdevcontainer.json) | [![Open in GitHub Codespaces · percorso C](https://github.com/codespaces/badge.svg)](https://codespaces.new/congiuluc/copilot-cli-lab-java?quickstart=1&devcontainer_path=.devcontainer%2Fpercorso-c%2Fdevcontainer.json) |
 
 Nella pagina che si apre controlla branch `main`, configurazione e tipo di macchina, poi **Create codespace**. Se hai già un codespace con la stessa configurazione, GitHub ti propone di riprenderlo.
 
-Su un altro repository (il tuo creato dal template o la copia dell'organizzazione): **Code** → scheda **Codespaces** → tre puntini in alto → **New with options** → in **Dev container configuration** scegli **Percorso A · Java 8 dal terminale** o **Percorso B · Java 7 legacy (Feedback distinta)** → tipo di macchina **2-core** (o **4-core** se paga l'organizzazione) → **Create codespace**. Con **Create codespace on main** ottieni la configurazione predefinita, che prepara entrambi i percorsi.
+Su un altro repository (il tuo creato dal template o la copia dell'organizzazione): **Code** → scheda **Codespaces** → tre puntini in alto → **New with options** → in **Dev container configuration** scegli **Percorso A · Java 8 dal terminale** o **Percorso B · Java 7 legacy (Feedback distinta)** o **Percorso C · React dal terminale (Banca Demo Web)** → tipo di macchina **2-core** (o **4-core** se paga l'organizzazione) → **Create codespace**. Con **Create codespace on main** ottieni la configurazione predefinita, che prepara tutti e tre i percorsi.
 
 **Cosa dovresti vedere:** una nuova scheda del browser che mostra l'avanzamento della creazione e poi VS Code nel browser con i file del repository a sinistra.
 
@@ -80,7 +82,7 @@ Su un altro repository (il tuo creato dal template o la copia dell'organizzazion
 
 ### 3. Attendi la fine del comando post-creazione
 
-**Perché:** lo script `scripts/codespaces/post-create.sh` scarica in anticipo le dipendenze Maven del tuo percorso, così i lab partono subito.
+**Perché:** lo script `scripts/codespaces/post-create.sh` scarica in anticipo le dipendenze Maven (o npm, nel percorso C) del tuo percorso, così i lab partono subito.
 **Dove:** nel terminale che VS Code apre da solo durante la creazione.
 
 Non chiudere il terminale e attendi qualche minuto.
@@ -92,7 +94,7 @@ Copilot CLI installata: ...
 Pronto. Apri labs/00-setup.md e parti dal Lab 0 (percorso A).
 ```
 
-Nel percorso B l'ultima riga indica `labs/java7-rad/00-ambiente-rad.md` e il Lab J7-0; con la configurazione predefinita indica `labs/README.md`.
+Nel percorso B l'ultima riga indica `labs/java7-rad/00-ambiente-rad.md` e il Lab J7-0, nel percorso C `labs/react/00-setup.md` e il Lab R-0; con la configurazione predefinita indica `labs/README.md`.
 
 Se invece leggi "Preparazione parziale", la rete non era disponibile: rilancia lo script come indicato nella tabella [Se qualcosa va storto](#se-qualcosa-va-storto).
 
@@ -165,6 +167,17 @@ $ mvn -f java7-rad/pom.xml test
 
 **Cosa dovresti vedere:** la build del modulo `java7-rad` e i test che falliscono per i bug voluti BUG-J7-01 e BUG-J7-02 (li correggerai nel Lab J7-3). Poi prosegui con il [Lab J7-0](../labs/java7-rad/00-ambiente-rad.md), seguendo le istruzioni per Codespaces.
 
+### 9. Fai la prima prova del percorso C
+
+**Perché:** se segui il percorso C verifichi che le dipendenze npm siano installate e che i test partano.
+**Dove:** nel terminale, nella root del repository.
+
+```bash
+$ npm --prefix react-web test
+```
+
+**Cosa dovresti vedere:** 51 test, di cui **3 falliti** (i bug BUG-R-01..03, li correggerai nel Lab R-3), 32 superati e 16 saltati. Con `npm --prefix react-web run dev` l'app parte sulla porta 5173: VS Code mostra la notifica della porta inoltrata, apri **Open in Browser**. Poi prosegui con il [Lab R-0](../labs/react/00-setup.md).
+
 ## Fermare, riprendere ed eliminare il codespace
 
 Un codespace acceso consuma ore di calcolo; uno fermo consuma solo spazio disco; uno eliminato non costa più nulla.
@@ -184,12 +197,13 @@ Un codespace acceso consuma ore di calcolo; uno fermo consuma solo spazio disco;
 | Aspetto | Windows (aula) | Codespaces |
 |---|---|---|
 | shell | PowerShell 7, prefisso `PS> ` | bash, prefisso `$ ` |
-| comandi principali | `copilot` e Maven | stessi comandi; cambiano assegnazione delle variabili e comandi di shell |
+| comandi principali | `copilot`, Maven e npm | stessi comandi; cambiano assegnazione delle variabili e comandi di shell |
 | helper facoltativi del trainer | `./scripts/NOME.ps1 ARG` | `./scripts/NOME.sh ARG` (stessi argomenti) |
 | JDK | quello che hai installato (percorso B: 8, 11 o 17) | 17, già pronto |
 | accesso a Copilot | `copilot login` apre il browser | `/login` con device code |
 | percorso A | identico | identico |
 | percorso B | IBM RAD 9.6 per leggere, eseguire e fare debug; Copilot nel terminale | **niente RAD**: lavori da terminale e usi VS Code nel browser come editor; i passi su RAD (import del progetto, strumenti esterni, debug) si leggono ma non si eseguono |
+| percorso C | `npm run dev` su http://localhost:5173 | stesso comando; la porta 5173 è inoltrata e si apre con **Open in Browser** dalla scheda **Ports** |
 | cartella privata (percorso B) | `C:\progetti\hb-privato` | `~/hb-privato` |
 | file modificati da Copilot | RAD li ricarica con `F5` | VS Code li mostra subito |
 
@@ -206,7 +220,7 @@ Su GHE.com tutti gli account sono *managed user accounts* (EMU) e Codespaces non
 | nella scheda **Codespaces** non c'è il pulsante per creare, o compare un errore di permessi | l'organizzazione non ha abilitato Codespaces per te, o non hai accesso in scrittura (o fork consentito) al repository | chiedi al trainer o all'amministratore dell'organizzazione |
 | la creazione si blocca per limite di spesa | budget di Codespaces esaurito o pari a zero | l'amministratore deve impostare un budget diverso da zero; nel frattempo usa l'ambiente Windows |
 | il codespace parte in "recovery mode" | errore nella configurazione del dev container | fai clic su **View creation log** nel messaggio di errore, avvisa il trainer, poi `Ctrl+Shift+P` → **Codespaces: Rebuild Container** |
-| "Preparazione parziale" alla fine della creazione, o Maven non scarica | rete lenta o momentaneamente assente durante la creazione | `bash scripts/codespaces/post-create.sh a` (o `b`; senza argomento prepara entrambi i percorsi) |
+| "Preparazione parziale" alla fine della creazione, o Maven non scarica | rete lenta o momentaneamente assente durante la creazione | `bash scripts/codespaces/post-create.sh a` (o `b`, `c`; senza argomento prepara tutti i percorsi) |
 | `copilot: command not found` | feature non installata (creazione non completata) | controlla il log di creazione; ricrea il codespace |
 | `/login` fallisce o parla di policy | nessuna licenza Copilot o policy Copilot CLI disattivata nell'organizzazione | chiedi all'amministratore di assegnare la licenza o abilitare la policy |
 | la pagina del device code accetta il codice ma `/user` mostra l'account sbagliato | eri collegato a un altro account nel browser | `/logout`, esci dal browser con quell'account, ripeti `/login` |

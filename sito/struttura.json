@@ -141,6 +141,45 @@
       ]
     },
     {
+      "titolo": "Percorso C · React dal terminale",
+      "tipo": "lab",
+      "pagine": [
+        {
+          "file": "labs/react/README.md",
+          "breve": "Panoramica: Banca Demo Web",
+          "tipo": "pagina"
+        },
+        {
+          "file": "labs/react/00-setup.md",
+          "breve": "R-0 · Setup"
+        },
+        {
+          "file": "labs/react/01-capire-il-codebase.md",
+          "breve": "R-1 · Codebase React"
+        },
+        {
+          "file": "labs/react/02-plan-implement-verify-review.md",
+          "breve": "R-2 · Plan → Review"
+        },
+        {
+          "file": "labs/react/03-sessione-interattiva-bugfix.md",
+          "breve": "R-3 · Tre bug di React"
+        },
+        {
+          "file": "labs/react/04-permessi-e-sicurezza.md",
+          "breve": "R-4 · Sicurezza front-end"
+        },
+        {
+          "file": "labs/react/05-automazione-e-personalizzazione.md",
+          "breve": "R-5 · Agente, skill, MCP"
+        },
+        {
+          "file": "labs/react/06-lab-integrato.md",
+          "breve": "R-6 · Integrato: bonifico"
+        }
+      ]
+    },
+    {
       "titolo": "Riferimenti",
       "tipo": "riferimento",
       "pagine": [
@@ -181,6 +220,14 @@
           "breve": "FR-J7-01 Analisi tecnica"
         },
         {
+          "file": "docs/richieste/FR-R-01-filtro-movimenti.md",
+          "breve": "FR-R-01 Filtro movimenti"
+        },
+        {
+          "file": "docs/richieste/FR-R-02-form-bonifico.md",
+          "breve": "FR-R-02 Form bonifico"
+        },
+        {
           "file": "docs/issues/BUG-101-soglia-giovani.md",
           "breve": "BUG-101"
         },
@@ -199,6 +246,18 @@
         {
           "file": "docs/issues/BUG-J7-02-sql-concatenato.md",
           "breve": "BUG-J7-02"
+        },
+        {
+          "file": "docs/issues/BUG-R-01-dettaglio-dopo-ordinamento.md",
+          "breve": "BUG-R-01"
+        },
+        {
+          "file": "docs/issues/BUG-R-02-movimenti-cambio-conto.md",
+          "breve": "BUG-R-02"
+        },
+        {
+          "file": "docs/issues/BUG-R-03-sessione-bloccata.md",
+          "breve": "BUG-R-03"
         }
       ]
     },

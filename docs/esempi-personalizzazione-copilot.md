@@ -12,7 +12,7 @@ Questi esempi completano il [Lab 5](../labs/05-automazione-e-personalizzazione.m
 | Hook | [conferma-shell.json](../lab-assets/esempi/github/hooks/conferma-shell.json) | chiedere conferma prima di un tool shell proposto dall'agente |
 | Plugin | [plugin.json](../lab-assets/esempi/plugin-banca-demo/plugin.json) | caricare insieme l'agente e la skill, senza copiarli |
 
-Gli esempi originali di [Lab 5](../lab-assets/README.md) e [percorso B](../lab-assets/java7/README.md) restano disponibili: comprendono anche un revisore di sicurezza, un revisore Java 7, skill JUnit 4 e verifica manuale, e hook più articolati.
+Gli esempi originali di [Lab 5](../lab-assets/README.md), [percorso B](../lab-assets/java7/README.md) e [percorso C](../lab-assets/react/README.md) restano disponibili: comprendono anche un revisore di sicurezza, un revisore Java 7, un revisore React, skill JUnit 4, di verifica manuale e di test con Testing Library, hook più articolati e un server MCP Playwright.
 
 Puoi provare le sezioni indipendentemente; tutti i comandi partono dalla **root del repository**. Apri i file prima di attivarli e, prima di ogni copia, verifica che il file di destinazione non esista già: per esempio `Test-Path .github\agents\analista-bonifici.agent.md` in PowerShell oppure `test -e .github/agents/analista-bonifici.agent.md && echo "Il file esiste"` in bash. Non sovrascrivere personalizzazioni tue o del team; `git status --short` da solo non segnala i file già tracciati senza modifiche. Riavvia Copilot dopo aver copiato o rimosso un file. Le policy dell'organizzazione e la fiducia nella cartella possono limitare le personalizzazioni disponibili.
 

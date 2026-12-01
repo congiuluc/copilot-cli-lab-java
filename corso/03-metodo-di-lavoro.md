@@ -1,6 +1,6 @@
 # Modulo 3 · Metodo di lavoro: agent loop e Plan → Implement → Verify → Review
 
-**Orario:** 0:45 – 1:20 · **Formato:** demo + esercizio · **Laboratori:** [Lab 2 · Plan → Implement → Verify → Review (FR-001)](../labs/02-plan-implement-verify-review.md) (percorso A) · [Lab J7-2 · Dal requisito al piano](../labs/java7-rad/02-dal-requisito-al-piano.md) (percorso B)
+**Orario:** 0:45 – 1:20 · **Formato:** demo + esercizio · **Laboratori:** [Lab 2 · Plan → Implement → Verify → Review (FR-001)](../labs/02-plan-implement-verify-review.md) (percorso A) · [Lab J7-2 · Dal requisito al piano](../labs/java7-rad/02-dal-requisito-al-piano.md) (percorso B) · [Lab R-2 · Plan → Implement → Verify → Review (FR-R-01)](../labs/react/02-plan-implement-verify-review.md) (percorso C)
 
 ## Obiettivi
 

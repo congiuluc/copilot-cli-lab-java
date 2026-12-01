@@ -41,6 +41,25 @@ jobs:
       # Su main 2 test falliscono di proposito (BUG-J7-01 e BUG-J7-02, Lab J7-3): qui solo compilazione.
       - run: mvn -B -ntp -f java7-rad/pom.xml test-compile
 
+  compila-react:
+    name: Compila percorso C (React, Node 22)
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: react-web
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-node@v6
+        with:
+          node-version: '22'
+          cache: npm
+          cache-dependency-path: react-web/package-lock.json
+      - run: npm ci --no-audit --no-fund
+      - run: npm run typecheck
+      # Su main il lint segnala 1 warning voluto (BUG-R-03): conta solo che non ci siano errori.
+      - run: npm run lint
+      - run: npm run build
+      # Su main 3 test falliscono di proposito (BUG-R-01..03, Lab R-3): i test si eseguono solo su soluzioni.
   test-soluzioni:
     name: Test completi (branch soluzioni e checkpoint)
     if: startsWith(github.ref_name, 'soluzioni') || startsWith(github.ref_name, 'checkpoint/')
@@ -62,6 +81,19 @@ jobs:
       - name: Test unitari e di accettazione (percorso B, Java 7)
         if: github.ref_name == 'soluzioni'
         run: mvn -B -ntp -f java7-rad/pom.xml test -Dj7lab6=true
+      - uses: actions/setup-node@v6
+        if: github.ref_name == 'soluzioni'
+        with:
+          node-version: '22'
+          cache: npm
+          cache-dependency-path: react-web/package-lock.json
+      - name: Test, lint e build (percorso C, React)
+        if: github.ref_name == 'soluzioni'
+        run: |
+          npm ci --prefix react-web --no-audit --no-fund
+          LAB_R2=true LAB_R6=true npm --prefix react-web test
+          npm --prefix react-web run lint -- --max-warnings=0
+          npm --prefix react-web run build
 
   hook:
     name: Hook dei laboratori (prove in bash)

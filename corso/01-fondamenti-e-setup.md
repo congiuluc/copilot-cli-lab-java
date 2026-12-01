@@ -1,6 +1,6 @@
 # Modulo 1 · Fondamenti e setup della CLI
 
-**Orario:** 0:00 – 0:20 · **Formato:** teoria + demo · **Laboratori:** [Lab 0 · Setup e primo avvio](../labs/00-setup.md) (percorso A) · [Lab J7-0 · Ambiente: RAD, Copilot CLI e cartella privata](../labs/java7-rad/00-ambiente-rad.md) (percorso B)
+**Orario:** 0:00 – 0:20 · **Formato:** teoria + demo · **Laboratori:** [Lab 0 · Setup e primo avvio](../labs/00-setup.md) (percorso A) · [Lab J7-0 · Ambiente: RAD, Copilot CLI e cartella privata](../labs/java7-rad/00-ambiente-rad.md) (percorso B) · [Lab R-0 · Setup e primo avvio](../labs/react/00-setup.md) (percorso C)
 
 ## Obiettivi
 

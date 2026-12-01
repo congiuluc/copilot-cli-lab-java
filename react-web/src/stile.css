@@ -1,0 +1,68 @@
+:root {
+  font-family: system-ui, sans-serif;
+  color: #1b1f24;
+  background: #f6f8fa;
+}
+
+body {
+  margin: 0;
+}
+
+.app {
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 1rem;
+}
+
+header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 1px solid #d0d7de;
+}
+
+.lista-conti li {
+  margin-bottom: 1rem;
+}
+
+.iban {
+  font-family: ui-monospace, monospace;
+}
+
+.azioni {
+  display: flex;
+  gap: 1rem;
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+table.movimenti {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+table.movimenti th,
+table.movimenti td {
+  padding: 0.4rem;
+  border-bottom: 1px solid #d0d7de;
+  text-align: left;
+}
+
+.entrata {
+  color: #1a7f37;
+}
+
+.uscita {
+  color: #cf222e;
+}
+
+.dettaglio td {
+  background: #eef2f6;
+  font-size: 0.9rem;
+}
+
+footer {
+  margin-top: 2rem;
+  font-size: 0.8rem;
+  color: #57606a;
+}

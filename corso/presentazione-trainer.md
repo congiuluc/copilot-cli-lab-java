@@ -1,7 +1,7 @@
 <!-- slide: titolo -->
-# GitHub Copilot CLI per sviluppatori Java
+# GitHub Copilot CLI per sviluppatori Java e React
 
-Corso pratico di 4 ore · due percorsi: **Java 8 dal terminale** e **Java 7 legacy con RAD**
+Corso pratico di 4 ore · tre percorsi: **Java 8 dal terminale**, **Java 7 legacy con RAD** e **React dal terminale**
 
 Presentazione per il trainer · usa <kbd>N</kbd> per le note, <kbd>S</kbd> per la vista relatore, <kbd>?</kbd> per i comandi
 
@@ -12,7 +12,7 @@ Note:
 - apri la vista relatore (tasto **S**) sul tuo schermo e lascia questa finestra sul proiettore;
 - tieni aperta la [guida del trainer](../TRAINER.md) con tempi e soluzioni (non è pubblicata sul sito).
 
-Presentati e chiedi chi usa RAD e chi lavora già da terminale: ti serve per bilanciare i due percorsi.
+Presentati e chiedi chi usa RAD e chi lavora già da terminale: ti serve per bilanciare i percorsi; chiedi anche chi lavora sul front-end React.
 
 ---
 
@@ -35,18 +35,19 @@ Il ritmo è teoria breve → demo → lab. Se un modulo sfora, recupera accorcia
 
 ---
 
-## Due percorsi, stesso metodo
+## Tre percorsi, stesso metodo
 
 <div class="schede">
 <a class="scheda" href="../labs/README.md"><span class="icona">☕</span><strong>Percorso A · Java 8</strong><span>Progetto Maven "Banca Demo" dal terminale: codice, piano, bug, permessi, automazione, pull request.</span></a>
 <a class="scheda" href="../labs/java7-rad/README.md"><span class="icona">🏛️</span><strong>Percorso B · Java 7 con RAD</strong><span>Modulo legacy Java EE 6 "Feedback distinta": pattern Bean → BO → DAO, configurazione per ambiente.</span></a>
+<a class="scheda" href="../labs/react/README.md"><span class="icona">⚛️</span><strong>Percorso C · React</strong><span>Front-end "Banca Demo Web" in React + TypeScript: bug di React, accessibilità, sicurezza del front-end, verifica nel browser.</span></a>
 </div>
 
 - Ogni modulo ha **un lab per percorso**: stesso tema, codice diverso.
 - Ambiente: Windows con la CLI installata **oppure** GitHub Codespaces già pronto.
 
 Note:
-Fai scegliere il percorso adesso e annotalo. Il percorso B è pensato per chi usa IBM RAD ogni giorno: Copilot lavora sugli stessi file del disco, RAD resta l'IDE.
+Fai scegliere il percorso adesso e annotalo. Il percorso B è pensato per chi usa IBM RAD ogni giorno: Copilot lavora sugli stessi file del disco, RAD resta l'IDE. Il percorso C serve a chi lavora sul front-end: serve Node 22 (o Codespaces) e i comandi sono `npm`.
 
 Chi non ha l'ambiente pronto usa Codespaces: niente da installare.
 
@@ -157,6 +158,7 @@ Errore tipico in RAD: aprire il terminale nella cartella del workspace invece ch
 <div class="schede">
 <a class="scheda" href="../labs/00-setup.md"><span class="icona">☕</span><strong>A · Setup e primo avvio</strong><span>10 minuti</span></a>
 <a class="scheda" href="../labs/java7-rad/00-ambiente-rad.md"><span class="icona">🏛️</span><strong>B · J7-0 Ambiente: RAD, Copilot CLI e cartella privata</strong><span>15 minuti</span></a>
+<a class="scheda" href="../labs/react/00-setup.md"><span class="icona">⚛️</span><strong>C · R-0 Setup e primo avvio</strong><span>15 minuti</span></a>
 </div>
 
 Obiettivo: CLI avviata dalla root, accesso verificato, primo prompt in sola lettura.
@@ -259,6 +261,7 @@ Non dedicare troppo tempo ai modelli: il messaggio è "modello adeguato al compi
 <div class="schede">
 <a class="scheda" href="../labs/01-capire-il-codebase.md"><span class="icona">☕</span><strong>A · Capire il codebase</strong><span>15 minuti</span></a>
 <a class="scheda" href="../labs/java7-rad/01-capire-e-dare-contesto.md"><span class="icona">🏛️</span><strong>B · J7-1 Capire il codice legacy e dare il contesto</strong><span>25 minuti</span></a>
+<a class="scheda" href="../labs/react/01-capire-il-codebase.md"><span class="icona">⚛️</span><strong>C · R-1 Capire il codebase React</strong><span>20 minuti</span></a>
 </div>
 
 Obiettivo: esplorare in sola lettura e scrivere prompt con compito, vincoli e verifica.
@@ -334,6 +337,7 @@ Percorso B: "solo Java 7" vive nell'`AGENTS.md` privato e in `java7.instructions
 <div class="schede">
 <a class="scheda" href="../labs/02-plan-implement-verify-review.md"><span class="icona">☕</span><strong>A · Plan → Implement → Verify → Review (FR-001)</strong><span>20 minuti</span></a>
 <a class="scheda" href="../labs/java7-rad/02-dal-requisito-al-piano.md"><span class="icona">🏛️</span><strong>B · J7-2 Dal requisito al piano</strong><span>20 minuti</span></a>
+<a class="scheda" href="../labs/react/02-plan-implement-verify-review.md"><span class="icona">⚛️</span><strong>C · R-2 Filtro movimenti (FR-R-01)</strong><span>20 minuti</span></a>
 </div>
 
 Il percorso B si ferma al **piano**: il codice arriva nel Lab J7-6.
@@ -433,6 +437,7 @@ Non svelare dove sono i bug: li devono trovare con Copilot. Le soluzioni sono ne
 <div class="schede">
 <a class="scheda" href="../labs/03-sessione-interattiva-bugfix.md"><span class="icona">☕</span><strong>A · Bug, diff, rewind, resume</strong><span>25 minuti</span></a>
 <a class="scheda" href="../labs/java7-rad/03-sessione-interattiva-bug.md"><span class="icona">🏛️</span><strong>B · J7-3 Due bug realistici</strong><span>20 minuti</span></a>
+<a class="scheda" href="../labs/react/03-sessione-interattiva-bugfix.md"><span class="icona">⚛️</span><strong>C · R-3 Tre bug di React</strong><span>25 minuti</span></a>
 </div>
 
 Obiettivo: correggere, rivedere con `/diff` e `/review`, provare `/rewind` e riprendere la sessione.
@@ -520,6 +525,7 @@ Dettaglio importante: se l'hook termina con codice diverso da 0 il tool viene ne
 <div class="schede">
 <a class="scheda" href="../labs/04-permessi-e-sicurezza.md"><span class="icona">☕</span><strong>A · Permessi e sicurezza</strong><span>20 minuti</span></a>
 <a class="scheda" href="../labs/java7-rad/04-permessi-e-sicurezza.md"><span class="icona">🏛️</span><strong>B · J7-4 Permessi, sicurezza e guardrail</strong><span>20 minuti</span></a>
+<a class="scheda" href="../labs/react/04-permessi-e-sicurezza.md"><span class="icona">⚛️</span><strong>C · R-4 Permessi e sicurezza nel front-end</strong><span>20 minuti</span></a>
 </div>
 
 Obiettivo: regole allow/deny, sola lettura, hook che negano, `/security-review`.
@@ -619,6 +625,7 @@ Mostra il file `.launch` in `java7-rad/rad/`: usa `--available-tools='view,grep,
 <div class="schede">
 <a class="scheda" href="../labs/05-automazione-e-personalizzazione.md"><span class="icona">☕</span><strong>A · Automazione e personalizzazione</strong><span>20 minuti</span></a>
 <a class="scheda" href="../labs/java7-rad/05-agenti-skill-e-rad.md"><span class="icona">🏛️</span><strong>B · J7-5 Agente revisore, skill e Copilot dentro RAD</strong><span>20 minuti</span></a>
+<a class="scheda" href="../labs/react/05-automazione-e-personalizzazione.md"><span class="icona">⚛️</span><strong>C · R-5 Agente, skill e MCP Playwright</strong><span>20 minuti</span></a>
 </div>
 
 Obiettivo: `copilot -p` usato a mano, poi un agente e una skill del team.
@@ -680,6 +687,7 @@ Attesi 29 test eseguiti e nessun fallimento. Una build verde **senza** il profil
 <div class="schede">
 <a class="scheda" href="../labs/06-lab-integrato.md"><span class="icona">☕</span><strong>A · FR-002 dal piano alla pull request</strong><span>25 minuti</span></a>
 <a class="scheda" href="../labs/java7-rad/06-lab-integrato-campagne.md"><span class="icona">🏛️</span><strong>B · J7-6 Campagne di rilevazione</strong><span>40 minuti</span></a>
+<a class="scheda" href="../labs/react/06-lab-integrato.md"><span class="icona">⚛️</span><strong>C · R-6 Form del bonifico (FR-R-02)</strong><span>30 minuti</span></a>
 </div>
 
 Tutto insieme: piano, implementazione, verifica, revisione, pull request.

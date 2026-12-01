@@ -1,6 +1,6 @@
 # Modulo 4 · Sessione interattiva: comandi, sessioni, diff, review e rewind
 
-**Orario:** 1:30 – 2:10 · **Formato:** demo + lab · **Laboratori:** [Lab 3 · Sessione interattiva: bug, diff, rewind, resume](../labs/03-sessione-interattiva-bugfix.md) (percorso A) · [Lab J7-3 · Sessione interattiva: due bug realistici](../labs/java7-rad/03-sessione-interattiva-bug.md) (percorso B)
+**Orario:** 1:30 – 2:10 · **Formato:** demo + lab · **Laboratori:** [Lab 3 · Sessione interattiva: bug, diff, rewind, resume](../labs/03-sessione-interattiva-bugfix.md) (percorso A) · [Lab J7-3 · Sessione interattiva: due bug realistici](../labs/java7-rad/03-sessione-interattiva-bug.md) (percorso B) · [Lab R-3 · Sessione interattiva: tre bug di React](../labs/react/03-sessione-interattiva-bugfix.md) (percorso C)
 
 ## Obiettivi
 

@@ -1,6 +1,6 @@
 # Modulo 6 · Automazione e personalizzazione
 
-**Orario:** 2:50 – 3:25 · **Formato:** demo + lab · **Laboratori:** [Lab 5 · Automazione e personalizzazione](../labs/05-automazione-e-personalizzazione.md) (percorso A) · [Lab J7-5 · Agente revisore, skill e Copilot dentro RAD](../labs/java7-rad/05-agenti-skill-e-rad.md) (percorso B)
+**Orario:** 2:50 – 3:25 · **Formato:** demo + lab · **Laboratori:** [Lab 5 · Automazione e personalizzazione](../labs/05-automazione-e-personalizzazione.md) (percorso A) · [Lab J7-5 · Agente revisore, skill e Copilot dentro RAD](../labs/java7-rad/05-agenti-skill-e-rad.md) (percorso B) · [Lab R-5 · Automazione e personalizzazione per React](../labs/react/05-automazione-e-personalizzazione.md) (percorso C)
 
 ## Obiettivi
 

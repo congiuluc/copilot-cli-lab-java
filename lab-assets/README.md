@@ -17,3 +17,7 @@ Il [catalogo di personalizzazione](../docs/esempi-personalizzazione-copilot.md) 
 # File di partenza per il percorso B (Java 7 con RAD)
 
 I modelli del percorso B (AGENTS.md privato, modello del documento di sviluppo, istruzioni Java 7, hook, agente e skill) sono descritti in [java7/README.md](java7/README.md), con i comandi di copia per Windows e Codespaces.
+
+# File di partenza per il percorso C (React)
+
+Istruzioni React, agente `revisore-react`, skill `test-componenti-rtl`, hook `guardia-react` e server MCP Playwright del percorso C sono descritti in [react/README.md](react/README.md), con i comandi di copia per Windows e Codespaces.

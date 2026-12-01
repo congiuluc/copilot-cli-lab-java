@@ -1,6 +1,6 @@
 # Modulo 5 · Permessi e sicurezza
 
-**Orario:** 2:10 – 2:40 · **Formato:** demo + lab · **Laboratori:** [Lab 4 · Permessi e sicurezza](../labs/04-permessi-e-sicurezza.md) (percorso A) · [Lab J7-4 · Permessi, sicurezza e guardrail](../labs/java7-rad/04-permessi-e-sicurezza.md) (percorso B)
+**Orario:** 2:10 – 2:40 · **Formato:** demo + lab · **Laboratori:** [Lab 4 · Permessi e sicurezza](../labs/04-permessi-e-sicurezza.md) (percorso A) · [Lab J7-4 · Permessi, sicurezza e guardrail](../labs/java7-rad/04-permessi-e-sicurezza.md) (percorso B) · [Lab R-4 · Permessi e sicurezza nel front-end](../labs/react/04-permessi-e-sicurezza.md) (percorso C)
 
 ## Obiettivi
 
