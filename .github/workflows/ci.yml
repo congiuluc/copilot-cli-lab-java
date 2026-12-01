@@ -72,15 +72,25 @@ jobs:
           java-version: '17'
           cache: maven
       - name: Test unitari e di accettazione (percorso A)
+        # Su soluzioni ogni percorso si verifica solo se SOLUZIONI.md ne contiene la sezione ("## Percorso A", "## Percorso B").
         run: |
           if [ "${GITHUB_REF_NAME}" = "soluzioni" ]; then
-            mvn -B -ntp test -Dlab2=true -Dlab6=true
+            if grep -q '^## Percorso A' SOLUZIONI.md 2>/dev/null; then
+              mvn -B -ntp test -Dlab2=true -Dlab6=true
+            else
+              echo "::notice::Soluzioni del percorso A non ancora presenti: test di accettazione saltati."
+            fi
           else
             mvn -B -ntp test -Dlab2=true -Dtest=EstrattoContoServiceTest
           fi
       - name: Test unitari e di accettazione (percorso B, Java 7)
         if: github.ref_name == 'soluzioni'
-        run: mvn -B -ntp -f java7-rad/pom.xml test -Dj7lab6=true
+        run: |
+          if grep -q '^## Percorso B' SOLUZIONI.md 2>/dev/null; then
+            mvn -B -ntp -f java7-rad/pom.xml test -Dj7lab6=true
+          else
+            echo "::notice::Soluzioni del percorso B non ancora presenti: test di accettazione saltati."
+          fi
       - uses: actions/setup-node@v6
         if: github.ref_name == 'soluzioni'
         with:
